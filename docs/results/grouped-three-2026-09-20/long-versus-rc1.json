@@ -1,0 +1,204 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "context": 512,
+      "baseline": {
+        "repeats": 2,
+        "metrics": {
+          "time_to_first_token_seconds": {
+            "mean": 406.6564880745,
+            "minimum": 406.655635041,
+            "maximum": 406.657341108
+          },
+          "prefill_plus_overhead_seconds": {
+            "mean": 406.430791975,
+            "minimum": 406.429950042,
+            "maximum": 406.431633908
+          },
+          "prefill_plus_overhead_tokens_per_second": {
+            "mean": 1.259747071608912,
+            "minimum": 1.2597444620068539,
+            "maximum": 1.25974968121097
+          },
+          "head_seconds": {
+            "mean": 0.22573461,
+            "minimum": 0.22573461,
+            "maximum": 0.22573461
+          },
+          "decode_tokens_per_second": {
+            "mean": 0.6941135043560988,
+            "minimum": 0.6941116385202133,
+            "maximum": 0.6941153701919842
+          },
+          "prefill_som_joules_estimate": {
+            "mean": 1337.9316339705713,
+            "minimum": 1337.6652488855655,
+            "maximum": 1338.198019055577
+          },
+          "decode_som_joules_per_token_estimate": {
+            "mean": 4.831101704215835,
+            "minimum": 4.821384286975856,
+            "maximum": 4.840819121455815
+          }
+        }
+      },
+      "candidate": {
+        "repeats": 2,
+        "metrics": {
+          "time_to_first_token_seconds": {
+            "mean": 236.2980259295,
+            "minimum": 236.297663104,
+            "maximum": 236.298388755
+          },
+          "prefill_plus_overhead_seconds": {
+            "mean": 236.14327268,
+            "minimum": 236.142908745,
+            "maximum": 236.143636615
+          },
+          "prefill_plus_overhead_tokens_per_second": {
+            "mean": 2.168175253059325,
+            "minimum": 2.168171911550368,
+            "maximum": 2.1681785945682814
+          },
+          "head_seconds": {
+            "mean": 0.15478065000000002,
+            "minimum": 0.15478042,
+            "maximum": 0.15478088
+          },
+          "decode_tokens_per_second": {
+            "mean": 1.1038524756110495,
+            "minimum": 1.103846481552701,
+            "maximum": 1.103858469669398
+          },
+          "prefill_som_joules_estimate": {
+            "mean": 871.8514593956465,
+            "minimum": 870.6024822378017,
+            "maximum": 873.1004365534912
+          },
+          "decode_som_joules_per_token_estimate": {
+            "mean": 3.3163528267238194,
+            "minimum": 3.2514735949270834,
+            "maximum": 3.3812320585205553
+          }
+        }
+      },
+      "improvement_ratios": {
+        "time_to_first_token_seconds": 1.7209474623195826,
+        "prefill_plus_overhead_seconds": 1.7211195024207115,
+        "prefill_plus_overhead_tokens_per_second": 1.7211195024174137,
+        "head_seconds": 1.4584162167557764,
+        "decode_tokens_per_second": 1.5903054308604025,
+        "prefill_som_joules_estimate": 1.5345866770676786,
+        "decode_som_joules_per_token_estimate": 1.4567514244219955
+      }
+    },
+    {
+      "context": 1024,
+      "baseline": {
+        "repeats": 1,
+        "metrics": {
+          "time_to_first_token_seconds": {
+            "mean": 1237.204989388,
+            "minimum": 1237.204989388,
+            "maximum": 1237.204989388
+          },
+          "prefill_plus_overhead_seconds": {
+            "mean": 1236.979291139,
+            "minimum": 1236.979291139,
+            "maximum": 1236.979291139
+          },
+          "prefill_plus_overhead_tokens_per_second": {
+            "mean": 0.8278230745941668,
+            "minimum": 0.8278230745941668,
+            "maximum": 0.8278230745941668
+          },
+          "head_seconds": {
+            "mean": 0.22573465,
+            "minimum": 0.22573465,
+            "maximum": 0.22573465
+          },
+          "decode_tokens_per_second": {
+            "mean": 0.4406886491862969,
+            "minimum": 0.4406886491862969,
+            "maximum": 0.4406886491862969
+          },
+          "prefill_som_joules_estimate": {
+            "mean": 4038.7525049013693,
+            "minimum": 4038.7525049013693,
+            "maximum": 4038.7525049013693
+          },
+          "decode_som_joules_per_token_estimate": {
+            "mean": 7.530133690921555,
+            "minimum": 7.530133690921555,
+            "maximum": 7.530133690921555
+          }
+        }
+      },
+      "candidate": {
+        "repeats": 2,
+        "metrics": {
+          "time_to_first_token_seconds": {
+            "mean": 764.3178747885,
+            "minimum": 764.317157195,
+            "maximum": 764.318592382
+          },
+          "prefill_plus_overhead_seconds": {
+            "mean": 764.1631453235,
+            "minimum": 764.162436565,
+            "maximum": 764.1638540820001
+          },
+          "prefill_plus_overhead_tokens_per_second": {
+            "mean": 1.3400279852116943,
+            "minimum": 1.3400267423406784,
+            "maximum": 1.3400292280827102
+          },
+          "head_seconds": {
+            "mean": 0.15476799,
+            "minimum": 0.15476773,
+            "maximum": 0.15476825
+          },
+          "decode_tokens_per_second": {
+            "mean": 0.6774254021061183,
+            "minimum": 0.6774226682932621,
+            "maximum": 0.6774281359189745
+          },
+          "prefill_som_joules_estimate": {
+            "mean": 2747.8252783634334,
+            "minimum": 2745.86787234807,
+            "maximum": 2749.782684378797
+          },
+          "decode_som_joules_per_token_estimate": {
+            "mean": 5.341332741284419,
+            "minimum": 5.2873429399798075,
+            "maximum": 5.395322542589031
+          }
+        }
+      },
+      "improvement_ratios": {
+        "time_to_first_token_seconds": 1.6187047695703258,
+        "prefill_plus_overhead_seconds": 1.6187371750509356,
+        "prefill_plus_overhead_tokens_per_second": 1.618737175052328,
+        "head_seconds": 1.458535773450311,
+        "decode_tokens_per_second": 1.5371973009900313,
+        "prefill_som_joules_estimate": 1.4697996036002676,
+        "decode_som_joules_per_token_estimate": 1.409785545229073
+      }
+    }
+  ],
+  "ratio_definition": "Above one is better: candidate/baseline for rates, baseline/candidate for time and energy",
+  "energy_definition": "Mean phase-sampled SOM watts times command wall duration; decode divided by actual output count; no idle subtraction",
+  "limitations": "Sampled energy estimate, not integrated wall-input energy. Phase boundaries and sensor cadence limit precision. Repeats report ranges, not confidence intervals.",
+  "scope": "Matched physical workload performance only; identical histories do not replace independent CPU numerical audits or firmware/model provenance",
+  "inputs": {
+    "docs/results/weighted-v-four-lanes-2026-09-12/context-512-profile.json": "c0c40b18f94433cbb41ba9867b1665bbd4e695bd2a854d581030ca377e53226e",
+    "docs/results/weighted-v-four-lanes-2026-09-12/context-1024-profile.json": "95df37b1c67200ad757e53f6a2fde4ea8780c4af09e8483c84c16cdf50d17523",
+    "build/grouped-three-long-context-profile.json": "fcc12023cd15ed4b8b8c7f940f1884e3112f60a892b04c403222a849796a0974"
+  },
+  "analyzer_sha256": "f1b1d87ef848e35e38d30ac9bf52d487ab90646c92d5b4bccf25d85327d0dfb2",
+  "sources": {
+    "context_performance_compare.py": "f1b1d87ef848e35e38d30ac9bf52d487ab90646c92d5b4bccf25d85327d0dfb2",
+    "context_reference_audit.py": "002f65e022fdd7346db6f5bdeb161825544b31938eda1892b275e263eef68946",
+    "generation_profile.py": "64af63215268120ab92ae994eb5a2e607975be9ccbdbc2980c84166ee19bab94"
+  }
+}

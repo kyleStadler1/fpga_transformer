@@ -1,3 +1,13 @@
+# R&D paused — RC2 product checkpoint
+
+The user requested a working release and a pause on 2026-09-20.
+Use `~/bitnet-v1-rc2/chat.sh` on Kria. See [current handoff](progress.md) and
+[accepted progress / future plan](docs/rc2-pause.md). Do not resume R&D until
+requested. The plan below is retained as historical development context;
+PERFORMANCE_GOAL.md is not claimed complete.
+
+---
+
 # Goal: a working FPGA transformer chatbot
 
 **Updated:** 2026-09-12
