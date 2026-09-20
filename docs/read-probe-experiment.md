@@ -54,3 +54,10 @@ The clock parameter must match the eventual generated probe clock.
 The frontend and reader still need integration and an integrated test before
 building firmware. Existing tests cover them separately, not a complete board
 control path. No physical bandwidth is claimed.
+
+The `read_probe_control` integration now passes all 20 commands through
+AXI-Lite and four real readers. Independent responders verify data, beats,
+burst boundaries and response-error draining; counters/checksums are read
+back over AXI-Lite. Busy descriptor writes and duplicate starts are rejected.
+Run `.venv/bin/python -m tools.sim_read_probe --control`. The source-bound
+receipt is archived. Board wrapper, physical timing and measurements remain.

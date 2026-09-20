@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "commands": 20,
+  "sources": {
+    "rtl/bitnet_board_pkg.sv": "e7a59df7712bba71b20bc81afebac6330e28cfb0a0414832b8040827c887585d",
+    "rtl/axi_read_stream.sv": "e493bea58255a0e041446922452634283aee2205c2a322abbd940a29c1f2df7f",
+    "rtl/multiport_read_probe.sv": "c51502c3d9ed3a3039d2d73338b4262002efc13caea560b5c98d2da4423c5d04",
+    "rtl/read_probe_registers.sv": "d5e5135b1f89a23d1e5870fd3dbeb8f1e24f1fb0fc10422296854511878a6a64",
+    "rtl/read_probe_control.sv": "70b2eb7f3ad74ef3a35fcd4135c28b605277e833da53c0fac1a498ba971a9412",
+    "tests/read_probe_control_tb.sv": "3c90f68a6d7cbc71be737e6a5e9079fdfb76077a292c02d8edf7ab7073e0ae68",
+    "tools/sim_read_probe.py": "17583fede4283768e5c647c6f548bb86a55590db2a6fe679d894955bec746fda"
+  },
+  "log_sha256": "d4a110fef6f0ec4926de8eba01c60f6e4b36d3742ea3acaee2f46e5e829ab729",
+  "scope": "Integrated AXI-Lite plus four real readers against independent AXI responders; not physical bandwidth"
+}
