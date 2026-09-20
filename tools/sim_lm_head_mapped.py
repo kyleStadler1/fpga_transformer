@@ -29,7 +29,9 @@ def main():
     old = 'repeat(3) tick(); resetn=1; tick();'
     if tb.count(old) != 1:
         raise ValueError('Unexpected testbench startup')
-    (out / 'mapped_tb.sv').write_text(tb.replace(old, 'repeat(20) tick(); resetn=1; tick();'))
+    tb = tb.replace(old, 'repeat(20) tick(); resetn=1; tick();')
+    tb = tb.replace('commands=commands+1;', 'commands=commands+1; if(commands%64==0) $display("PROGRESS: %0d mapped dots checked",commands);')
+    (out / 'mapped_tb.sv').write_text(tb)
     tcl = '''set_param general.maxThreads 2
 read_verilog -sv {%s}
 read_verilog -sv {%s}

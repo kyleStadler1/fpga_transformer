@@ -45,3 +45,19 @@ This trades 101 additional DSPs and ten finish cycles for the LUT savings.
 The complete four-port DMA regression and head synthesis are running. These
 results suggest a four-port complete accelerator may fit but do not prove
 full-design resource usage, routed timing, or a chatbot speedup.
+
+
+## Complete DMA validation
+
+The column implementation passes all 40 exact DMA cases at each of two, three,
+and four ports, including five checkpoint cases per width. For the synthetic
+256-row captured-logit fixture, cycles are 63,230 / 43,402 / 31,898 at two /
+three / four ports. Four ports achieve 1.982x simulated speedup over two for
+this fixture despite the additional carry-fold cycles. These independent AXI
+models do not reproduce shared DDR contention; physical scaling is unmeasured.
+
+The complete accelerator integration is on performance-head-four. It passes
+public control tests with dynamic HP2/HP3 ownership, exact partitioned output,
+read/write faults on each port, active reset, and attention after head work.
+The complete four-port head synthesis is still running; no full-design fit or
+frequency conclusion is justified yet.
