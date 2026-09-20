@@ -498,3 +498,29 @@ full-layer DMA regression also passes 20 commands and 434,560 intermediate
 comparisons. Width-four fixed-group and two-query public-layer tests remain
 running. The next physical candidate must pass full-model generation and
 matched profiles before replacing the accepted three-port DSP runtime.
+
+## Complete grouped layer checks and synthesis resource fix
+
+All fixed grouping widths (1/2/4) pass full layer DMA: 20 commands, 126 checked
+stages and 434,560 exact BF16 comparisons each. Two-head grouping with
+standalone single-query compatibility also passes the full public-control
+layer test at the same scope (`performance-grouped-control` / `df1830e`).
+The combined three-column-head/two-query candidate has its own full-layer
+test running; component results do not replace that check.
+
+The first combined synthesis was deliberately stopped with exit 143 before
+host memory exhaustion: Vivado spawned eight internal workers even with
+launch_runs jobs=1. RAM and swap were nearly full. The separate four-port
+route and simulations were preserved. `performance-grouped-three` / `fc38b17`
+adds a source-hashed pre-synthesis hook to every generated run, limiting
+general.maxThreads and synth.maxThreads to two. Five build-driver tests pass;
+the retry's actual child log confirms general=2 and synth=2. The initial
+source snapshot is retained. This was a host-resource interruption, not a
+reported synthesis fit failure.
+
+The four-port build's post-route optimization reports +0.119 ns setup and
++0.010 ns hold at 100 MHz; bitstream completion and the final build receipt
+remain pending. Its runtime source `703c132` has been staged and compiled in
+~/bitnet-performance-head-four, with all 66 hardware source hashes verified.
+No four-port firmware is active yet. The live board still uses the accepted
+three-port DSP head; deploy only after final build/package verification.
