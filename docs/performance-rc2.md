@@ -785,3 +785,15 @@ BRAM fits, but LUTs exceed the KV260's 117,120 before interconnect overhead;
 full project synthesis is still finishing. A separate DSP-mapped projection
 reduction experiment is the next resource-saving candidate. The matched
 isolated weighted-V routes are now running sequentially.
+
+
+`performance-projection-dsp` at `6ab7206` requests DSP mapping of the ternary
+reduction trees without changing arithmetic or pipeline stages. All 190
+shared four-port DMA commands pass; standalone synthesis is running to
+measure actual LUT/DSP changes. This is a synthesis experiment, not proof
+that the complete accelerator fits. The shared core resource evidence is
+archived on `performance-shared-quant` at `d7b62fe`.
+
+The first grouped-attention 1024-token physical repeat reports 0.677428 tok/s
+and 764.318592 seconds TTFT. The second repeat remains active. Results remain
+provisional until the complete profile and reference comparisons finish.
