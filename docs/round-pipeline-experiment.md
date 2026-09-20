@@ -54,3 +54,13 @@ full accelerator: interconnect and placement congestion are absent from
 this isolated result. Candidate routing is still running. Preserve this
 baseline when judging whether the extra stages improve margin and resources;
 neither isolated pass proves full-accelerator timing closure.
+
+
+Matched isolated 125 MHz routing completes for both versions. Baseline:
+7,250 LUTs, 1,313 registers, setup +0.276 ns, hold +0.042 ns. Candidate:
+5,644 LUTs, 1,998 registers, setup +0.232 ns, hold +0.010 ns. Both use four
+BRAM tiles and eight DSPs. The candidate saves 1,606 LUTs per weighted-V
+engine at a cost of 685 registers, but has no measured timing-margin gain.
+Its remaining critical path is previous_delayed to sum_partial (FP32 addition).
+This supports integration as an area-saving candidate, not a proven frequency
+increase. Combined full-layer, fit, route and board gates remain required.
