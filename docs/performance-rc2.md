@@ -849,3 +849,14 @@ and comparisons against four-port head, arithmetic and RC1 are archived under
 `results/grouped-three-2026-09-20/`. Independent long-context CPU auditing is
 running; matching histories alone are not that audit. The board benchmark
 session completed and no hardware benchmark remains active.
+
+
+The combined 100 MHz candidate passes its own complete layer test (`a482af0`):
+20 commands, 126 stages and 434,560 exact BF16 intermediates. DDR counts,
+errors and stages match the DSP-only baseline; cycle deltas are archived.
+Full combined synthesis is active. The DSP-only core (`729fb50`) now measures
+112,353 LUTs, 57,072 registers, 134 BRAM tiles and 1,043 DSPs, saving 6,633
+LUTs against the shared-LUT core. These figures exclude interconnect/top
+and do not establish timing. The new candidate's generated 100 MHz MMCM
+simulation is also running; the CPU audit of completed long-context board
+measurements remains active.
