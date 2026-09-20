@@ -20,7 +20,7 @@ model_load: model_load.c model_memory.c model_memory.h model_config.h uio_contro
 
 clean:
 	rm -f control_smoke ddr_bench port_bandwidth_bench matvec_bench vector_bench attention_bench layer_bench decoder_bench head_bench generation_bench token_transport model_load
-	rm -f layer_probe layer_sequence_probe generation_backpressure
+	rm -f layer_probe layer_sequence_probe generation_backpressure read_probe_bench
 
 generation_backpressure: generation_backpressure.c uio_control.c uio_control.h
 	$(CC) $(CFLAGS) -o $@ generation_backpressure.c uio_control.c
@@ -53,3 +53,6 @@ port_bandwidth_bench: port_bandwidth_bench.c uio_control.c uio_control.h board_c
 
 layer_sequence_probe: layer_sequence_probe.c uio_control.c uio_control.h board_config.h reserved_memory.c reserved_memory.h
 	$(CC) $(CFLAGS) -o $@ layer_sequence_probe.c uio_control.c reserved_memory.c
+
+read_probe_bench: read_probe_bench.c uio_control.c uio_control.h board_config.h reserved_memory.c reserved_memory.h
+	$(CC) $(CFLAGS) -o $@ read_probe_bench.c uio_control.c reserved_memory.c

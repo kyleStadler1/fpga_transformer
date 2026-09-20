@@ -77,3 +77,24 @@ module-reference tops require Verilog. The thin flattened wrapper is now
 `read_probe_wrapper.v`; all 20 integrated tests still pass. The failed build
 is preserved under `build/read-probe-sv-reference-rejected`; a fresh build
 will use the corrected file type and a new input manifest.
+
+Host runner: `make -C ps read_probe_bench`, then on the board with accepted
+DRP1 firmware, `sudo ./ps/read_probe_bench results.json BYTES OFFSET0 OFFSET1
+OFFSET2 OFFSET3 [REPEATS]` (one command line). Offsets are relative to reserved
+DDR, 16-byte aligned; length is a multiple of 16, up to 128 MiB per port.
+Use actual projection/head/KV addresses from the model manifest for intended
+patterns. Overlapping offsets are allowed for explicit shared-stream tests.
+
+The runner maps source regions read-only, obtains independent PS checksums,
+checks nominal against observed PL clock, sweeps all 15 nonempty masks,
+and records the common cycle window plus per-port counters. It verifies exact
+beats, checksum agreement, zero sink stalls, and unchanged source checksums
+afterward. Errors/timeouts abort without a final passed result. No DDR writes
+or model reloads are performed. These measurements still need source/firmware
+receipts and representative addresses before establishing a practical ceiling.
+
+Native compilation passes with warnings as errors. Run
+`.venv/bin/python -m tools.test_read_probe_host` for 30 mock trials, rejection
+of bad beats/checksum/AXI responses, and five invalid argument cases. The mock
+rejects any writable memory mapping. This tests host acceptance, not physical
+bandwidth; no board result exists yet.
