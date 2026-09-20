@@ -38,3 +38,11 @@ paths, writes utilization/timing/checkpoint/result artifacts, and rejects
 negative setup or hold slack. External interface paths are excluded; a pass
 cannot establish full-accelerator timing. These routes have not yet run:
 the active full-design builds currently consume the host's memory budget.
+
+
+Full public-layer validation also passes: 20 commands, 126 checked stages and
+434,560 exact BF16 intermediate values with two-query grouped attention,
+ownership/IRQ checks and injected faults/recovery. The source-bound receipt
+is `results/round-pipeline-2026-09-20/layer-results.json`. Matched isolated
+125 MHz baseline/candidate routing is active; a numerical pass does not
+establish a timing improvement.
