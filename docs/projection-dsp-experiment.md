@@ -43,3 +43,10 @@ passes. No physical implementation has been launched for this 125 MHz
 variant: the combined 100 MHz branch adds the validated attention area saving
 and is the next intended routing candidate. Raw core capacity compliance
 still does not prove routed fit or timing.
+
+
+A standalone 100 MHz route is now running from the verified DSP projection
+synthesis checkpoint using `scripts/route_projection_checkpoint.tcl`. This
+checks whether DSP reduction timing is a bottleneck before full-chip routing.
+The checkpoint, synthesis-input receipt and route script hashes were captured
+before launch. Full-accelerator timing remains a separate required gate.
