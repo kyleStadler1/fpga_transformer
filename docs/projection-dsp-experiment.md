@@ -36,3 +36,10 @@ core and is individually within device limits. This excludes interconnect
 and top-level overhead, and does not establish routability or timing.
 Source-input hashes match; the core report is archived. Combined rounding
 pipeline synthesis is active separately to provide additional LUT headroom.
+
+
+Full project synthesis completes with exit 0 and source-input verification
+passes. No physical implementation has been launched for this 125 MHz
+variant: the combined 100 MHz branch adds the validated attention area saving
+and is the next intended routing candidate. Raw core capacity compliance
+still does not prove routed fit or timing.

@@ -7,5 +7,7 @@
   "dsps": 1043,
   "previous_shared_luts": 118986,
   "lut_reduction": 6633,
-  "report_sha256": "2412d96c184dc90863612052a295d8569b592a19407a6aa1d6eaadc917c81f32"
+  "report_sha256": "2412d96c184dc90863612052a295d8569b592a19407a6aa1d6eaadc917c81f32",
+  "full_project_synthesis_exit_code": 0,
+  "full_project_source_verification_passed": true
 }
