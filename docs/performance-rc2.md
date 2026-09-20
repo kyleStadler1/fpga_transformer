@@ -551,3 +551,24 @@ test has now passed: 20 commands, 126 checked stages and 434,560 exact BF16
 intermediate comparisons, with tracked source hashes reverified. This closes
 the combined layer simulation gate; its synthesis/fit and physical acceptance
 remain pending. Receipt: results/grouped-three-2026-09-20/layer-control-results.json.
+
+## Four-port head correctness and FMA frequency experiment
+
+The four-port column head passes all 26 capture/no-capture runs across 13
+fixtures: 1,667,328 exact logits and zero errors. Mean standalone head time
+is 0.116101 seconds, versus 0.150494 seconds for the accepted three-port DSP
+head. This is not an end-to-end speedup claim; full generation and matched
+chatbot profiles are still running.
+
+`performance-fma-normalize` at `1a5a0a2` isolates an extra register stage
+between FMA normalization and alignment, targeting the measured routed
+critical path. It passes 48,859 exact native-fmaf comparisons and 169,359
+exponential cases with checkpoint probability auditing. Each regular
+exponential gains thirteen cycles; higher clock rate must compensate. The
+old fixed suite watchdog was insufficient for the added latency and was
+replaced by a case-count budget before the complete passing rerun.
+
+An isolated 125 MHz baseline/candidate route is running. The old FMA already
+passes 125 MHz in isolation, so only a full-accelerator build and matched
+physical measurements can establish a useful improvement. This pipeline is
+not deployed and is not part of the ongoing combined-candidate synthesis.

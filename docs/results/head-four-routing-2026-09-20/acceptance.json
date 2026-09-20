@@ -19,6 +19,14 @@
     "capabilities": "0x00007fff"
   },
   "model_reused": true,
-  "numerical_acceptance": "running",
-  "matched_performance": "pending"
+  "numerical_acceptance": "standalone head passed; generation running",
+  "matched_performance": "pending",
+  "head_validation": {
+    "passed": true,
+    "fixtures": 13,
+    "runs": 26,
+    "compared_logits": 1667328,
+    "errors": 0,
+    "mean_head_seconds": 0.11610108576923076
+  }
 }
