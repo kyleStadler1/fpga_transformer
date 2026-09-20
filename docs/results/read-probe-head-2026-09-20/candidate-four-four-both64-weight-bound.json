@@ -1,0 +1,48 @@
+{
+  "scope": "Sequential projection and vocabulary weight reads only; measured always-ready probe reference, not achieved chatbot tok/s or a complete DDR-only bound. Excludes KV, scales, norms, hidden/activation traffic, compute, dependencies and host overhead. TTFT assumes current token-major prefill; it is not a bound for weight-reusing tiled prefill.",
+  "clock_hz": 100000000,
+  "projection_ports": 4,
+  "head_ports": 4,
+  "projection_burst_beats": 64,
+  "head_burst_beats": 64,
+  "projection_weight_bytes": 417546240,
+  "head_weight_bytes": 656670720,
+  "measured_projection_read_seconds": 0.06637435,
+  "measured_head_read_seconds": 0.10421911,
+  "weight_only_practical_seconds_per_token": 0.17059346,
+  "weight_only_practical_tokens_per_second": 5.861889429993389,
+  "weight_only_interface_seconds_per_token": 0.1678464,
+  "weight_only_interface_tokens_per_second": 5.957828109509647,
+  "token_major_prefill": [
+    {
+      "context": 8,
+      "weight_read_reference_seconds": 0.63521391
+    },
+    {
+      "context": 32,
+      "weight_read_reference_seconds": 2.22819831
+    },
+    {
+      "context": 128,
+      "weight_read_reference_seconds": 8.60013591
+    },
+    {
+      "context": 512,
+      "weight_read_reference_seconds": 34.08788631
+    },
+    {
+      "context": 1024,
+      "weight_read_reference_seconds": 68.07155351
+    }
+  ],
+  "evidence": {
+    "model_manifest_sha256": "7bfceff7523f62e9e6b0a0e5a6d0c4ecb8de28575127ae3a42f52f01afa197c7",
+    "model_image_sha256": "757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e",
+    "projection_plan_sha256": "35e987bd783f4164f2fc38814818612d648114e1e74de02178dbed2f577c05ce",
+    "projection_session_sha256": "49c8527e3ab2367a392cca99f87cce4d4dcf6e79b934d946bbd2d9e2f7c529ce",
+    "head_plan_sha256": "c1a5ca88d7db7e51be132b2324ccba7650f9ac37c75cdff9d704ccab6b8a7470",
+    "head_session_sha256": "4cfa081633eea0e46a64cd4437f2c96275828ffd7ce82af56e892f8136bd85a4",
+    "analysis_sha256": "d094e81e8babf3fb43d3f59f43bd406f7d466857d817423b362467d7dd985805",
+    "summary_analysis_sha256": "0a340e342758cc90dd5301ee21618332245a242c2fbfca4b96f631dcb63394fe"
+  }
+}

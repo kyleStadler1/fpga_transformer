@@ -26,3 +26,26 @@ read times are 208.416 / 138.945 / 104.219 ms. The session verifies
 chatbot restoration and unchanged boot ID. These exclude hidden loads,
 compute backpressure, KV and other stages, and do not establish tok/s.
 The matching 16-beat head comparison is prepared but not yet measured.
+
+The identical 16-beat head plans pass all 135 trials and verified chatbot
+restoration. Bandwidth is 3.01176 / 4.51754 / 6.02345 GB/s on two / three /
+four ports, about 94.12% of interface ceilings. Head reads take 218.036 /
+145.360 / 109.019 ms. Thus 64-beat head bursts improve raw read throughput
+by about 4.61%, pending validation inside the accelerator.
+
+Combining source/model-matched raw projection and head sessions yields these
+weight-only practical references (not measured chatbot performance):
+
+| Configuration | Practical tok/s | Interface tok/s |
+| --- | ---: | ---: |
+| Deployed 2 projection / 3 head, both 16 beats | 3.520 | 3.741 |
+| Candidate 4 projection at 64 beats / 3 head at 16 | 4.723 | 4.949 |
+| Candidate 4 projection at 64 beats / 4 head at 16 | 5.701 | 5.958 |
+| Both readers 64 beats, 4 projection / 3 head | 4.870 | 4.949 |
+| Both readers 64 beats, 4 projection / 4 head | 5.862 | 5.958 |
+
+`tools.read_probe_weight_bound` revalidates raw trials/restoration and exact
+full production partitions before computing these references. Its JSON also
+records token-major prefill weight-read times for all five target contexts.
+KV, norms/scales, activations, compute and host dependencies are excluded;
+remaining whole-model gaps and tiled-prefill limits still require measurement.
