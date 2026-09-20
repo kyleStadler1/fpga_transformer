@@ -1,0 +1,3056 @@
+{
+  "passed": true,
+  "commands": 380,
+  "identical_fixture_manifest": true,
+  "rows": [
+    {
+      "case": 0,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 616,
+      "eight_cycles": 527,
+      "speed_ratio": 1.1688804554079697
+    },
+    {
+      "case": 1,
+      "tokens": 17,
+      "position": 8,
+      "four_cycles": 4644,
+      "eight_cycles": 4289,
+      "speed_ratio": 1.0827698764280718
+    },
+    {
+      "case": 2,
+      "tokens": 4096,
+      "position": 4095,
+      "four_cycles": 1137868,
+      "eight_cycles": 1074866,
+      "speed_ratio": 1.0586138179084648
+    },
+    {
+      "case": 3,
+      "tokens": 4096,
+      "position": 0,
+      "four_cycles": 921039,
+      "eight_cycles": 858159,
+      "speed_ratio": 1.0732731346988145
+    },
+    {
+      "case": 4,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1722,
+      "eight_cycles": 1586,
+      "speed_ratio": 1.085750315258512
+    },
+    {
+      "case": 5,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1713,
+      "eight_cycles": 1573,
+      "speed_ratio": 1.0890019071837254
+    },
+    {
+      "case": 6,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1740,
+      "eight_cycles": 1564,
+      "speed_ratio": 1.1125319693094629
+    },
+    {
+      "case": 7,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1718,
+      "eight_cycles": 1589,
+      "speed_ratio": 1.08118313404657
+    },
+    {
+      "case": 8,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1719,
+      "eight_cycles": 1554,
+      "speed_ratio": 1.106177606177606
+    },
+    {
+      "case": 9,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1719,
+      "eight_cycles": 1567,
+      "speed_ratio": 1.0970006381620931
+    },
+    {
+      "case": 10,
+      "tokens": 2,
+      "position": 0,
+      "four_cycles": 654,
+      "eight_cycles": 525,
+      "speed_ratio": 1.2457142857142858
+    },
+    {
+      "case": 11,
+      "tokens": 2,
+      "position": 0,
+      "four_cycles": 714,
+      "eight_cycles": 618,
+      "speed_ratio": 1.1553398058252426
+    },
+    {
+      "case": 12,
+      "tokens": 2,
+      "position": 0,
+      "four_cycles": 716,
+      "eight_cycles": 593,
+      "speed_ratio": 1.2074198988195615
+    },
+    {
+      "case": 13,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1517,
+      "eight_cycles": 1346,
+      "speed_ratio": 1.1270430906389302
+    },
+    {
+      "case": 14,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1572,
+      "eight_cycles": 1405,
+      "speed_ratio": 1.1188612099644129
+    },
+    {
+      "case": 15,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1618,
+      "eight_cycles": 1481,
+      "speed_ratio": 1.0925050641458474
+    },
+    {
+      "case": 16,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1675,
+      "eight_cycles": 1508,
+      "speed_ratio": 1.1107427055702919
+    },
+    {
+      "case": 17,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1707,
+      "eight_cycles": 1545,
+      "speed_ratio": 1.104854368932039
+    },
+    {
+      "case": 18,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1506,
+      "eight_cycles": 1349,
+      "speed_ratio": 1.1163825055596739
+    },
+    {
+      "case": 19,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1578,
+      "eight_cycles": 1424,
+      "speed_ratio": 1.1081460674157304
+    },
+    {
+      "case": 20,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1608,
+      "eight_cycles": 1461,
+      "speed_ratio": 1.1006160164271048
+    },
+    {
+      "case": 21,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1668,
+      "eight_cycles": 1525,
+      "speed_ratio": 1.0937704918032787
+    },
+    {
+      "case": 22,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1732,
+      "eight_cycles": 1572,
+      "speed_ratio": 1.1017811704834606
+    },
+    {
+      "case": 23,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1515,
+      "eight_cycles": 1364,
+      "speed_ratio": 1.1107038123167154
+    },
+    {
+      "case": 24,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1573,
+      "eight_cycles": 1408,
+      "speed_ratio": 1.1171875
+    },
+    {
+      "case": 25,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1600,
+      "eight_cycles": 1459,
+      "speed_ratio": 1.0966415352981493
+    },
+    {
+      "case": 26,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1666,
+      "eight_cycles": 1510,
+      "speed_ratio": 1.1033112582781457
+    },
+    {
+      "case": 27,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1726,
+      "eight_cycles": 1557,
+      "speed_ratio": 1.1085420680796403
+    },
+    {
+      "case": 28,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1512,
+      "eight_cycles": 1349,
+      "speed_ratio": 1.1208302446256486
+    },
+    {
+      "case": 29,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1574,
+      "eight_cycles": 1392,
+      "speed_ratio": 1.1307471264367817
+    },
+    {
+      "case": 30,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1617,
+      "eight_cycles": 1460,
+      "speed_ratio": 1.1075342465753424
+    },
+    {
+      "case": 31,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1684,
+      "eight_cycles": 1520,
+      "speed_ratio": 1.1078947368421053
+    },
+    {
+      "case": 32,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1727,
+      "eight_cycles": 1575,
+      "speed_ratio": 1.0965079365079364
+    },
+    {
+      "case": 33,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1501,
+      "eight_cycles": 1353,
+      "speed_ratio": 1.1093865484109386
+    },
+    {
+      "case": 34,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1555,
+      "eight_cycles": 1415,
+      "speed_ratio": 1.098939929328622
+    },
+    {
+      "case": 35,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1636,
+      "eight_cycles": 1448,
+      "speed_ratio": 1.1298342541436464
+    },
+    {
+      "case": 36,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1689,
+      "eight_cycles": 1507,
+      "speed_ratio": 1.1207697412076973
+    },
+    {
+      "case": 37,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1724,
+      "eight_cycles": 1575,
+      "speed_ratio": 1.0946031746031746
+    },
+    {
+      "case": 38,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1519,
+      "eight_cycles": 1353,
+      "speed_ratio": 1.1226903178122691
+    },
+    {
+      "case": 39,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1570,
+      "eight_cycles": 1415,
+      "speed_ratio": 1.1095406360424027
+    },
+    {
+      "case": 40,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1628,
+      "eight_cycles": 1485,
+      "speed_ratio": 1.0962962962962963
+    },
+    {
+      "case": 41,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1671,
+      "eight_cycles": 1528,
+      "speed_ratio": 1.093586387434555
+    },
+    {
+      "case": 42,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1722,
+      "eight_cycles": 1562,
+      "speed_ratio": 1.1024327784891166
+    },
+    {
+      "case": 43,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1523,
+      "eight_cycles": 1355,
+      "speed_ratio": 1.1239852398523986
+    },
+    {
+      "case": 44,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1567,
+      "eight_cycles": 1423,
+      "speed_ratio": 1.101194659170766
+    },
+    {
+      "case": 45,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1636,
+      "eight_cycles": 1463,
+      "speed_ratio": 1.1182501708817498
+    },
+    {
+      "case": 46,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1682,
+      "eight_cycles": 1529,
+      "speed_ratio": 1.1000654022236755
+    },
+    {
+      "case": 47,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1713,
+      "eight_cycles": 1565,
+      "speed_ratio": 1.0945686900958467
+    },
+    {
+      "case": 48,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1522,
+      "eight_cycles": 1358,
+      "speed_ratio": 1.1207658321060383
+    },
+    {
+      "case": 49,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1564,
+      "eight_cycles": 1394,
+      "speed_ratio": 1.1219512195121952
+    },
+    {
+      "case": 50,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1606,
+      "eight_cycles": 1457,
+      "speed_ratio": 1.1022649279341112
+    },
+    {
+      "case": 51,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1683,
+      "eight_cycles": 1538,
+      "speed_ratio": 1.0942782834850455
+    },
+    {
+      "case": 52,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1676,
+      "eight_cycles": 1510,
+      "speed_ratio": 1.1099337748344371
+    },
+    {
+      "case": 53,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1511,
+      "eight_cycles": 1363,
+      "speed_ratio": 1.1085840058694056
+    },
+    {
+      "case": 54,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1565,
+      "eight_cycles": 1419,
+      "speed_ratio": 1.1028893587033122
+    },
+    {
+      "case": 55,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1608,
+      "eight_cycles": 1463,
+      "speed_ratio": 1.0991114149008885
+    },
+    {
+      "case": 56,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1682,
+      "eight_cycles": 1513,
+      "speed_ratio": 1.1116986120290813
+    },
+    {
+      "case": 57,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1709,
+      "eight_cycles": 1569,
+      "speed_ratio": 1.0892288081580626
+    },
+    {
+      "case": 58,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1508,
+      "eight_cycles": 1357,
+      "speed_ratio": 1.1112748710390568
+    },
+    {
+      "case": 59,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1566,
+      "eight_cycles": 1410,
+      "speed_ratio": 1.1106382978723404
+    },
+    {
+      "case": 60,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1614,
+      "eight_cycles": 1481,
+      "speed_ratio": 1.0898041863605672
+    },
+    {
+      "case": 61,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1686,
+      "eight_cycles": 1516,
+      "speed_ratio": 1.1121372031662269
+    },
+    {
+      "case": 62,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1728,
+      "eight_cycles": 1566,
+      "speed_ratio": 1.103448275862069
+    },
+    {
+      "case": 63,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1520,
+      "eight_cycles": 1352,
+      "speed_ratio": 1.1242603550295858
+    },
+    {
+      "case": 64,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1565,
+      "eight_cycles": 1406,
+      "speed_ratio": 1.1130867709815078
+    },
+    {
+      "case": 65,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1628,
+      "eight_cycles": 1466,
+      "speed_ratio": 1.1105047748976808
+    },
+    {
+      "case": 66,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1687,
+      "eight_cycles": 1517,
+      "speed_ratio": 1.1120632827949901
+    },
+    {
+      "case": 67,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1718,
+      "eight_cycles": 1600,
+      "speed_ratio": 1.07375
+    },
+    {
+      "case": 68,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1513,
+      "eight_cycles": 1363,
+      "speed_ratio": 1.1100513573000734
+    },
+    {
+      "case": 69,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1557,
+      "eight_cycles": 1392,
+      "speed_ratio": 1.1185344827586208
+    },
+    {
+      "case": 70,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1630,
+      "eight_cycles": 1466,
+      "speed_ratio": 1.111869031377899
+    },
+    {
+      "case": 71,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1685,
+      "eight_cycles": 1512,
+      "speed_ratio": 1.1144179894179893
+    },
+    {
+      "case": 72,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1746,
+      "eight_cycles": 1575,
+      "speed_ratio": 1.1085714285714285
+    },
+    {
+      "case": 73,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1514,
+      "eight_cycles": 1359,
+      "speed_ratio": 1.1140544518027962
+    },
+    {
+      "case": 74,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1571,
+      "eight_cycles": 1408,
+      "speed_ratio": 1.1157670454545454
+    },
+    {
+      "case": 75,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1613,
+      "eight_cycles": 1451,
+      "speed_ratio": 1.1116471399035148
+    },
+    {
+      "case": 76,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1688,
+      "eight_cycles": 1504,
+      "speed_ratio": 1.122340425531915
+    },
+    {
+      "case": 77,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1709,
+      "eight_cycles": 1586,
+      "speed_ratio": 1.0775535939470366
+    },
+    {
+      "case": 78,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1526,
+      "eight_cycles": 1374,
+      "speed_ratio": 1.1106259097525473
+    },
+    {
+      "case": 79,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1569,
+      "eight_cycles": 1411,
+      "speed_ratio": 1.1119773210489015
+    },
+    {
+      "case": 80,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1625,
+      "eight_cycles": 1457,
+      "speed_ratio": 1.115305422100206
+    },
+    {
+      "case": 81,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1657,
+      "eight_cycles": 1527,
+      "speed_ratio": 1.0851342501637198
+    },
+    {
+      "case": 82,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1729,
+      "eight_cycles": 1575,
+      "speed_ratio": 1.0977777777777777
+    },
+    {
+      "case": 83,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1503,
+      "eight_cycles": 1360,
+      "speed_ratio": 1.1051470588235295
+    },
+    {
+      "case": 84,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1574,
+      "eight_cycles": 1406,
+      "speed_ratio": 1.1194879089615932
+    },
+    {
+      "case": 85,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1605,
+      "eight_cycles": 1446,
+      "speed_ratio": 1.1099585062240664
+    },
+    {
+      "case": 86,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1686,
+      "eight_cycles": 1559,
+      "speed_ratio": 1.0814624759461193
+    },
+    {
+      "case": 87,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1741,
+      "eight_cycles": 1575,
+      "speed_ratio": 1.1053968253968254
+    },
+    {
+      "case": 88,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1528,
+      "eight_cycles": 1344,
+      "speed_ratio": 1.1369047619047619
+    },
+    {
+      "case": 89,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1571,
+      "eight_cycles": 1418,
+      "speed_ratio": 1.1078984485190408
+    },
+    {
+      "case": 90,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1621,
+      "eight_cycles": 1480,
+      "speed_ratio": 1.0952702702702704
+    },
+    {
+      "case": 91,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1667,
+      "eight_cycles": 1517,
+      "speed_ratio": 1.09887936717205
+    },
+    {
+      "case": 92,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1728,
+      "eight_cycles": 1580,
+      "speed_ratio": 1.0936708860759494
+    },
+    {
+      "case": 93,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1509,
+      "eight_cycles": 1353,
+      "speed_ratio": 1.1152993348115299
+    },
+    {
+      "case": 94,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1556,
+      "eight_cycles": 1409,
+      "speed_ratio": 1.1043293115684882
+    },
+    {
+      "case": 95,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1598,
+      "eight_cycles": 1471,
+      "speed_ratio": 1.0863358259687288
+    },
+    {
+      "case": 96,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1670,
+      "eight_cycles": 1544,
+      "speed_ratio": 1.0816062176165804
+    },
+    {
+      "case": 97,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1737,
+      "eight_cycles": 1554,
+      "speed_ratio": 1.1177606177606179
+    },
+    {
+      "case": 98,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1511,
+      "eight_cycles": 1344,
+      "speed_ratio": 1.1242559523809523
+    },
+    {
+      "case": 99,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1590,
+      "eight_cycles": 1409,
+      "speed_ratio": 1.1284599006387508
+    },
+    {
+      "case": 100,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1627,
+      "eight_cycles": 1464,
+      "speed_ratio": 1.1113387978142077
+    },
+    {
+      "case": 101,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1663,
+      "eight_cycles": 1520,
+      "speed_ratio": 1.0940789473684212
+    },
+    {
+      "case": 102,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1726,
+      "eight_cycles": 1581,
+      "speed_ratio": 1.0917141049968375
+    },
+    {
+      "case": 103,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1521,
+      "eight_cycles": 1353,
+      "speed_ratio": 1.124168514412417
+    },
+    {
+      "case": 104,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1572,
+      "eight_cycles": 1401,
+      "speed_ratio": 1.1220556745182013
+    },
+    {
+      "case": 105,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1622,
+      "eight_cycles": 1476,
+      "speed_ratio": 1.0989159891598916
+    },
+    {
+      "case": 106,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1677,
+      "eight_cycles": 1518,
+      "speed_ratio": 1.1047430830039526
+    },
+    {
+      "case": 107,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1755,
+      "eight_cycles": 1575,
+      "speed_ratio": 1.1142857142857143
+    },
+    {
+      "case": 108,
+      "tokens": 5,
+      "position": 0,
+      "four_cycles": 1520,
+      "eight_cycles": 1350,
+      "speed_ratio": 1.125925925925926
+    },
+    {
+      "case": 109,
+      "tokens": 5,
+      "position": 1,
+      "four_cycles": 1560,
+      "eight_cycles": 1402,
+      "speed_ratio": 1.1126961483594864
+    },
+    {
+      "case": 110,
+      "tokens": 5,
+      "position": 2,
+      "four_cycles": 1616,
+      "eight_cycles": 1452,
+      "speed_ratio": 1.1129476584022038
+    },
+    {
+      "case": 111,
+      "tokens": 5,
+      "position": 3,
+      "four_cycles": 1676,
+      "eight_cycles": 1516,
+      "speed_ratio": 1.1055408970976253
+    },
+    {
+      "case": 112,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1736,
+      "eight_cycles": 1572,
+      "speed_ratio": 1.104325699745547
+    },
+    {
+      "case": 113,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 618,
+      "eight_cycles": 518,
+      "speed_ratio": 1.193050193050193
+    },
+    {
+      "case": 114,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 764,
+      "eight_cycles": 649,
+      "speed_ratio": 1.177195685670262
+    },
+    {
+      "case": 115,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1166,
+      "eight_cycles": 1028,
+      "speed_ratio": 1.1342412451361867
+    },
+    {
+      "case": 116,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1318,
+      "eight_cycles": 1200,
+      "speed_ratio": 1.0983333333333334
+    },
+    {
+      "case": 117,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1729,
+      "eight_cycles": 1549,
+      "speed_ratio": 1.1162040025823112
+    },
+    {
+      "case": 118,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 619,
+      "eight_cycles": 517,
+      "speed_ratio": 1.1972920696324951
+    },
+    {
+      "case": 119,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 774,
+      "eight_cycles": 688,
+      "speed_ratio": 1.125
+    },
+    {
+      "case": 120,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1185,
+      "eight_cycles": 1044,
+      "speed_ratio": 1.1350574712643677
+    },
+    {
+      "case": 121,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1318,
+      "eight_cycles": 1168,
+      "speed_ratio": 1.1284246575342465
+    },
+    {
+      "case": 122,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1706,
+      "eight_cycles": 1564,
+      "speed_ratio": 1.0907928388746804
+    },
+    {
+      "case": 123,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 619,
+      "eight_cycles": 533,
+      "speed_ratio": 1.1613508442776737
+    },
+    {
+      "case": 124,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 797,
+      "eight_cycles": 670,
+      "speed_ratio": 1.18955223880597
+    },
+    {
+      "case": 125,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1183,
+      "eight_cycles": 1029,
+      "speed_ratio": 1.1496598639455782
+    },
+    {
+      "case": 126,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1314,
+      "eight_cycles": 1209,
+      "speed_ratio": 1.086848635235732
+    },
+    {
+      "case": 127,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1732,
+      "eight_cycles": 1572,
+      "speed_ratio": 1.1017811704834606
+    },
+    {
+      "case": 128,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 610,
+      "eight_cycles": 519,
+      "speed_ratio": 1.1753371868978806
+    },
+    {
+      "case": 129,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 771,
+      "eight_cycles": 665,
+      "speed_ratio": 1.1593984962406014
+    },
+    {
+      "case": 130,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1186,
+      "eight_cycles": 1045,
+      "speed_ratio": 1.1349282296650718
+    },
+    {
+      "case": 131,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1336,
+      "eight_cycles": 1191,
+      "speed_ratio": 1.1217464315701091
+    },
+    {
+      "case": 132,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1710,
+      "eight_cycles": 1568,
+      "speed_ratio": 1.090561224489796
+    },
+    {
+      "case": 133,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 618,
+      "eight_cycles": 523,
+      "speed_ratio": 1.181644359464627
+    },
+    {
+      "case": 134,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 770,
+      "eight_cycles": 648,
+      "speed_ratio": 1.1882716049382716
+    },
+    {
+      "case": 135,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1180,
+      "eight_cycles": 1036,
+      "speed_ratio": 1.138996138996139
+    },
+    {
+      "case": 136,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1334,
+      "eight_cycles": 1187,
+      "speed_ratio": 1.1238416175231676
+    },
+    {
+      "case": 137,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1728,
+      "eight_cycles": 1573,
+      "speed_ratio": 1.0985378258105531
+    },
+    {
+      "case": 138,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 622,
+      "eight_cycles": 532,
+      "speed_ratio": 1.169172932330827
+    },
+    {
+      "case": 139,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 774,
+      "eight_cycles": 661,
+      "speed_ratio": 1.1709531013615733
+    },
+    {
+      "case": 140,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1174,
+      "eight_cycles": 1047,
+      "speed_ratio": 1.1212989493791785
+    },
+    {
+      "case": 141,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1376,
+      "eight_cycles": 1183,
+      "speed_ratio": 1.1631445477599325
+    },
+    {
+      "case": 142,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1722,
+      "eight_cycles": 1566,
+      "speed_ratio": 1.0996168582375478
+    },
+    {
+      "case": 143,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 620,
+      "eight_cycles": 519,
+      "speed_ratio": 1.1946050096339114
+    },
+    {
+      "case": 144,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 786,
+      "eight_cycles": 669,
+      "speed_ratio": 1.1748878923766817
+    },
+    {
+      "case": 145,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1179,
+      "eight_cycles": 1055,
+      "speed_ratio": 1.1175355450236968
+    },
+    {
+      "case": 146,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1320,
+      "eight_cycles": 1190,
+      "speed_ratio": 1.1092436974789917
+    },
+    {
+      "case": 147,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1731,
+      "eight_cycles": 1587,
+      "speed_ratio": 1.0907372400756143
+    },
+    {
+      "case": 148,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 617,
+      "eight_cycles": 524,
+      "speed_ratio": 1.1774809160305344
+    },
+    {
+      "case": 149,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 766,
+      "eight_cycles": 659,
+      "speed_ratio": 1.1623672230652504
+    },
+    {
+      "case": 150,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1179,
+      "eight_cycles": 1049,
+      "speed_ratio": 1.1239275500476644
+    },
+    {
+      "case": 151,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1310,
+      "eight_cycles": 1174,
+      "speed_ratio": 1.1158432708688246
+    },
+    {
+      "case": 152,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1663,
+      "eight_cycles": 1512,
+      "speed_ratio": 1.0998677248677249
+    },
+    {
+      "case": 153,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 608,
+      "eight_cycles": 526,
+      "speed_ratio": 1.155893536121673
+    },
+    {
+      "case": 154,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 769,
+      "eight_cycles": 689,
+      "speed_ratio": 1.11611030478955
+    },
+    {
+      "case": 155,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1164,
+      "eight_cycles": 1059,
+      "speed_ratio": 1.0991501416430596
+    },
+    {
+      "case": 156,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1327,
+      "eight_cycles": 1178,
+      "speed_ratio": 1.1264855687606112
+    },
+    {
+      "case": 157,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1729,
+      "eight_cycles": 1565,
+      "speed_ratio": 1.1047923322683706
+    },
+    {
+      "case": 158,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 623,
+      "eight_cycles": 516,
+      "speed_ratio": 1.2073643410852712
+    },
+    {
+      "case": 159,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 790,
+      "eight_cycles": 653,
+      "speed_ratio": 1.209800918836141
+    },
+    {
+      "case": 160,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1178,
+      "eight_cycles": 1046,
+      "speed_ratio": 1.1261950286806883
+    },
+    {
+      "case": 161,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1333,
+      "eight_cycles": 1187,
+      "speed_ratio": 1.122999157540017
+    },
+    {
+      "case": 162,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1730,
+      "eight_cycles": 1585,
+      "speed_ratio": 1.0914826498422714
+    },
+    {
+      "case": 163,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 625,
+      "eight_cycles": 529,
+      "speed_ratio": 1.1814744801512287
+    },
+    {
+      "case": 164,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 764,
+      "eight_cycles": 671,
+      "speed_ratio": 1.1385991058122205
+    },
+    {
+      "case": 165,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1172,
+      "eight_cycles": 1045,
+      "speed_ratio": 1.121531100478469
+    },
+    {
+      "case": 166,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1349,
+      "eight_cycles": 1185,
+      "speed_ratio": 1.1383966244725738
+    },
+    {
+      "case": 167,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1751,
+      "eight_cycles": 1559,
+      "speed_ratio": 1.123155869146889
+    },
+    {
+      "case": 168,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 600,
+      "eight_cycles": 509,
+      "speed_ratio": 1.1787819253438114
+    },
+    {
+      "case": 169,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 773,
+      "eight_cycles": 659,
+      "speed_ratio": 1.17298937784522
+    },
+    {
+      "case": 170,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1193,
+      "eight_cycles": 1039,
+      "speed_ratio": 1.1482194417709335
+    },
+    {
+      "case": 171,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1329,
+      "eight_cycles": 1184,
+      "speed_ratio": 1.1224662162162162
+    },
+    {
+      "case": 172,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1729,
+      "eight_cycles": 1574,
+      "speed_ratio": 1.0984752223634053
+    },
+    {
+      "case": 173,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 615,
+      "eight_cycles": 522,
+      "speed_ratio": 1.1781609195402298
+    },
+    {
+      "case": 174,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 769,
+      "eight_cycles": 672,
+      "speed_ratio": 1.1443452380952381
+    },
+    {
+      "case": 175,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1162,
+      "eight_cycles": 1047,
+      "speed_ratio": 1.1098376313276026
+    },
+    {
+      "case": 176,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1326,
+      "eight_cycles": 1205,
+      "speed_ratio": 1.1004149377593362
+    },
+    {
+      "case": 177,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1736,
+      "eight_cycles": 1580,
+      "speed_ratio": 1.09873417721519
+    },
+    {
+      "case": 178,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 626,
+      "eight_cycles": 525,
+      "speed_ratio": 1.1923809523809523
+    },
+    {
+      "case": 179,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 793,
+      "eight_cycles": 653,
+      "speed_ratio": 1.214395099540582
+    },
+    {
+      "case": 180,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1174,
+      "eight_cycles": 1052,
+      "speed_ratio": 1.1159695817490494
+    },
+    {
+      "case": 181,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1337,
+      "eight_cycles": 1200,
+      "speed_ratio": 1.1141666666666667
+    },
+    {
+      "case": 182,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1710,
+      "eight_cycles": 1577,
+      "speed_ratio": 1.0843373493975903
+    },
+    {
+      "case": 183,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 622,
+      "eight_cycles": 518,
+      "speed_ratio": 1.2007722007722008
+    },
+    {
+      "case": 184,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 772,
+      "eight_cycles": 643,
+      "speed_ratio": 1.2006220839813375
+    },
+    {
+      "case": 185,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1181,
+      "eight_cycles": 1045,
+      "speed_ratio": 1.1301435406698566
+    },
+    {
+      "case": 186,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1323,
+      "eight_cycles": 1182,
+      "speed_ratio": 1.119289340101523
+    },
+    {
+      "case": 187,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1726,
+      "eight_cycles": 1579,
+      "speed_ratio": 1.0930968967701076
+    },
+    {
+      "case": 188,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 622,
+      "eight_cycles": 520,
+      "speed_ratio": 1.1961538461538461
+    },
+    {
+      "case": 189,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 760,
+      "eight_cycles": 694,
+      "speed_ratio": 1.095100864553314
+    },
+    {
+      "case": 190,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1175,
+      "eight_cycles": 1052,
+      "speed_ratio": 1.1169201520912548
+    },
+    {
+      "case": 191,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1342,
+      "eight_cycles": 1193,
+      "speed_ratio": 1.1248952221290864
+    },
+    {
+      "case": 192,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1729,
+      "eight_cycles": 1565,
+      "speed_ratio": 1.1047923322683706
+    },
+    {
+      "case": 193,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 629,
+      "eight_cycles": 536,
+      "speed_ratio": 1.1735074626865671
+    },
+    {
+      "case": 194,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 777,
+      "eight_cycles": 658,
+      "speed_ratio": 1.1808510638297873
+    },
+    {
+      "case": 195,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1167,
+      "eight_cycles": 1039,
+      "speed_ratio": 1.1231953801732435
+    },
+    {
+      "case": 196,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1324,
+      "eight_cycles": 1208,
+      "speed_ratio": 1.096026490066225
+    },
+    {
+      "case": 197,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1749,
+      "eight_cycles": 1574,
+      "speed_ratio": 1.1111817026683608
+    },
+    {
+      "case": 198,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 611,
+      "eight_cycles": 511,
+      "speed_ratio": 1.1956947162426614
+    },
+    {
+      "case": 199,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 776,
+      "eight_cycles": 671,
+      "speed_ratio": 1.1564828614008942
+    },
+    {
+      "case": 200,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1177,
+      "eight_cycles": 1043,
+      "speed_ratio": 1.1284755512943432
+    },
+    {
+      "case": 201,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1334,
+      "eight_cycles": 1193,
+      "speed_ratio": 1.118189438390612
+    },
+    {
+      "case": 202,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1722,
+      "eight_cycles": 1545,
+      "speed_ratio": 1.1145631067961166
+    },
+    {
+      "case": 203,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 625,
+      "eight_cycles": 523,
+      "speed_ratio": 1.1950286806883366
+    },
+    {
+      "case": 204,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 778,
+      "eight_cycles": 662,
+      "speed_ratio": 1.1752265861027191
+    },
+    {
+      "case": 205,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1177,
+      "eight_cycles": 1040,
+      "speed_ratio": 1.1317307692307692
+    },
+    {
+      "case": 206,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1319,
+      "eight_cycles": 1174,
+      "speed_ratio": 1.1235093696763203
+    },
+    {
+      "case": 207,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1742,
+      "eight_cycles": 1569,
+      "speed_ratio": 1.110261312938177
+    },
+    {
+      "case": 208,
+      "tokens": 1,
+      "position": 0,
+      "four_cycles": 617,
+      "eight_cycles": 509,
+      "speed_ratio": 1.2121807465618861
+    },
+    {
+      "case": 209,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 772,
+      "eight_cycles": 662,
+      "speed_ratio": 1.1661631419939578
+    },
+    {
+      "case": 210,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1163,
+      "eight_cycles": 1048,
+      "speed_ratio": 1.109732824427481
+    },
+    {
+      "case": 211,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1324,
+      "eight_cycles": 1191,
+      "speed_ratio": 1.1116708648194795
+    },
+    {
+      "case": 212,
+      "tokens": 5,
+      "position": 4,
+      "four_cycles": 1745,
+      "eight_cycles": 1571,
+      "speed_ratio": 1.1107574793125399
+    },
+    {
+      "case": 213,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4710,
+      "eight_cycles": 4338,
+      "speed_ratio": 1.0857538035961272
+    },
+    {
+      "case": 214,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4641,
+      "eight_cycles": 4326,
+      "speed_ratio": 1.0728155339805825
+    },
+    {
+      "case": 215,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4659,
+      "eight_cycles": 4317,
+      "speed_ratio": 1.079221681723419
+    },
+    {
+      "case": 216,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4679,
+      "eight_cycles": 4321,
+      "speed_ratio": 1.0828511918537376
+    },
+    {
+      "case": 217,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4668,
+      "eight_cycles": 4322,
+      "speed_ratio": 1.080055529847293
+    },
+    {
+      "case": 218,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4668,
+      "eight_cycles": 4355,
+      "speed_ratio": 1.0718714121699195
+    },
+    {
+      "case": 219,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4677,
+      "eight_cycles": 4345,
+      "speed_ratio": 1.076409666283084
+    },
+    {
+      "case": 220,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4667,
+      "eight_cycles": 4340,
+      "speed_ratio": 1.0753456221198157
+    },
+    {
+      "case": 221,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4648,
+      "eight_cycles": 4320,
+      "speed_ratio": 1.075925925925926
+    },
+    {
+      "case": 222,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4669,
+      "eight_cycles": 4315,
+      "speed_ratio": 1.0820393974507532
+    },
+    {
+      "case": 223,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4655,
+      "eight_cycles": 4330,
+      "speed_ratio": 1.0750577367205543
+    },
+    {
+      "case": 224,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4693,
+      "eight_cycles": 4340,
+      "speed_ratio": 1.081336405529954
+    },
+    {
+      "case": 225,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4660,
+      "eight_cycles": 4326,
+      "speed_ratio": 1.0772075820619509
+    },
+    {
+      "case": 226,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4658,
+      "eight_cycles": 4336,
+      "speed_ratio": 1.0742619926199262
+    },
+    {
+      "case": 227,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4672,
+      "eight_cycles": 4359,
+      "speed_ratio": 1.0718054599678826
+    },
+    {
+      "case": 228,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4701,
+      "eight_cycles": 4327,
+      "speed_ratio": 1.0864340189507742
+    },
+    {
+      "case": 229,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4643,
+      "eight_cycles": 4307,
+      "speed_ratio": 1.078012537729278
+    },
+    {
+      "case": 230,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4688,
+      "eight_cycles": 4354,
+      "speed_ratio": 1.076711070280202
+    },
+    {
+      "case": 231,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4660,
+      "eight_cycles": 4308,
+      "speed_ratio": 1.0817084493964717
+    },
+    {
+      "case": 232,
+      "tokens": 16,
+      "position": 15,
+      "four_cycles": 4692,
+      "eight_cycles": 4316,
+      "speed_ratio": 1.087117701575533
+    },
+    {
+      "case": 233,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8569,
+      "eight_cycles": 7968,
+      "speed_ratio": 1.0754267068273093
+    },
+    {
+      "case": 234,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8582,
+      "eight_cycles": 8026,
+      "speed_ratio": 1.069274856715674
+    },
+    {
+      "case": 235,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8547,
+      "eight_cycles": 7995,
+      "speed_ratio": 1.0690431519699812
+    },
+    {
+      "case": 236,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8571,
+      "eight_cycles": 8016,
+      "speed_ratio": 1.0692365269461077
+    },
+    {
+      "case": 237,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8544,
+      "eight_cycles": 8061,
+      "speed_ratio": 1.0599181243021958
+    },
+    {
+      "case": 238,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8512,
+      "eight_cycles": 8026,
+      "speed_ratio": 1.0605532020931971
+    },
+    {
+      "case": 239,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8528,
+      "eight_cycles": 7982,
+      "speed_ratio": 1.0684039087947883
+    },
+    {
+      "case": 240,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8597,
+      "eight_cycles": 8021,
+      "speed_ratio": 1.0718114948260815
+    },
+    {
+      "case": 241,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8534,
+      "eight_cycles": 8020,
+      "speed_ratio": 1.0640897755610972
+    },
+    {
+      "case": 242,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8541,
+      "eight_cycles": 8037,
+      "speed_ratio": 1.0627099664053752
+    },
+    {
+      "case": 243,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8534,
+      "eight_cycles": 7956,
+      "speed_ratio": 1.0726495726495726
+    },
+    {
+      "case": 244,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8564,
+      "eight_cycles": 7981,
+      "speed_ratio": 1.0730484901641397
+    },
+    {
+      "case": 245,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8558,
+      "eight_cycles": 8051,
+      "speed_ratio": 1.0629735436591727
+    },
+    {
+      "case": 246,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8567,
+      "eight_cycles": 8018,
+      "speed_ratio": 1.0684709403841357
+    },
+    {
+      "case": 247,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8546,
+      "eight_cycles": 8054,
+      "speed_ratio": 1.0610876583064315
+    },
+    {
+      "case": 248,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8536,
+      "eight_cycles": 8072,
+      "speed_ratio": 1.0574826560951438
+    },
+    {
+      "case": 249,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8569,
+      "eight_cycles": 8051,
+      "speed_ratio": 1.0643398335610483
+    },
+    {
+      "case": 250,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8565,
+      "eight_cycles": 8005,
+      "speed_ratio": 1.0699562773266709
+    },
+    {
+      "case": 251,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8492,
+      "eight_cycles": 7995,
+      "speed_ratio": 1.0621638524077548
+    },
+    {
+      "case": 252,
+      "tokens": 30,
+      "position": 29,
+      "four_cycles": 8584,
+      "eight_cycles": 8002,
+      "speed_ratio": 1.0727318170457385
+    },
+    {
+      "case": 253,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37440,
+      "eight_cycles": 35361,
+      "speed_ratio": 1.0587935861542377
+    },
+    {
+      "case": 254,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37357,
+      "eight_cycles": 35273,
+      "speed_ratio": 1.0590820174070819
+    },
+    {
+      "case": 255,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37473,
+      "eight_cycles": 35264,
+      "speed_ratio": 1.0626417876588021
+    },
+    {
+      "case": 256,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37434,
+      "eight_cycles": 35256,
+      "speed_ratio": 1.061776718856365
+    },
+    {
+      "case": 257,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37390,
+      "eight_cycles": 35322,
+      "speed_ratio": 1.0585470811392332
+    },
+    {
+      "case": 258,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37389,
+      "eight_cycles": 35269,
+      "speed_ratio": 1.0601094445547081
+    },
+    {
+      "case": 259,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37470,
+      "eight_cycles": 35227,
+      "speed_ratio": 1.0636727510148465
+    },
+    {
+      "case": 260,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37478,
+      "eight_cycles": 35239,
+      "speed_ratio": 1.0635375578194615
+    },
+    {
+      "case": 261,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37446,
+      "eight_cycles": 35308,
+      "speed_ratio": 1.060552849212643
+    },
+    {
+      "case": 262,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37405,
+      "eight_cycles": 35241,
+      "speed_ratio": 1.0614057489855566
+    },
+    {
+      "case": 263,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37465,
+      "eight_cycles": 35152,
+      "speed_ratio": 1.0657999544833865
+    },
+    {
+      "case": 264,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37394,
+      "eight_cycles": 35308,
+      "speed_ratio": 1.0590800951625694
+    },
+    {
+      "case": 265,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37355,
+      "eight_cycles": 35327,
+      "speed_ratio": 1.057406516262349
+    },
+    {
+      "case": 266,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37408,
+      "eight_cycles": 35361,
+      "speed_ratio": 1.0578886343712
+    },
+    {
+      "case": 267,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37486,
+      "eight_cycles": 35313,
+      "speed_ratio": 1.0615354118879732
+    },
+    {
+      "case": 268,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37373,
+      "eight_cycles": 35259,
+      "speed_ratio": 1.059956323208259
+    },
+    {
+      "case": 269,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37420,
+      "eight_cycles": 35356,
+      "speed_ratio": 1.0583776445299242
+    },
+    {
+      "case": 270,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37411,
+      "eight_cycles": 35302,
+      "speed_ratio": 1.0597416576964478
+    },
+    {
+      "case": 271,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37436,
+      "eight_cycles": 35246,
+      "speed_ratio": 1.0621347103217387
+    },
+    {
+      "case": 272,
+      "tokens": 134,
+      "position": 133,
+      "four_cycles": 37408,
+      "eight_cycles": 35267,
+      "speed_ratio": 1.0607083108855304
+    },
+    {
+      "case": 273,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14600,
+      "eight_cycles": 13783,
+      "speed_ratio": 1.0592759196111152
+    },
+    {
+      "case": 274,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14687,
+      "eight_cycles": 13762,
+      "speed_ratio": 1.0672140677227147
+    },
+    {
+      "case": 275,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14683,
+      "eight_cycles": 13779,
+      "speed_ratio": 1.0656070832426157
+    },
+    {
+      "case": 276,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14677,
+      "eight_cycles": 13768,
+      "speed_ratio": 1.0660226612434631
+    },
+    {
+      "case": 277,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14617,
+      "eight_cycles": 13766,
+      "speed_ratio": 1.061818974284469
+    },
+    {
+      "case": 278,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14635,
+      "eight_cycles": 13742,
+      "speed_ratio": 1.0649832629893756
+    },
+    {
+      "case": 279,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14643,
+      "eight_cycles": 13705,
+      "speed_ratio": 1.0684421743889092
+    },
+    {
+      "case": 280,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14639,
+      "eight_cycles": 13799,
+      "speed_ratio": 1.0608739763750996
+    },
+    {
+      "case": 281,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14699,
+      "eight_cycles": 13784,
+      "speed_ratio": 1.0663813116656993
+    },
+    {
+      "case": 282,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14656,
+      "eight_cycles": 13803,
+      "speed_ratio": 1.061798159820329
+    },
+    {
+      "case": 283,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14641,
+      "eight_cycles": 13776,
+      "speed_ratio": 1.0627903600464577
+    },
+    {
+      "case": 284,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14696,
+      "eight_cycles": 13781,
+      "speed_ratio": 1.066395762281402
+    },
+    {
+      "case": 285,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14666,
+      "eight_cycles": 13777,
+      "speed_ratio": 1.0645278362488204
+    },
+    {
+      "case": 286,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14575,
+      "eight_cycles": 13690,
+      "speed_ratio": 1.064645726807889
+    },
+    {
+      "case": 287,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14590,
+      "eight_cycles": 13730,
+      "speed_ratio": 1.0626365622723961
+    },
+    {
+      "case": 288,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14656,
+      "eight_cycles": 13739,
+      "speed_ratio": 1.0667443045345366
+    },
+    {
+      "case": 289,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14694,
+      "eight_cycles": 13822,
+      "speed_ratio": 1.0630878309940675
+    },
+    {
+      "case": 290,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14640,
+      "eight_cycles": 13804,
+      "speed_ratio": 1.0605621558968414
+    },
+    {
+      "case": 291,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14652,
+      "eight_cycles": 13787,
+      "speed_ratio": 1.0627402625661855
+    },
+    {
+      "case": 292,
+      "tokens": 52,
+      "position": 51,
+      "four_cycles": 14730,
+      "eight_cycles": 13814,
+      "speed_ratio": 1.0663095410453163
+    },
+    {
+      "case": 293,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 24856,
+      "eight_cycles": 23422,
+      "speed_ratio": 1.0612244897959184
+    },
+    {
+      "case": 294,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25019,
+      "eight_cycles": 23703,
+      "speed_ratio": 1.0555203982618233
+    },
+    {
+      "case": 295,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 24929,
+      "eight_cycles": 23393,
+      "speed_ratio": 1.0656606677211131
+    },
+    {
+      "case": 296,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25041,
+      "eight_cycles": 23704,
+      "speed_ratio": 1.0564039824502194
+    },
+    {
+      "case": 297,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25017,
+      "eight_cycles": 23591,
+      "speed_ratio": 1.0604467805519053
+    },
+    {
+      "case": 298,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25036,
+      "eight_cycles": 23601,
+      "speed_ratio": 1.0608025083682895
+    },
+    {
+      "case": 299,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25084,
+      "eight_cycles": 23604,
+      "speed_ratio": 1.0627012370784612
+    },
+    {
+      "case": 300,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25065,
+      "eight_cycles": 23631,
+      "speed_ratio": 1.060683001142567
+    },
+    {
+      "case": 301,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 24979,
+      "eight_cycles": 23531,
+      "speed_ratio": 1.0615358463303728
+    },
+    {
+      "case": 302,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25062,
+      "eight_cycles": 23622,
+      "speed_ratio": 1.0609601219202438
+    },
+    {
+      "case": 303,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25029,
+      "eight_cycles": 23655,
+      "speed_ratio": 1.0580849714648066
+    },
+    {
+      "case": 304,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25040,
+      "eight_cycles": 23579,
+      "speed_ratio": 1.061961915263582
+    },
+    {
+      "case": 305,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25072,
+      "eight_cycles": 23587,
+      "speed_ratio": 1.0629584092932547
+    },
+    {
+      "case": 306,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25015,
+      "eight_cycles": 23601,
+      "speed_ratio": 1.0599127155628998
+    },
+    {
+      "case": 307,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25120,
+      "eight_cycles": 23629,
+      "speed_ratio": 1.0631004274408566
+    },
+    {
+      "case": 308,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25070,
+      "eight_cycles": 23585,
+      "speed_ratio": 1.0629637481450074
+    },
+    {
+      "case": 309,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25037,
+      "eight_cycles": 23477,
+      "speed_ratio": 1.0664480129488436
+    },
+    {
+      "case": 310,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25083,
+      "eight_cycles": 23592,
+      "speed_ratio": 1.0631993896236012
+    },
+    {
+      "case": 311,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 24961,
+      "eight_cycles": 23580,
+      "speed_ratio": 1.0585665818490246
+    },
+    {
+      "case": 312,
+      "tokens": 89,
+      "position": 88,
+      "four_cycles": 25039,
+      "eight_cycles": 23568,
+      "speed_ratio": 1.0624151391717582
+    },
+    {
+      "case": 313,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33339,
+      "eight_cycles": 31410,
+      "speed_ratio": 1.0614135625596943
+    },
+    {
+      "case": 314,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33397,
+      "eight_cycles": 31463,
+      "speed_ratio": 1.06146902711121
+    },
+    {
+      "case": 315,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33916,
+      "eight_cycles": 31993,
+      "speed_ratio": 1.0601068983840216
+    },
+    {
+      "case": 316,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33755,
+      "eight_cycles": 31858,
+      "speed_ratio": 1.0595454830811728
+    },
+    {
+      "case": 317,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33927,
+      "eight_cycles": 31943,
+      "speed_ratio": 1.062110634567824
+    },
+    {
+      "case": 318,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33971,
+      "eight_cycles": 31912,
+      "speed_ratio": 1.0645211832539483
+    },
+    {
+      "case": 319,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33921,
+      "eight_cycles": 32000,
+      "speed_ratio": 1.06003125
+    },
+    {
+      "case": 320,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33869,
+      "eight_cycles": 31988,
+      "speed_ratio": 1.0588033012379643
+    },
+    {
+      "case": 321,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33153,
+      "eight_cycles": 31196,
+      "speed_ratio": 1.0627324015899475
+    },
+    {
+      "case": 322,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33582,
+      "eight_cycles": 31688,
+      "speed_ratio": 1.0597702600353447
+    },
+    {
+      "case": 323,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33955,
+      "eight_cycles": 32060,
+      "speed_ratio": 1.0591079226450406
+    },
+    {
+      "case": 324,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33940,
+      "eight_cycles": 32065,
+      "speed_ratio": 1.0584749727116793
+    },
+    {
+      "case": 325,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33881,
+      "eight_cycles": 32088,
+      "speed_ratio": 1.055877586636749
+    },
+    {
+      "case": 326,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33933,
+      "eight_cycles": 32085,
+      "speed_ratio": 1.0575970079476391
+    },
+    {
+      "case": 327,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33922,
+      "eight_cycles": 31968,
+      "speed_ratio": 1.0611236236236237
+    },
+    {
+      "case": 328,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33941,
+      "eight_cycles": 32031,
+      "speed_ratio": 1.0596297336954825
+    },
+    {
+      "case": 329,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33927,
+      "eight_cycles": 31995,
+      "speed_ratio": 1.0603844350679794
+    },
+    {
+      "case": 330,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33877,
+      "eight_cycles": 32045,
+      "speed_ratio": 1.0571696052426276
+    },
+    {
+      "case": 331,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33974,
+      "eight_cycles": 32006,
+      "speed_ratio": 1.061488470911704
+    },
+    {
+      "case": 332,
+      "tokens": 121,
+      "position": 120,
+      "four_cycles": 33829,
+      "eight_cycles": 31867,
+      "speed_ratio": 1.0615683936360498
+    },
+    {
+      "case": 333,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13979,
+      "eight_cycles": 13067,
+      "speed_ratio": 1.0697941379046454
+    },
+    {
+      "case": 334,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13924,
+      "eight_cycles": 13076,
+      "speed_ratio": 1.064851636586112
+    },
+    {
+      "case": 335,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13946,
+      "eight_cycles": 13085,
+      "speed_ratio": 1.065800534963699
+    },
+    {
+      "case": 336,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13934,
+      "eight_cycles": 13139,
+      "speed_ratio": 1.0605068878910116
+    },
+    {
+      "case": 337,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13965,
+      "eight_cycles": 13098,
+      "speed_ratio": 1.0661933119560238
+    },
+    {
+      "case": 338,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13923,
+      "eight_cycles": 13124,
+      "speed_ratio": 1.060880829015544
+    },
+    {
+      "case": 339,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13936,
+      "eight_cycles": 13092,
+      "speed_ratio": 1.0644668499847234
+    },
+    {
+      "case": 340,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13571,
+      "eight_cycles": 12768,
+      "speed_ratio": 1.0628916040100251
+    },
+    {
+      "case": 341,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13917,
+      "eight_cycles": 13123,
+      "speed_ratio": 1.0605044578221443
+    },
+    {
+      "case": 342,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13644,
+      "eight_cycles": 12858,
+      "speed_ratio": 1.0611292580494633
+    },
+    {
+      "case": 343,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13924,
+      "eight_cycles": 13079,
+      "speed_ratio": 1.064607385885771
+    },
+    {
+      "case": 344,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13971,
+      "eight_cycles": 13159,
+      "speed_ratio": 1.0617068166274033
+    },
+    {
+      "case": 345,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 14022,
+      "eight_cycles": 13110,
+      "speed_ratio": 1.0695652173913044
+    },
+    {
+      "case": 346,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13951,
+      "eight_cycles": 13185,
+      "speed_ratio": 1.0580963215775503
+    },
+    {
+      "case": 347,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13842,
+      "eight_cycles": 13037,
+      "speed_ratio": 1.061747334509473
+    },
+    {
+      "case": 348,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13950,
+      "eight_cycles": 13085,
+      "speed_ratio": 1.0661062285059228
+    },
+    {
+      "case": 349,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13934,
+      "eight_cycles": 13112,
+      "speed_ratio": 1.0626906650396584
+    },
+    {
+      "case": 350,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13970,
+      "eight_cycles": 13072,
+      "speed_ratio": 1.0686964504283967
+    },
+    {
+      "case": 351,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13960,
+      "eight_cycles": 13163,
+      "speed_ratio": 1.0605485071792145
+    },
+    {
+      "case": 352,
+      "tokens": 49,
+      "position": 48,
+      "four_cycles": 13929,
+      "eight_cycles": 13101,
+      "speed_ratio": 1.063201282344859
+    },
+    {
+      "case": 353,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31327,
+      "eight_cycles": 29639,
+      "speed_ratio": 1.0569519889334997
+    },
+    {
+      "case": 354,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31365,
+      "eight_cycles": 29515,
+      "speed_ratio": 1.0626799932237845
+    },
+    {
+      "case": 355,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31299,
+      "eight_cycles": 29502,
+      "speed_ratio": 1.060911124669514
+    },
+    {
+      "case": 356,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31269,
+      "eight_cycles": 29502,
+      "speed_ratio": 1.0598942444580028
+    },
+    {
+      "case": 357,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31342,
+      "eight_cycles": 29460,
+      "speed_ratio": 1.0638832315003395
+    },
+    {
+      "case": 358,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31183,
+      "eight_cycles": 29408,
+      "speed_ratio": 1.060357725788901
+    },
+    {
+      "case": 359,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31318,
+      "eight_cycles": 29543,
+      "speed_ratio": 1.060081914497512
+    },
+    {
+      "case": 360,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31083,
+      "eight_cycles": 29242,
+      "speed_ratio": 1.0629573900553997
+    },
+    {
+      "case": 361,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31431,
+      "eight_cycles": 29463,
+      "speed_ratio": 1.0667956419916504
+    },
+    {
+      "case": 362,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31287,
+      "eight_cycles": 29483,
+      "speed_ratio": 1.061187803140793
+    },
+    {
+      "case": 363,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31263,
+      "eight_cycles": 29506,
+      "speed_ratio": 1.0595472107367994
+    },
+    {
+      "case": 364,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31336,
+      "eight_cycles": 29503,
+      "speed_ratio": 1.0621292749889841
+    },
+    {
+      "case": 365,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31286,
+      "eight_cycles": 29507,
+      "speed_ratio": 1.0602907784593487
+    },
+    {
+      "case": 366,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31281,
+      "eight_cycles": 29646,
+      "speed_ratio": 1.055150779194495
+    },
+    {
+      "case": 367,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31306,
+      "eight_cycles": 29529,
+      "speed_ratio": 1.060178129973924
+    },
+    {
+      "case": 368,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31363,
+      "eight_cycles": 29600,
+      "speed_ratio": 1.0595608108108108
+    },
+    {
+      "case": 369,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31306,
+      "eight_cycles": 29434,
+      "speed_ratio": 1.063599918461643
+    },
+    {
+      "case": 370,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31379,
+      "eight_cycles": 29522,
+      "speed_ratio": 1.0629022423955017
+    },
+    {
+      "case": 371,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31307,
+      "eight_cycles": 29553,
+      "speed_ratio": 1.0593509965147363
+    },
+    {
+      "case": 372,
+      "tokens": 112,
+      "position": 111,
+      "four_cycles": 31343,
+      "eight_cycles": 29407,
+      "speed_ratio": 1.0658346652157649
+    },
+    {
+      "case": 373,
+      "tokens": 2,
+      "position": 1,
+      "four_cycles": 790,
+      "eight_cycles": 667,
+      "speed_ratio": 1.184407796101949
+    },
+    {
+      "case": 374,
+      "tokens": 3,
+      "position": 2,
+      "four_cycles": 1188,
+      "eight_cycles": 1056,
+      "speed_ratio": 1.125
+    },
+    {
+      "case": 375,
+      "tokens": 4,
+      "position": 3,
+      "four_cycles": 1347,
+      "eight_cycles": 1202,
+      "speed_ratio": 1.1206322795341097
+    },
+    {
+      "case": 376,
+      "tokens": 7,
+      "position": 6,
+      "four_cycles": 2292,
+      "eight_cycles": 2120,
+      "speed_ratio": 1.0811320754716982
+    },
+    {
+      "case": 377,
+      "tokens": 511,
+      "position": 510,
+      "four_cycles": 142225,
+      "eight_cycles": 134116,
+      "speed_ratio": 1.0604625846282323
+    },
+    {
+      "case": 378,
+      "tokens": 512,
+      "position": 511,
+      "four_cycles": 142353,
+      "eight_cycles": 134294,
+      "speed_ratio": 1.0600101270347149
+    },
+    {
+      "case": 379,
+      "tokens": 513,
+      "position": 512,
+      "four_cycles": 142605,
+      "eight_cycles": 135018,
+      "speed_ratio": 1.0561925076656447
+    }
+  ],
+  "scope": "Same seeded stream-driver regression; not physical DDR or chatbot throughput",
+  "sources": {
+    "build/attention-four/results.json": "a9f4e1b7963dde990a6716d92fc2091e535a0a4092448cafc14a7faab2e1b10d",
+    "build/attention-eight/results.json": "731abbfc1591ca48e94b9e6e9a4823ffac2adc4f3548f53d7b975c19bd6082c9",
+    "build/attention-four/fixtures.json": "f8e96761cea0410ef42cd1040af878418c5667942ed5a50660e9d58d08d65d53",
+    "build/attention-eight/fixtures.json": "f8e96761cea0410ef42cd1040af878418c5667942ed5a50660e9d58d08d65d53",
+    "build/attention-four/phase-profile.jsonl": "5a1ff10b92014d230d7848c0c546fd7208e81aea7c8402555ecb68e9843fb058",
+    "build/attention-eight/phase-profile.jsonl": "b234d94b4dd36253bc9eaaf22b8d39992bfbe091441e73c77b856bb2332e9c01"
+  }
+}

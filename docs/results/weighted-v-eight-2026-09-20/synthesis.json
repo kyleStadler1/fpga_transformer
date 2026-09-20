@@ -1,0 +1,25 @@
+{
+  "scope": "Out-of-context synthesis estimate, not routed timing or full-design fit",
+  "luts": 14722,
+  "registers": 1544,
+  "bram_tiles": 8,
+  "dsps": 16,
+  "clock_period_ns": 10,
+  "setup_slack_ns": -0.155,
+  "timing_estimate_passes": false,
+  "sources": {
+    "rtl/bitnet_float_pkg.sv": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+    "rtl/bitnet_fp32_pkg.sv": "888e91a139b5453d8918a17a6be21d002d3386bfde4719753cdcde84f3bd8327",
+    "rtl/attention_weighted_v.sv": "beb4c6cb2e072265d244356b1fe311f3343d6f3599daefc9cc96078600e1687e",
+    "scripts/probe_synth.tcl": "ae1465197e0feaf2f50694593b62b3bf46ca27fcf7c15732bb05a626875c702d"
+  },
+  "artifacts": {
+    "four-results.json": "a9f4e1b7963dde990a6716d92fc2091e535a0a4092448cafc14a7faab2e1b10d",
+    "eight-results.json": "731abbfc1591ca48e94b9e6e9a4823ffac2adc4f3548f53d7b975c19bd6082c9",
+    "four-phase-profile.jsonl": "5a1ff10b92014d230d7848c0c546fd7208e81aea7c8402555ecb68e9843fb058",
+    "eight-phase-profile.jsonl": "b234d94b4dd36253bc9eaaf22b8d39992bfbe091441e73c77b856bb2332e9c01",
+    "comparison.json": "f7f4ec385fb5622aaf39d47e9f4485ea363ca2dea543dde053b4fa31b1d979fe",
+    "synthesis.log": "6b7caf491b067d98a137ed6d600265c554df8ca11309fa5f97535f9c46ff16ae",
+    "synthesis-timing.rpt": "0e985d4067d6e3b1de5d3124ed20fc60d74e78b391b3bf21a67f6443dbb9062e"
+  }
+}

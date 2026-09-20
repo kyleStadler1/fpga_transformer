@@ -2,7 +2,9 @@
 // One BF16 probability per cached V head, 128 BF16 dimensions per head.
 // FP32 sums: reversed adjacent pairs within 512-token blocks, then block totals.
 // Results round to BF16 once, matching the validated CPU weighted-V contract.
-module attention_weighted_v (
+module attention_weighted_v #(
+    parameter integer DIMENSIONS_PER_ISSUE=8
+) (
     input logic clk,resetn,
     input logic cmd_valid,
     output logic cmd_ready,
@@ -32,21 +34,27 @@ module attention_weighted_v (
     (* ram_style="distributed" *) logic [127:0] saved_words[0:15];
     logic [127:0] word;
     logic [3:0] beat;
-    localparam integer DIMENSIONS_PER_ISSUE=4;
+    localparam integer GROUPS_PER_WORD=8/DIMENSIONS_PER_ISSUE;
+    localparam integer BANK_DEPTH=128/DIMENSIONS_PER_ISSUE;
+    localparam integer ADDRESS_BITS=$clog2(BANK_DEPTH);
+    initial begin
+        if (DIMENSIONS_PER_ISSUE!=4 && DIMENSIONS_PER_ISSUE!=8)
+            $fatal(1,"Weighted V supports four or eight independent dimensions per issue");
+    end
     logic word_group;
-    logic [4:0] output_group;
-    wire [4:0] element={beat,word_group};
+    logic [ADDRESS_BITS-1:0] output_group;
+    wire [ADDRESS_BITS-1:0] element=ADDRESS_BITS'(beat*GROUPS_PER_WORD+word_group);
     wire issue=state==ISSUE;
     logic [2:0] valid;
-    logic [4:0] address0,address1,address2;
+    logic [ADDRESS_BITS-1:0] address0,address1,address2;
     logic first;
-    wire [3:0] arithmetic_bad;
-    wire [15:0] rounded_output[0:3];
-    // A bank owns dimensions b, b+4, ... . Token order and block boundaries
+    wire [DIMENSIONS_PER_ISSUE-1:0] arithmetic_bad;
+    wire [15:0] rounded_output[0:DIMENSIONS_PER_ISSUE-1];
+    // A bank owns dimensions b, b+DIMENSIONS_PER_ISSUE, ... . Token order and block boundaries
     // are unchanged within each bank; only independent dimensions overlap.
-    for (genvar b=0;b<4;b++) begin: bank
-        (* ram_style="block" *) logic [31:0] accumulators[0:31];
-        (* ram_style="block" *) logic [31:0] totals[0:31];
+    for (genvar b=0;b<DIMENSIONS_PER_ISSUE;b++) begin: bank
+        (* ram_style="block" *) logic [31:0] accumulators[0:BANK_DEPTH-1];
+        (* ram_style="block" *) logic [31:0] totals[0:BANK_DEPTH-1];
         logic [31:0] accumulator_read,total_read,previous,product;
         fp32_partial_t product_partial,sum_partial;
         wire [31:0] rounded_product=fp32_round(product_partial);
@@ -65,7 +73,7 @@ module attention_weighted_v (
             if (!resetn) begin previous<=0; product<=0; end
             else begin
                 if (issue) product_partial<=fp32_mul_partial({probability,16'd0},
-                    {word[(word_group*4+b)*16+:16],16'd0});
+                    {word[(word_group*DIMENSIONS_PER_ISSUE+b)*16+:16],16'd0});
                 if (valid[0]) begin
                     product<=rounded_product;
                     previous<=first ? 32'd0 : accumulator_read;
@@ -81,7 +89,7 @@ module attention_weighted_v (
     assign p_ready=resetn && state==PROBABILITY;
     assign v_ready=resetn && state==LOAD_V;
     assign out_valid=resetn && state==EMIT;
-    assign out_last=output_group==31;
+    assign out_last=output_group==BANK_DEPTH-1;
     always_ff @(posedge clk) begin
         if (resetn && state==LOAD_V && v_valid && save_token) saved_words[beat]<=v_data;
     end
@@ -126,11 +134,11 @@ module attention_weighted_v (
                 end
                 REPLAY_LOAD: begin word<=saved_words[beat]; word_group<=0; state<=ISSUE; end
                 ISSUE: begin
-                    word_group<=!word_group;
-                    if (word_group) begin
+                    if (word_group==GROUPS_PER_WORD-1) begin
+                        word_group<=0;
                         if (beat==15) state<=DRAIN;
                         else begin beat<=beat+1; state<=replaying ? REPLAY_LOAD : LOAD_V; end
-                    end
+                    end else word_group<=word_group+1;
                 end
                 DRAIN: if (valid==0) begin
                     if (!replaying && token[0]) begin
@@ -144,7 +152,7 @@ module attention_weighted_v (
                     state<=MERGE_WRITE;
                 end
                 MERGE_WRITE: begin
-                    if (output_group==31) begin
+                    if (output_group==BANK_DEPTH-1) begin
                         output_group<=0;
                         if (token==tokens-1) state<=READ_OUT;
                         else begin token<=token+1; beat<=0; replaying<=0; state<=PROBABILITY; end
@@ -152,13 +160,13 @@ module attention_weighted_v (
                 end
                 READ_OUT: state<=PACK;
                 PACK: begin
-                    for (integer b=0;b<4;b++)
-                        out_data[(output_group[0]*4+b)*16+:16]<=rounded_output[b];
-                    if (output_group[0]) state<=EMIT;
+                    for (integer b=0;b<DIMENSIONS_PER_ISSUE;b++)
+                        out_data[((output_group%GROUPS_PER_WORD)*DIMENSIONS_PER_ISSUE+b)*16+:16]<=rounded_output[b];
+                    if (output_group%GROUPS_PER_WORD==GROUPS_PER_WORD-1) state<=EMIT;
                     else begin output_group<=output_group+1; state<=READ_OUT; end
                 end
                 EMIT: if (out_ready) begin
-                    if (output_group==31) begin busy<=0; done<=1; state<=IDLE; end
+                    if (output_group==BANK_DEPTH-1) begin busy<=0; done<=1; state<=IDLE; end
                     else begin output_group<=output_group+1; state<=READ_OUT; end
                 end
                 default: state<=IDLE;

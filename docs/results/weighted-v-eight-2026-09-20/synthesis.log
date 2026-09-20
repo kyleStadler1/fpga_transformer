@@ -1,0 +1,704 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Sep 20 02:33:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/probe_synth.tcl
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set top [lindex $argv 0]
+# set sources [lrange $argv 1 end]
+# set_param general.maxThreads [expr {[info exists ::env(PROBE_THREADS)] ? $::env(PROBE_THREADS) : 4}]
+# puts "PROBE THREADS: [get_param general.maxThreads]"
+PROBE THREADS: 2
+# create_project -in_memory -part xck26-sfvc784-2LV-c
+# foreach source $sources { read_verilog -sv [file join $root rtl $source] }
+# set start [clock seconds]
+# synth_design -top $top -mode out_of_context -flatten_hierarchy rebuilt
+Command: synth_design -top attention_weighted_v -mode out_of_context -flatten_hierarchy rebuilt
+Starting synth_design
+Using part: xck26-sfvc784-2LV-c
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 288650
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2045.152 ; gain = 460.652 ; free physical = 2083 ; free virtual = 9820
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'attention_weighted_v' [/home/kyle/fpga_transformer/.cache/performance-attention-eight-worktree/rtl/attention_weighted_v.sv:5]
+INFO: [Synth 8-6155] done synthesizing module 'attention_weighted_v' (0#1) [/home/kyle/fpga_transformer/.cache/performance-attention-eight-worktree/rtl/attention_weighted_v.sv:5]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2282.691 ; gain = 698.191 ; free physical = 1905 ; free virtual = 9645
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2282.691 ; gain = 698.191 ; free physical = 1921 ; free virtual = 9661
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2282.691 ; gain = 698.191 ; free physical = 1921 ; free virtual = 9661
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7082] The signal bank[0].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[0].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[1].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[1].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[2].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[2].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[3].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[3].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[4].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[4].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[5].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[5].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[6].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[6].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[7].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[7].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:20 ; elapsed = 00:00:17 . Memory (MB): peak = 3020.895 ; gain = 1436.395 ; free physical = 1276 ; free virtual = 9019
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   53 Bit       Adders := 16    
+	   2 Input   52 Bit       Adders := 16    
+	   2 Input   32 Bit       Adders := 1     
+	   3 Input   32 Bit       Adders := 8     
+	   3 Input   28 Bit       Adders := 16    
+	   2 Input   24 Bit       Adders := 16    
+	   2 Input   13 Bit       Adders := 33    
+	   3 Input   13 Bit       Adders := 32    
+	   3 Input   12 Bit       Adders := 8     
+	   2 Input   12 Bit       Adders := 16    
+	   3 Input    9 Bit       Adders := 16    
+	   2 Input    6 Bit       Adders := 32    
+	   2 Input    4 Bit       Adders := 3     
+	   2 Input    1 Bit       Adders := 1     
++---XORs : 
+	   2 Input      1 Bit         XORs := 8     
++---Registers : 
+	              128 Bit    Registers := 2     
+	               52 Bit    Registers := 8     
+	               48 Bit    Registers := 16    
+	               32 Bit    Registers := 48    
+	               18 Bit    Registers := 8     
+	               16 Bit    Registers := 2     
+	               13 Bit    Registers := 2     
+	               12 Bit    Registers := 16    
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 2     
+	                1 Bit    Registers := 37    
++---RAMs : 
+	              512 Bit	(16 X 32 bit)          RAMs := 16    
++---Muxes : 
+	  13 Input  128 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 16    
+	   2 Input   52 Bit        Muxes := 24    
+	   5 Input   52 Bit        Muxes := 8     
+	   6 Input   52 Bit        Muxes := 8     
+	   2 Input   32 Bit        Muxes := 184   
+	   2 Input   28 Bit        Muxes := 16    
+	   2 Input   24 Bit        Muxes := 32    
+	   2 Input   23 Bit        Muxes := 16    
+	   2 Input   16 Bit        Muxes := 16    
+	  13 Input   16 Bit        Muxes := 1     
+	  13 Input   13 Bit        Muxes := 1     
+	   2 Input   13 Bit        Muxes := 16    
+	   2 Input   12 Bit        Muxes := 8     
+	  13 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 6     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 6     
+	  13 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 246   
+	  13 Input    1 Bit        Muxes := 14    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[3].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[3].product_partial_reg[significand] is absorbed into DSP bank[3].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[3].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[3].product_partial_reg[significand].
+DSP Report: Generating DSP p_3_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_3_out.
+DSP Report: operator p_3_out is absorbed into DSP p_3_out.
+DSP Report: operator p_3_out is absorbed into DSP p_3_out.
+DSP Report: Generating DSP bank[0].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[0].product_partial_reg[significand] is absorbed into DSP bank[0].product_partial_reg[significand].
+DSP Report: operator p_3_out is absorbed into DSP bank[0].product_partial_reg[significand].
+DSP Report: operator p_3_out is absorbed into DSP bank[0].product_partial_reg[significand].
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[1].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[1].product_partial_reg[significand] is absorbed into DSP bank[1].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[1].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[1].product_partial_reg[significand].
+INFO: [Synth 8-7082] The signal bank[5].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[5].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[0].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[0].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[6].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[6].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][21]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][20]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][19]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][18]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][17]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][16]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][15]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][14]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][13]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][12]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][11]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][10]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][9]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][8]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][7]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][6]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][5]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][4]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][3]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][2]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][1]' (FDE) to 'bank[0].product_partial_reg[value][0]'
+INFO: [Synth 8-3886] merging instance 'bank[0].product_partial_reg[value][0]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][50]' (FDRE) to 'bank[3].sum_partial_reg[significand][51]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][51]' (FDRE) to 'bank[3].sum_partial_reg[significand][49]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][49]' (FDRE) to 'bank[3].sum_partial_reg[significand][48]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][48]' (FDRE) to 'bank[3].sum_partial_reg[significand][47]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][47]' (FDRE) to 'bank[3].sum_partial_reg[significand][46]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][46]' (FDRE) to 'bank[3].sum_partial_reg[significand][45]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][45]' (FDRE) to 'bank[3].sum_partial_reg[significand][44]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][44]' (FDRE) to 'bank[3].sum_partial_reg[significand][43]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][43]' (FDRE) to 'bank[3].sum_partial_reg[significand][42]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][42]' (FDRE) to 'bank[3].sum_partial_reg[significand][41]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][41]' (FDRE) to 'bank[3].sum_partial_reg[significand][40]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][40]' (FDRE) to 'bank[3].sum_partial_reg[significand][39]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][39]' (FDRE) to 'bank[3].sum_partial_reg[significand][38]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][38]' (FDRE) to 'bank[3].sum_partial_reg[significand][37]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][37]' (FDRE) to 'bank[3].sum_partial_reg[significand][36]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][36]' (FDRE) to 'bank[3].sum_partial_reg[significand][35]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][35]' (FDRE) to 'bank[3].sum_partial_reg[significand][34]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][34]' (FDRE) to 'bank[3].sum_partial_reg[significand][33]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][33]' (FDRE) to 'bank[3].sum_partial_reg[significand][32]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][32]' (FDRE) to 'bank[3].sum_partial_reg[significand][31]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][31]' (FDRE) to 'bank[3].sum_partial_reg[significand][30]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][30]' (FDRE) to 'bank[3].sum_partial_reg[significand][29]'
+INFO: [Synth 8-3886] merging instance 'bank[3].sum_partial_reg[significand][29]' (FDRE) to 'bank[3].sum_partial_reg[significand][28]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[3].sum_partial_reg[significand][28] )
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][0]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][1]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][2]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][3]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][4]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][5]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][6]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][7]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][8]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][9]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][10]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][11]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][12]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][13]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][14]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][15]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][16]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][17]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][18]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][19]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][20]' (FDE) to 'bank[1].product_partial_reg[value][21]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[1].product_partial_reg[value][21] )
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][23]' (FDE) to 'bank[1].product_partial_reg[value][24]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][24]' (FDE) to 'bank[1].product_partial_reg[value][25]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][25]' (FDE) to 'bank[1].product_partial_reg[value][26]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][26]' (FDE) to 'bank[1].product_partial_reg[value][27]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][27]' (FDE) to 'bank[1].product_partial_reg[value][28]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][28]' (FDE) to 'bank[1].product_partial_reg[value][29]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[value][29]' (FDE) to 'bank[1].product_partial_reg[value][30]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[exponent][9]' (FDRE) to 'bank[1].product_partial_reg[exponent][10]'
+INFO: [Synth 8-3886] merging instance 'bank[1].product_partial_reg[exponent][10]' (FDRE) to 'bank[1].product_partial_reg[exponent][11]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[exponent][8]' (FDRE) to 'bank[0].sum_partial_reg[exponent][9]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[exponent][9]' (FDRE) to 'bank[0].sum_partial_reg[exponent][10]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[exponent][10]' (FDRE) to 'bank[0].sum_partial_reg[exponent][11]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][50]' (FDRE) to 'bank[0].sum_partial_reg[significand][51]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][51]' (FDRE) to 'bank[0].sum_partial_reg[significand][49]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][49]' (FDRE) to 'bank[0].sum_partial_reg[significand][48]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][48]' (FDRE) to 'bank[0].sum_partial_reg[significand][47]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][47]' (FDRE) to 'bank[0].sum_partial_reg[significand][46]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][46]' (FDRE) to 'bank[0].sum_partial_reg[significand][45]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][45]' (FDRE) to 'bank[0].sum_partial_reg[significand][44]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][44]' (FDRE) to 'bank[0].sum_partial_reg[significand][43]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][43]' (FDRE) to 'bank[0].sum_partial_reg[significand][42]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][42]' (FDRE) to 'bank[0].sum_partial_reg[significand][41]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][41]' (FDRE) to 'bank[0].sum_partial_reg[significand][40]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][40]' (FDRE) to 'bank[0].sum_partial_reg[significand][39]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][39]' (FDRE) to 'bank[0].sum_partial_reg[significand][38]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][38]' (FDRE) to 'bank[0].sum_partial_reg[significand][37]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][37]' (FDRE) to 'bank[0].sum_partial_reg[significand][36]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][36]' (FDRE) to 'bank[0].sum_partial_reg[significand][35]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][35]' (FDRE) to 'bank[0].sum_partial_reg[significand][34]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][34]' (FDRE) to 'bank[0].sum_partial_reg[significand][33]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][33]' (FDRE) to 'bank[0].sum_partial_reg[significand][32]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][32]' (FDRE) to 'bank[0].sum_partial_reg[significand][31]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][31]' (FDRE) to 'bank[0].sum_partial_reg[significand][30]'
+INFO: [Synth 8-3886] merging instance 'bank[0].sum_partial_reg[significand][30]' (FDRE) to 'bank[0].sum_partial_reg[significand][29]'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[0].sum_partial_reg[significand][28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[6].sum_partial_reg[significand][51] )
+INFO: [Synth 8-7082] The signal bank[4].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[4].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[1].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[1].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[3].product_partial_reg[value][21] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[1].sum_partial_reg[significand][28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[1].sum_partial_reg[value][21] )
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[6].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[6].product_partial_reg[significand] is absorbed into DSP bank[6].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[6].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[6].product_partial_reg[significand].
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[2].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[2].product_partial_reg[significand] is absorbed into DSP bank[2].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[2].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[2].product_partial_reg[significand].
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[5].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[5].product_partial_reg[significand] is absorbed into DSP bank[5].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[5].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[5].product_partial_reg[significand].
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[5].sum_partial_reg[significand][28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[2].product_partial_reg[value][21] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (word_group_reg)
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[7].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[7].product_partial_reg[significand] is absorbed into DSP bank[7].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[7].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[7].product_partial_reg[significand].
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[4].product_partial_reg[value][0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[4].sum_partial_reg[significand][28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[4].sum_partial_reg[value][21] )
+DSP Report: Generating DSP p_6_out, operation Mode is: A*B2.
+DSP Report: register p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: operator p_6_out is absorbed into DSP p_6_out.
+DSP Report: Generating DSP bank[4].product_partial_reg[significand], operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register bank[4].product_partial_reg[significand] is absorbed into DSP bank[4].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[4].product_partial_reg[significand].
+DSP Report: operator p_6_out is absorbed into DSP bank[4].product_partial_reg[significand].
+INFO: [Synth 8-7082] The signal bank[3].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[3].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[7].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[7].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[2].totals_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-7082] The signal bank[2].accumulators_reg is implemented as Block RAM but is better mapped onto distributed LUT RAM for the following reason(s): The depth (4 address bits) is shallow. Please use attribute (* ram_style = "distributed" *) to instruct Vivado to infer distributed LUT RAM.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[7].product_partial_reg[value][0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[7].sum_partial_reg[significand][28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[2].sum_partial_reg[significand][28] )
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\bank[3].sum_partial_reg[value][21] )
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:07 ; elapsed = 00:01:43 . Memory (MB): peak = 3048.828 ; gain = 1464.328 ; free physical = 215 ; free virtual = 6334
+---------------------------------------------------------------------------------
+ Sort Area is attention_weighted_v__GB0 p_3_out_3 : 0 0 : 3570 5293 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB0 p_3_out_3 : 0 1 : 1723 5293 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB0 p_6_out_0 : 0 0 : 3570 5293 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB0 p_6_out_0 : 0 1 : 1723 5293 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB0 p_6_out_4 : 0 0 : 3570 5293 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB0 p_6_out_4 : 0 1 : 1723 5293 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB5 p_6_out_0 : 0 0 : 3570 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB4 p_6_out_0 : 0 0 : 3570 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB3 p_6_out_0 : 0 0 : 3570 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB5 p_6_out_0 : 0 1 : 1499 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB4 p_6_out_0 : 0 1 : 1499 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB3 p_6_out_0 : 0 1 : 1499 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB3 p_6_out_3 : 0 0 : 3570 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB3 p_6_out_3 : 0 1 : 1499 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB3 p_6_out_4 : 0 0 : 3570 5069 : Used 1 time 0
+ Sort Area is attention_weighted_v__GB3 p_6_out_4 : 0 1 : 1499 5069 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++--------------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name               | RTL Object               | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++--------------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|attention_weighted_v__GB0 | bank[5].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[5].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[0].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[0].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[6].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[6].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[4].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[4].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[1].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[1].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[3].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[3].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[7].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[7].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[2].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[2].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
++--------------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++--------------------------+-----------------+----------------+----------------------+-----------------+
+|Module Name               | RTL Object      | Inference      | Size (Depth x Width) | Primitives      | 
++--------------------------+-----------------+----------------+----------------------+-----------------+
+|attention_weighted_v__GB4 | saved_words_reg | User Attribute | 16 x 128             | RAM16X1S x 128  | 
++--------------------------+-----------------+----------------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++---------------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name          | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++---------------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 9      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 9      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 9      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 8      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 8      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 8      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 8      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B2           | 26     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17)+A*B | 26     | 8      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++---------------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:09 ; elapsed = 00:01:45 . Memory (MB): peak = 3048.828 ; gain = 1464.328 ; free physical = 217 ; free virtual = 6337
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++--------------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|Module Name               | RTL Object               | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | Cascade Heights | 
++--------------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+|attention_weighted_v__GB0 | bank[5].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[5].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[0].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[0].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[6].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB0 | bank[6].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[4].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[4].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[1].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB1 | bank[1].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[3].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[3].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[7].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[7].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[2].totals_reg       | 16 x 32(READ_FIRST)    | W | R |                        |   |   | Port A           | 1      | 0      |                 | 
+|attention_weighted_v__GB5 | bank[2].accumulators_reg | 16 x 32(READ_FIRST)    | W |   | 16 x 32(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      |                 | 
++--------------------------+--------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+-----------------+
+
+
+Distributed RAM: Final Mapping Report
++--------------------------+-----------------+----------------+----------------------+-----------------+
+|Module Name               | RTL Object      | Inference      | Size (Depth x Width) | Primitives      | 
++--------------------------+-----------------+----------------+----------------------+-----------------+
+|attention_weighted_v__GB4 | saved_words_reg | User Attribute | 16 x 128             | RAM16X1S x 128  | 
++--------------------------+-----------------+----------------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance i_1/bank[4].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_1/bank[4].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_1/bank[4].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_1/bank[1].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_1/bank[1].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_1/bank[1].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[5].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[5].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[5].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[0].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[0].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[0].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[6].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[6].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_0/bank[6].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[3].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[3].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[3].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[7].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[7].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[7].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[2].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[2].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance i_5/bank[2].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:12 ; elapsed = 00:01:53 . Memory (MB): peak = 3056.832 ; gain = 1472.332 ; free physical = 211 ; free virtual = 4514
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance bank[5].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[5].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[5].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[0].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[0].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[0].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[6].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[6].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[6].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[4].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[4].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[4].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[1].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[1].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[1].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[3].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[3].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[3].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[7].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[7].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[7].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[2].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[2].totals_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance bank[2].accumulators_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:17 ; elapsed = 00:01:58 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 296 ; free virtual = 4501
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:17 ; elapsed = 00:01:58 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 289 ; free virtual = 4494
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:17 ; elapsed = 00:01:58 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 289 ; free virtual = 4494
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:17 ; elapsed = 00:01:58 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 289 ; free virtual = 4494
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:17 ; elapsed = 00:01:59 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 283 ; free virtual = 4488
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:17 ; elapsed = 00:01:59 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 283 ; free virtual = 4488
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++---------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name          | DSP Mapping     | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++---------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 24     | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|attention_weighted_v | A*B'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|attention_weighted_v | (PCIN>>17+A*B)' | 0      | 7      | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++---------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY8   |   452|
+|2     |DSP48E2  |    16|
+|3     |LUT1     |   249|
+|4     |LUT2     |  1455|
+|5     |LUT3     |  1936|
+|6     |LUT4     |  2958|
+|7     |LUT5     |  3542|
+|8     |LUT6     |  7558|
+|9     |MUXF7    |    73|
+|10    |MUXF8    |     2|
+|11    |RAM16X1S |   128|
+|12    |RAMB18E2 |    16|
+|13    |FDRE     |  1544|
++------+---------+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       | 19929|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:17 ; elapsed = 00:01:59 . Memory (MB): peak = 3080.723 ; gain = 1496.223 ; free physical = 283 ; free virtual = 4488
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:20 ; elapsed = 00:02:03 . Memory (MB): peak = 3084.637 ; gain = 1500.137 ; free physical = 4486 ; free virtual = 8693
+Synthesis Optimization Complete : Time (s): cpu = 00:01:20 ; elapsed = 00:02:03 . Memory (MB): peak = 3084.637 ; gain = 1500.137 ; free physical = 4491 ; free virtual = 8692
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.14 . Memory (MB): peak = 3112.504 ; gain = 0.000 ; free physical = 4464 ; free virtual = 8665
+INFO: [Netlist 29-17] Analyzing 671 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'attention_weighted_v' is not ideal for floorplanning, since the cellview 'attention_weighted_v' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[0].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[1].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[2].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[3].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[4].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[5].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[6].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell bank[7].totals_reg has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3207.637 ; gain = 0.000 ; free physical = 4286 ; free virtual = 8533
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 144 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 16 instances
+  RAM16X1S => RAM32X1S (RAMS32): 128 instances
+
+Synth Design complete | Checksum: b5c6f4f0
+INFO: [Common 17-83] Releasing license: Synthesis
+223 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:24 ; elapsed = 00:02:07 . Memory (MB): peak = 3207.672 ; gain = 1623.207 ; free physical = 4295 ; free virtual = 8541
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 6332.140; main = 2249.614; forked = 4321.214
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 10321.336; main = 3207.641; forked = 7268.418
+# puts "ELAPSED: [expr {[clock seconds]-$start}] s"
+ELAPSED: 127 s
+# report_utilization -hierarchical
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sun Sep 20 02:35:33 2026
+| Host         : kyle-ASUS-Zenbook-S-16-UM5606WA-UM5606WA running 64-bit Ubuntu 24.04.2 LTS
+| Command      : report_utilization -hierarchical
+| Design       : attention_weighted_v
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------+--------+------------+------------+---------+------+------+--------+--------+------+------------+
+|       Instance       | Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------+--------+------------+------------+---------+------+------+--------+--------+------+------------+
+| attention_weighted_v |  (top) |      14722 |      14594 |     128 |    0 | 1544 |      0 |     16 |    0 |         16 |
++----------------------+--------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+
+# create_clock -period 10.0 -name probe [get_ports clk]
+# report_timing_summary -max_paths 1 -file [file join $root build probe-$top-timing.rpt]
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2LV, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:20 ; elapsed = 00:00:19 . Memory (MB): peak = 4225.488 ; gain = 1017.816 ; free physical = 3312 ; free virtual = 7738
+# set slack [get_property SLACK [get_timing_paths -max_paths 1 -setup]]
+# puts "PROBE PASS: $top WNS=$slack"
+PROBE PASS: attention_weighted_v WNS=-0.155
+INFO: [Common 17-206] Exiting Vivado at Sun Sep 20 02:35:56 2026...
