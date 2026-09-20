@@ -453,3 +453,24 @@ now forwards grouping through layer control and passes 4,621/4,571/4,546
 controller commands at widths 1/2/4. Full numerical layer DMA tests are
 running. Public integration must preserve standalone one-head command
 behavior while reusing the grouped datapath under layer ownership.
+
+## Grouped layer and public-control progress
+
+Fixed two-head grouping passes complete layer DMA validation on
+`performance-grouped-qk` (`d876a4c`): 20 commands, 126 stages and 434,560 exact
+BF16 intermediate comparisons. This is layer-0 simulation with real engines,
+not physical full-model validation. Widths 1/4 remain in their test queue.
+
+`performance-grouped-control` (`a679a60`) adds latched single-query mode to
+the grouped datapath and propagates grouping through decoder/layer control.
+Standalone public commands keep one-head behavior; layer ownership enables
+the configured group. Public control tests pass at widths 1/2/4. Mixed
+single/group arithmetic passes 114 commands on the two-head datapath; DMA
+passes those plus 32 fault/bounds/reset cases. Four-head mixed-mode and full
+public layer validation remain running. Receipts are archived under
+results/grouped-control-2026-09-20/. No grouped firmware is deployed.
+
+The single-mode change avoids duplicating a separate attention engine. It
+still needs full resource/timing measurement. Combine with a head width that
+fits KV260, then validate physical long-context speed and energy before
+selecting it for the final branch.
