@@ -6,7 +6,8 @@ Development branch: `performance-rc2`. Protected correctness/performance baselin
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
 FPGA now runs the timing-passing four-port column-head candidate (`703c132`
 source) from `~/bitnet-performance-head-four`. MMIO/IRQ/clock and resident
-model reuse pass; numerical and matched performance acceptance are running.
+model reuse, full-model generation and matched short-context performance pass.
+Independent CPU auditing and 512/1024 profiling are running.
 The accepted three-port DSP candidate remains preserved in
 `~/bitnet-performance-head-three`, with passing head/generation fixtures,
 matched contexts 8/32/128 and 27 independent CPU token checks. The earlier
@@ -578,3 +579,29 @@ The isolated FMA 125 MHz comparison now completes: baseline setup/hold
 LUTs and 158 registers; both use two DSPs. This makes the pipeline a
 reasonable candidate for the prepared full 125 MHz clock experiment,
 subject to full-design timing and end-to-end latency/throughput validation.
+
+## Four-port matched short-context performance
+
+All five generation fixture scenarios pass with zero hidden-state errors.
+Two repeats at each short context match both RC1 and the three-port candidate
+token histories, with valid power, clock and error records.
+
+| Context | Decode tok/s | Speedup vs three-port | Speedup vs RC1 | TTFT seconds |
+| --- | ---: | ---: | ---: | ---: |
+| 8 | 3.18135 | 1.10948x | 1.98918x | 1.59329 |
+| 32 | 2.81563 | 1.09679x | 1.86974x | 6.67715 |
+| 128 | 1.92911 | 1.06636x | 1.58038x | 36.79531 |
+
+Sampled SOM energy/token falls 9.3%, 6.5%, and 5.6% versus three ports. These
+remain sampled phase estimates, not wall-power measurements. Four-port
+512/1024 profiling is now running, alongside an independent short-context
+CPU audit. The four-port candidate reaches 74.2%, 65.6%, and 45.0% of its
+recalculated weight-only interface ceiling; this excludes KV/other traffic
+and does not establish the sustainable DDR-only ceiling.
+
+The combined 100 MHz three-column-head/two-query candidate completed
+synthesis and is in placement/routing. `performance-grouped-125` at `ce9fbf6`
+integrates the validated extra FMA stage with the prepared 125 MHz common
+PL/AXI clock. Configuration consistency, eight host clock/build tests and
+public-control simulation pass. Fresh project/clock generation is running;
+no full 125 MHz fit, timing or physical performance is established.
