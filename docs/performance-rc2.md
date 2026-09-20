@@ -700,3 +700,15 @@ Shared-quantization integration now passes the original four-port DMA
 regression. The active shared path is under test; its scale-fault traffic
 expectations must include the single preparation read and its 4-KiB burst
 boundary. No shared-path synthesis or physical performance claim is made.
+
+
+The four-port-head independent long-context CPU audit has completed: all 18
+choices at contexts 512/1024 match both CPU and exact-head references. Together
+with the earlier 27 short-context choices, all five required context lengths
+now have independent token-choice evidence for this candidate. This does not
+assert bit-identical CPU logits. Source/profile-bound receipts are archived
+as `long-context-reference-results.json` and `long-cpu-reference-results.json`.
+
+Shared preparation is committed on `performance-shared-quant` at `4420a74`:
+all 190 integrated four-port DMA commands pass. Two-port shared validation is
+running next; full-layer integration and resource measurement remain open.

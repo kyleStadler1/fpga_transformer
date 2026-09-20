@@ -46,7 +46,15 @@
         1024
       ],
       "repeats": 2,
-      "independent_cpu_audit": "running"
+      "independent_cpu_audit": {
+        "passed": true,
+        "compared_outputs": 18,
+        "contexts": [
+          512,
+          1024
+        ],
+        "scope": "CPU and exact-head token choices match PL; logits are not asserted identical"
+      }
     }
   },
   "head_validation": {
