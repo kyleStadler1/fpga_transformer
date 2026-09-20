@@ -26,5 +26,8 @@ are not routed utilization. The complete accelerator still does not fit by
 simply replicating these engines: only eight BRAM tiles would remain for all
 other stages. Shared activation preparation/storage is still needed.
 
-Full four-port DMA and layer numerical regression are running. Physical
-timing remains unverified; no board has been changed for this experiment.
+Full four-port DMA passes 190 commands. Complete public-layer regression
+passes 20 commands, 126 checked stages and 434,560 exact BF16 comparisons,
+including partial fault/recovery checks. Source hashes were reverified after
+both runs. Physical timing remains unverified; no board has been changed for
+this experiment.
