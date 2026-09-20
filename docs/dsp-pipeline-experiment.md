@@ -35,3 +35,8 @@ exceed the 1,248-DSP device budget. Do not proceed to full-chip implementation
 with this mapping. The separate performance-dsp-adders branch keeps sign
 selection in LUTs and limits forced DSP mapping to registered addition levels.
 The current isolated route is retained to measure the pipeline timing.
+
+Full public-layer validation passes: 20 commands, 126 stages, 434,560 exact
+BF16 intermediate values. Source hashes verified. Matched fixtures have the
+same command/error/stage/read/write counts as the combined unpipelined
+baseline; cycle differences are archived, not claimed as board speedup.
