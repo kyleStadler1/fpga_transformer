@@ -440,7 +440,8 @@ generation also passes five fixed scenarios with zero hidden-state errors.
 
 Sampled SOM energy/token falls 13.4%, 11.7%, and 11.2% versus the arithmetic
 candidate; these are phase-power estimates, not wall-input energy. Independent
-CPU audit is running; new 512/1024 profiles are not yet measured. The head-only
+CPU audit passes all 27 token choices at contexts 8/32/128; new 512/1024
+profiles are not yet measured. The head-only
 change saves about 75 ms from TTFT, leaving prefill essentially unchanged.
 The recalculated weight-only interface ceiling is reached by 76.6%, 68.6%,
 and 48.4% respectively; this excludes KV and other traffic and is not a
