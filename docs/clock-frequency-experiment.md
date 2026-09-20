@@ -89,7 +89,8 @@ relock; receipts are in `results/grouped-125-2026-09-20/`. The complete public
 layer regression with the added FMA stage passes 20 commands, 126 checked
 stages and 434,560 exact BF16 values, including partial fault/recovery checks.
 Read/write beat counts, stage counts and errors match the preceding combined
-100 MHz test. `layer-cycle-comparison.json` records the extra FMA latency in
-cycles; this functional testbench uses a 100 MHz clock and is separate from
+100 MHz test. `layer-cycle-comparison.json` records cycle differences, including altered
+alignment with randomized AXI stalls as well as FMA latency; this functional
+testbench uses a 100 MHz clock and is separate from
 the generated 125 MHz MMCM test. Full-design synthesis is running; timing
 closure and physical clock/performance checks remain pending.

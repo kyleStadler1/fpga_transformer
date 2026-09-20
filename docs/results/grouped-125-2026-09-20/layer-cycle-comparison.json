@@ -1,5 +1,5 @@
 {
-  "scope": "Same functional testbench at 100 MHz simulation clock; candidate config reports 125 MHz. Cycle changes measure FMA pipeline latency, not physical speedup.",
+  "scope": "Same functional testbench at 100 MHz simulation clock; candidate config reports 125 MHz. Cycle differences include FMA pipeline latency and changed alignment with randomized AXI stalls; they do not isolate arithmetic latency or prove physical speedup.",
   "commands": [
     {
       "command": 1,
