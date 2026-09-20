@@ -1,0 +1,28 @@
+Checking reserved memory...
+PASS: live no-map reservation [0x800000000, 0x880000000) is excluded from Linux System RAM
+Initializing FPGA...
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                k26-starter-kits            XRT_FLAT                k26-starter-kits            XRT_FLAT               (0+0)                  -1
+                  bitnet-control            XRT_FLAT                  bitnet-control            XRT_FLAT               (0+0)                  0,
+               bitnet-read-probe            XRT_FLAT               bitnet-read-probe            XRT_FLAT               (0+0)                  -1
+           bitnet-read-probe-b64            XRT_FLAT           bitnet-read-probe-b64            XRT_FLAT               (0+0)                  -1
+remove from slot 0 returns: 0 (Ok)
+bitnet-control: loaded to slot 0
+PASS: bitnet-control activated as /dev/uio4 at 0xa4000000
+Mapped /dev/uio4: address=0xa4000000 size=65536
+Firmware ID=424e5431 ABI=1 capabilities=00007fff
+PASS: 1024 MMIO round trips, PL clock 100.004 MHz, UIO IRQ count 1
+Loading and verifying model...
+Mapped /dev/uio4: address=0xa4000000 size=65536
+PASS: probe resident model, 1076318208 bytes; write 0.000 s, readback 0.000 s
+Model ready: resident reuse, 1.383 s
+Ready.
+Mapped /dev/uio4: address=0xa4000000 size=65536
+BitNet FPGA chat — /reset clears context; /quit exits.
+You: Assistant: Hello! How can I assist you today?
+[10 tokens | first token 1.603 s | decode 2.896 tok/s | generation 4.711 s | context 18/4096]
+You: Context cleared.
+You: Assistant: Hello! How can I assist you today?
+[10 tokens | first token 1.603 s | decode 2.896 tok/s | generation 4.711 s | context 18/4096]
+You: 

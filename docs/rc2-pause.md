@@ -20,14 +20,17 @@ All 45 audited token choices match the independent CPU reference across the
 five benchmark contexts; head tests compare 1,667,328 logits exactly.
 The CPU and hardware logits are not claimed bit-identical in the complete model.
 
-The self-contained release archive and fresh-board launcher acceptance are
-recorded in `docs/results/rc2-pause-2026-09-20/` when completed. RC1 remains
+The self-contained release archive passed verification on host and board.
+Fresh offline installation, full model readback, text generation, warm resident
+reuse and interactive reset/quit passed; evidence is in
+`docs/results/rc2-pause-2026-09-20/`. The frozen archive source is `1fb86fd`;
+final acceptance evidence and documentation are supplemental later commits. RC1 remains
 available at `~/bitnet-v1-rc1`. Previously accepted development installation
 `~/bitnet-performance-grouped-three` remains available too.
 
 ## Preserved unfinished work
 
-- `performance-head-signed-columns` (`1edbc81`): four projection ports,
+- `performance-head-signed-columns` (`617bb25`, including the stop receipt): four projection ports,
   shared activation quantization, 64-beat projection reads, compact signed-column
   three-port head and grouped attention. Full-layer tests pass (20 commands,
   126 stages, 434,560 exact BF16 values). Core synthesis: 99,133 LUTs,

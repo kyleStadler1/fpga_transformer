@@ -1,0 +1,101 @@
+{
+  "records": [
+    {
+      "prompt_ids": [
+        1502,
+        25,
+        22691,
+        0,
+        128009,
+        72803,
+        25,
+        220
+      ],
+      "output_ids": [
+        9906,
+        0,
+        2650,
+        649,
+        358,
+        7945,
+        499,
+        3432,
+        30,
+        128009
+      ],
+      "text": "Hello! How can I assist you today?",
+      "completion": {
+        "event": "done",
+        "status": 258,
+        "reason": 1,
+        "tokens": 10,
+        "generated_count": 10,
+        "append_position": 18,
+        "processing_position": 17,
+        "kv_prefix": 17,
+        "cycles_mod_2_32": 471058957,
+        "clock_hz": 100000000,
+        "last_head_cycles": 15476644,
+        "seconds": 4.710796671,
+        "first_token_seconds": 1.603113685,
+        "stop_requested": false
+      },
+      "statistics": {
+        "output_tokens": 10,
+        "first_token_seconds": 1.603113685,
+        "generation_seconds": 4.710796671,
+        "decode_tokens_per_second": 2.8960482908149503,
+        "context_tokens": 18
+      }
+    },
+    {
+      "prompt_ids": [
+        1502,
+        25,
+        22691,
+        0,
+        128009,
+        72803,
+        25,
+        220
+      ],
+      "output_ids": [
+        9906,
+        0,
+        2650,
+        649,
+        358,
+        7945,
+        499,
+        3432,
+        30,
+        128009
+      ],
+      "text": "Hello! How can I assist you today?",
+      "completion": {
+        "event": "done",
+        "status": 258,
+        "reason": 1,
+        "tokens": 10,
+        "generated_count": 10,
+        "append_position": 18,
+        "processing_position": 17,
+        "kv_prefix": 17,
+        "cycles_mod_2_32": 471054722,
+        "clock_hz": 100000000,
+        "last_head_cycles": 15476661,
+        "seconds": 4.710770465,
+        "first_token_seconds": 1.603105233,
+        "stop_requested": false
+      },
+      "statistics": {
+        "output_tokens": 10,
+        "first_token_seconds": 1.603105233,
+        "generation_seconds": 4.710770465,
+        "decode_tokens_per_second": 2.8960648358535934,
+        "context_tokens": 18
+      }
+    }
+  ],
+  "scope": "Physical PL generation via token transport; PS tokenization and text I/O"
+}

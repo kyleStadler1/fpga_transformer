@@ -1,0 +1,43 @@
+Looking in links: build/chat_wheels
+Processing ./build/chat_wheels/certifi-2026.7.22-py3-none-any.whl (from -r requirements-chat-board.lock (line 2))
+Processing ./build/chat_wheels/charset_normalizer-3.5.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (from -r requirements-chat-board.lock (line 3))
+Processing ./build/chat_wheels/filelock-3.32.6-py3-none-any.whl (from -r requirements-chat-board.lock (line 4))
+Processing ./build/chat_wheels/fsspec-2026.7.0-py3-none-any.whl (from -r requirements-chat-board.lock (line 5))
+Processing ./build/chat_wheels/huggingface_hub-0.31.4-py3-none-any.whl (from -r requirements-chat-board.lock (line 6))
+Processing ./build/chat_wheels/idna-3.19-py3-none-any.whl (from -r requirements-chat-board.lock (line 7))
+Processing ./build/chat_wheels/jinja2-3.1.6-py3-none-any.whl (from -r requirements-chat-board.lock (line 8))
+Processing ./build/chat_wheels/markupsafe-3.0.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (from -r requirements-chat-board.lock (line 9))
+Processing ./build/chat_wheels/packaging-26.3-py3-none-any.whl (from -r requirements-chat-board.lock (line 10))
+Processing ./build/chat_wheels/pyyaml-6.0.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (from -r requirements-chat-board.lock (line 11))
+Processing ./build/chat_wheels/requests-2.34.2-py3-none-any.whl (from -r requirements-chat-board.lock (line 12))
+Processing ./build/chat_wheels/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (from -r requirements-chat-board.lock (line 13))
+Processing ./build/chat_wheels/tqdm-4.70.1-py3-none-any.whl (from -r requirements-chat-board.lock (line 14))
+Processing ./build/chat_wheels/typing_extensions-4.16.0-py3-none-any.whl (from -r requirements-chat-board.lock (line 15))
+Processing ./build/chat_wheels/urllib3-2.7.0-py3-none-any.whl (from -r requirements-chat-board.lock (line 16))
+Installing collected packages: urllib3, typing_extensions, tqdm, PyYAML, packaging, MarkupSafe, idna, fsspec, filelock, charset-normalizer, certifi, requests, Jinja2, huggingface-hub, tokenizers
+
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.3 PyYAML-6.0.3 certifi-2026.7.22 charset-normalizer-3.5.1 filelock-3.32.6 fsspec-2026.7.0 huggingface-hub-0.31.4 idna-3.19 packaging-26.3 requests-2.34.2 tokenizers-0.21.4 tqdm-4.70.1 typing_extensions-4.16.0 urllib3-2.7.0
+Checking reserved memory...
+PASS: live no-map reservation [0x800000000, 0x880000000) is excluded from Linux System RAM
+Initializing FPGA...
+                     Accelerator          Accel_type                            Base           Base_type      #slots(PL+AIE)         Active_slot
+
+                k26-starter-kits            XRT_FLAT                k26-starter-kits            XRT_FLAT               (0+0)                  -1
+                  bitnet-control            XRT_FLAT                  bitnet-control            XRT_FLAT               (0+0)                  0,
+               bitnet-read-probe            XRT_FLAT               bitnet-read-probe            XRT_FLAT               (0+0)                  -1
+           bitnet-read-probe-b64            XRT_FLAT           bitnet-read-probe-b64            XRT_FLAT               (0+0)                  -1
+remove from slot 0 returns: 0 (Ok)
+bitnet-control: loaded to slot 0
+PASS: bitnet-control activated as /dev/uio4 at 0xa4000000
+Mapped /dev/uio4: address=0xa4000000 size=65536
+Firmware ID=424e5431 ABI=1 capabilities=00007fff
+PASS: 1024 MMIO round trips, PL clock 100.004 MHz, UIO IRQ count 1
+Loading and verifying model...
+PASS: model image, header and all 542 tensor hashes match the pinned manifest
+Mapped /dev/uio4: address=0xa4000000 size=65536
+PASS: load resident model, 1076318208 bytes; write 75.879 s, readback 98.385 s
+Model ready: full validation, 399.745 s
+Ready.
+Mapped /dev/uio4: address=0xa4000000 size=65536
+Hello! How can I assist you today?
+[10 tokens | first token 1.603 s | decode 2.896 tok/s | generation 4.711 s | context 18/4096]

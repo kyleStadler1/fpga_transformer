@@ -11,6 +11,9 @@ cd ~/bitnet-v1-rc2
 SSH and sudo password: **uiuc1234**, explicitly approved for storage by the
 user for this development board. The correct SSH option is `ConnectTimeout`.
 Use `/reset` and `/quit`; each reply prints performance statistics.
+Fresh offline install, full model readback, cold chat, warm reuse and interactive
+reset/quit passed. [Final acceptance evidence](docs/results/rc2-pause-2026-09-20/README.md)
+records exact source/archive hashes, tokens and timings.
 Use `./chat.sh --full-validation` after suspected DDR corruption, or to force
 full reload/readback. First startup after reboot also validates the model.
 
