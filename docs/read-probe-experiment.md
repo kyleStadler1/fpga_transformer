@@ -98,3 +98,12 @@ Native compilation passes with warnings as errors. Run
 of bad beats/checksum/AXI responses, and five invalid argument cases. The mock
 rejects any writable memory mapping. This tests host acceptance, not physical
 bandwidth; no board result exists yet.
+
+Vivado synthesis also rejects unpacked-array connections across a Verilog
+module boundary. The Verilog wrapper now connects only flat ports to a
+SystemVerilog adapter (`read_probe_flat.sv`), which owns the internal arrays.
+Simulation compiles the top as Verilog, matching the actual build, and all
+20 wrapper commands pass. The failed source manifest/log are archived; the
+failed project remains under `build/read-probe-array-boundary-rejected`.
+A small `scripts/synth_read_probe_wrapper.tcl` run checks this mixed-language
+synthesis boundary before another full project build; timing is not its scope.

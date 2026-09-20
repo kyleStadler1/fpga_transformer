@@ -30,13 +30,14 @@ def main():
     if args.control:
         sources=["rtl/bitnet_board_pkg.sv","rtl/axi_read_stream.sv","rtl/multiport_read_probe.sv",
                  "rtl/read_probe_registers.sv","rtl/read_probe_control.sv","tests/read_probe_control_tb.sv"]
-    if args.wrapper: sources.append("rtl/read_probe_wrapper.v")
+    if args.wrapper: sources.extend(["rtl/read_probe_flat.sv","rtl/read_probe_wrapper.v"])
     top="read_probe_control_tb" if args.control else "read_probe_registers_tb" if args.registers else "multiport_read_probe_tb"
     hashes = {name: digest(ROOT/name) for name in sources + ["tools/sim_read_probe.py"]}
     binaries = Path(os.environ.get("VIVADO_BIN", "/tools/Xilinx/2025.2/Vivado/bin"))
-    commands = [["xvlog", "--sv", *[str(ROOT/name) for name in sources]],
+    commands = [["xvlog", "--sv", *[str(ROOT/name) for name in sources if not name.endswith(".v")]],
                 ["xelab", "--timescale", "1ns/1ps", top, *(["-generic_top","WRAPPER=1"] if args.wrapper else []), "-s", "read_probe_sim"],
                 ["xsim", "read_probe_sim", "-runall"]]
+    if args.wrapper: commands.insert(1,["xvlog",str(ROOT/"rtl/read_probe_wrapper.v")])
     log = ""
     marker = "PASS: 20 integrated read probe commands" if args.control else "PASS: probe AXI-Lite ordering" if args.registers else "PASS: 20 read probe commands"
     for command in commands:

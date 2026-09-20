@@ -172,153 +172,7 @@ module read_probe_wrapper # (parameter integer CLOCK_HZ=100000000) (
     input wire attn_axi_bvalid,
     output wire attn_axi_bready
 );
-    wire [39:0] probe_araddr [0:3];
-    wire [7:0] probe_arlen [0:3];
-    wire [2:0] probe_arsize [0:3];
-    wire [1:0] probe_arburst [0:3];
-    wire [5:0] probe_arid [0:3];
-    wire [3:0] probe_arcache [0:3];
-    wire [2:0] probe_arprot [0:3];
-    wire probe_arlock [0:3];
-    wire [3:0] probe_arqos [0:3];
-    wire probe_arvalid [0:3];
-    wire probe_arready [0:3];
-    wire [127:0] probe_rdata [0:3];
-    wire [1:0] probe_rresp [0:3];
-    wire [5:0] probe_rid [0:3];
-    wire probe_rlast [0:3], probe_rvalid [0:3];
-    wire probe_rready [0:3];
-
-assign m_axi_araddr=probe_araddr[0];
-assign m_axi_arlen=probe_arlen[0];
-assign m_axi_arsize=probe_arsize[0];
-assign m_axi_arburst=probe_arburst[0];
-assign m_axi_arid=probe_arid[0];
-assign m_axi_arcache=probe_arcache[0];
-assign m_axi_arprot=probe_arprot[0];
-assign m_axi_arlock=probe_arlock[0];
-assign m_axi_arqos=probe_arqos[0];
-assign m_axi_arvalid=probe_arvalid[0];
-assign probe_arready[0]=m_axi_arready;
-assign probe_rdata[0]=m_axi_rdata;
-assign probe_rresp[0]=m_axi_rresp;
-assign probe_rid[0]=m_axi_rid;
-assign probe_rlast[0]=m_axi_rlast;
-assign probe_rvalid[0]=m_axi_rvalid;
-assign m_axi_rready=probe_rready[0];
-assign m_axi_awaddr=0;
-assign m_axi_awlen=0;
-assign m_axi_awsize=0;
-assign m_axi_awburst=0;
-assign m_axi_awid=0;
-assign m_axi_awcache=0;
-assign m_axi_awprot=0;
-assign m_axi_awlock=0;
-assign m_axi_awqos=0;
-assign m_axi_awvalid=0;
-assign m_axi_wdata=0;
-assign m_axi_wstrb=0;
-assign m_axi_wlast=0;
-assign m_axi_wvalid=0;
-assign m_axi_bready=1'b1;
-assign mvm_axi_araddr=probe_araddr[1];
-assign mvm_axi_arlen=probe_arlen[1];
-assign mvm_axi_arsize=probe_arsize[1];
-assign mvm_axi_arburst=probe_arburst[1];
-assign mvm_axi_arid=probe_arid[1];
-assign mvm_axi_arcache=probe_arcache[1];
-assign mvm_axi_arprot=probe_arprot[1];
-assign mvm_axi_arlock=probe_arlock[1];
-assign mvm_axi_arqos=probe_arqos[1];
-assign mvm_axi_arvalid=probe_arvalid[1];
-assign probe_arready[1]=mvm_axi_arready;
-assign probe_rdata[1]=mvm_axi_rdata;
-assign probe_rresp[1]=mvm_axi_rresp;
-assign probe_rid[1]=mvm_axi_rid;
-assign probe_rlast[1]=mvm_axi_rlast;
-assign probe_rvalid[1]=mvm_axi_rvalid;
-assign mvm_axi_rready=probe_rready[1];
-assign mvm_axi_awaddr=0;
-assign mvm_axi_awlen=0;
-assign mvm_axi_awsize=0;
-assign mvm_axi_awburst=0;
-assign mvm_axi_awid=0;
-assign mvm_axi_awcache=0;
-assign mvm_axi_awprot=0;
-assign mvm_axi_awlock=0;
-assign mvm_axi_awqos=0;
-assign mvm_axi_awvalid=0;
-assign mvm_axi_wdata=0;
-assign mvm_axi_wstrb=0;
-assign mvm_axi_wlast=0;
-assign mvm_axi_wvalid=0;
-assign mvm_axi_bready=1'b1;
-assign vec_axi_araddr=probe_araddr[2];
-assign vec_axi_arlen=probe_arlen[2];
-assign vec_axi_arsize=probe_arsize[2];
-assign vec_axi_arburst=probe_arburst[2];
-assign vec_axi_arid=probe_arid[2];
-assign vec_axi_arcache=probe_arcache[2];
-assign vec_axi_arprot=probe_arprot[2];
-assign vec_axi_arlock=probe_arlock[2];
-assign vec_axi_arqos=probe_arqos[2];
-assign vec_axi_arvalid=probe_arvalid[2];
-assign probe_arready[2]=vec_axi_arready;
-assign probe_rdata[2]=vec_axi_rdata;
-assign probe_rresp[2]=vec_axi_rresp;
-assign probe_rid[2]=vec_axi_rid;
-assign probe_rlast[2]=vec_axi_rlast;
-assign probe_rvalid[2]=vec_axi_rvalid;
-assign vec_axi_rready=probe_rready[2];
-assign vec_axi_awaddr=0;
-assign vec_axi_awlen=0;
-assign vec_axi_awsize=0;
-assign vec_axi_awburst=0;
-assign vec_axi_awid=0;
-assign vec_axi_awcache=0;
-assign vec_axi_awprot=0;
-assign vec_axi_awlock=0;
-assign vec_axi_awqos=0;
-assign vec_axi_awvalid=0;
-assign vec_axi_wdata=0;
-assign vec_axi_wstrb=0;
-assign vec_axi_wlast=0;
-assign vec_axi_wvalid=0;
-assign vec_axi_bready=1'b1;
-assign attn_axi_araddr=probe_araddr[3];
-assign attn_axi_arlen=probe_arlen[3];
-assign attn_axi_arsize=probe_arsize[3];
-assign attn_axi_arburst=probe_arburst[3];
-assign attn_axi_arid=probe_arid[3];
-assign attn_axi_arcache=probe_arcache[3];
-assign attn_axi_arprot=probe_arprot[3];
-assign attn_axi_arlock=probe_arlock[3];
-assign attn_axi_arqos=probe_arqos[3];
-assign attn_axi_arvalid=probe_arvalid[3];
-assign probe_arready[3]=attn_axi_arready;
-assign probe_rdata[3]=attn_axi_rdata;
-assign probe_rresp[3]=attn_axi_rresp;
-assign probe_rid[3]=attn_axi_rid;
-assign probe_rlast[3]=attn_axi_rlast;
-assign probe_rvalid[3]=attn_axi_rvalid;
-assign attn_axi_rready=probe_rready[3];
-assign attn_axi_awaddr=0;
-assign attn_axi_awlen=0;
-assign attn_axi_awsize=0;
-assign attn_axi_awburst=0;
-assign attn_axi_awid=0;
-assign attn_axi_awcache=0;
-assign attn_axi_awprot=0;
-assign attn_axi_awlock=0;
-assign attn_axi_awqos=0;
-assign attn_axi_awvalid=0;
-assign attn_axi_wdata=0;
-assign attn_axi_wstrb=0;
-assign attn_axi_wlast=0;
-assign attn_axi_wvalid=0;
-assign attn_axi_bready=1'b1;
-assign irq=1'b0;
-read_probe_control #(.CLOCK_HZ(CLOCK_HZ)) u_core(
+read_probe_flat #(.CLOCK_HZ(CLOCK_HZ)) u_flat(
     .clk(clk),
     .resetn(resetn),
     .s_axi_awaddr(s_axi_awaddr),
@@ -340,22 +194,154 @@ read_probe_control #(.CLOCK_HZ(CLOCK_HZ)) u_core(
     .s_axi_rresp(s_axi_rresp),
     .s_axi_rvalid(s_axi_rvalid),
     .s_axi_rready(s_axi_rready),
-    .m_axi_araddr(probe_araddr),
-    .m_axi_arlen(probe_arlen),
-    .m_axi_arsize(probe_arsize),
-    .m_axi_arburst(probe_arburst),
-    .m_axi_arid(probe_arid),
-    .m_axi_arcache(probe_arcache),
-    .m_axi_arprot(probe_arprot),
-    .m_axi_arlock(probe_arlock),
-    .m_axi_arqos(probe_arqos),
-    .m_axi_arvalid(probe_arvalid),
-    .m_axi_arready(probe_arready),
-    .m_axi_rdata(probe_rdata),
-    .m_axi_rresp(probe_rresp),
-    .m_axi_rid(probe_rid),
-    .m_axi_rlast(probe_rlast),
-    .m_axi_rvalid(probe_rvalid),
-    .m_axi_rready(probe_rready)
+    .irq(irq),
+    .m_axi_araddr(m_axi_araddr),
+    .m_axi_arlen(m_axi_arlen),
+    .m_axi_arsize(m_axi_arsize),
+    .m_axi_arburst(m_axi_arburst),
+    .m_axi_arid(m_axi_arid),
+    .m_axi_arcache(m_axi_arcache),
+    .m_axi_arprot(m_axi_arprot),
+    .m_axi_arlock(m_axi_arlock),
+    .m_axi_arqos(m_axi_arqos),
+    .m_axi_arvalid(m_axi_arvalid),
+    .m_axi_arready(m_axi_arready),
+    .m_axi_rdata(m_axi_rdata),
+    .m_axi_rresp(m_axi_rresp),
+    .m_axi_rid(m_axi_rid),
+    .m_axi_rlast(m_axi_rlast),
+    .m_axi_rvalid(m_axi_rvalid),
+    .m_axi_rready(m_axi_rready),
+    .m_axi_awaddr(m_axi_awaddr),
+    .m_axi_awlen(m_axi_awlen),
+    .m_axi_awsize(m_axi_awsize),
+    .m_axi_awburst(m_axi_awburst),
+    .m_axi_awid(m_axi_awid),
+    .m_axi_awcache(m_axi_awcache),
+    .m_axi_awprot(m_axi_awprot),
+    .m_axi_awlock(m_axi_awlock),
+    .m_axi_awqos(m_axi_awqos),
+    .m_axi_awvalid(m_axi_awvalid),
+    .m_axi_awready(m_axi_awready),
+    .m_axi_wdata(m_axi_wdata),
+    .m_axi_wstrb(m_axi_wstrb),
+    .m_axi_wlast(m_axi_wlast),
+    .m_axi_wvalid(m_axi_wvalid),
+    .m_axi_wready(m_axi_wready),
+    .m_axi_bresp(m_axi_bresp),
+    .m_axi_bid(m_axi_bid),
+    .m_axi_bvalid(m_axi_bvalid),
+    .m_axi_bready(m_axi_bready),
+    .mvm_axi_araddr(mvm_axi_araddr),
+    .mvm_axi_arlen(mvm_axi_arlen),
+    .mvm_axi_arsize(mvm_axi_arsize),
+    .mvm_axi_arburst(mvm_axi_arburst),
+    .mvm_axi_arid(mvm_axi_arid),
+    .mvm_axi_arcache(mvm_axi_arcache),
+    .mvm_axi_arprot(mvm_axi_arprot),
+    .mvm_axi_arlock(mvm_axi_arlock),
+    .mvm_axi_arqos(mvm_axi_arqos),
+    .mvm_axi_arvalid(mvm_axi_arvalid),
+    .mvm_axi_arready(mvm_axi_arready),
+    .mvm_axi_rdata(mvm_axi_rdata),
+    .mvm_axi_rresp(mvm_axi_rresp),
+    .mvm_axi_rid(mvm_axi_rid),
+    .mvm_axi_rlast(mvm_axi_rlast),
+    .mvm_axi_rvalid(mvm_axi_rvalid),
+    .mvm_axi_rready(mvm_axi_rready),
+    .mvm_axi_awaddr(mvm_axi_awaddr),
+    .mvm_axi_awlen(mvm_axi_awlen),
+    .mvm_axi_awsize(mvm_axi_awsize),
+    .mvm_axi_awburst(mvm_axi_awburst),
+    .mvm_axi_awid(mvm_axi_awid),
+    .mvm_axi_awcache(mvm_axi_awcache),
+    .mvm_axi_awprot(mvm_axi_awprot),
+    .mvm_axi_awlock(mvm_axi_awlock),
+    .mvm_axi_awqos(mvm_axi_awqos),
+    .mvm_axi_awvalid(mvm_axi_awvalid),
+    .mvm_axi_awready(mvm_axi_awready),
+    .mvm_axi_wdata(mvm_axi_wdata),
+    .mvm_axi_wstrb(mvm_axi_wstrb),
+    .mvm_axi_wlast(mvm_axi_wlast),
+    .mvm_axi_wvalid(mvm_axi_wvalid),
+    .mvm_axi_wready(mvm_axi_wready),
+    .mvm_axi_bresp(mvm_axi_bresp),
+    .mvm_axi_bid(mvm_axi_bid),
+    .mvm_axi_bvalid(mvm_axi_bvalid),
+    .mvm_axi_bready(mvm_axi_bready),
+    .vec_axi_araddr(vec_axi_araddr),
+    .vec_axi_arlen(vec_axi_arlen),
+    .vec_axi_arsize(vec_axi_arsize),
+    .vec_axi_arburst(vec_axi_arburst),
+    .vec_axi_arid(vec_axi_arid),
+    .vec_axi_arcache(vec_axi_arcache),
+    .vec_axi_arprot(vec_axi_arprot),
+    .vec_axi_arlock(vec_axi_arlock),
+    .vec_axi_arqos(vec_axi_arqos),
+    .vec_axi_arvalid(vec_axi_arvalid),
+    .vec_axi_arready(vec_axi_arready),
+    .vec_axi_rdata(vec_axi_rdata),
+    .vec_axi_rresp(vec_axi_rresp),
+    .vec_axi_rid(vec_axi_rid),
+    .vec_axi_rlast(vec_axi_rlast),
+    .vec_axi_rvalid(vec_axi_rvalid),
+    .vec_axi_rready(vec_axi_rready),
+    .vec_axi_awaddr(vec_axi_awaddr),
+    .vec_axi_awlen(vec_axi_awlen),
+    .vec_axi_awsize(vec_axi_awsize),
+    .vec_axi_awburst(vec_axi_awburst),
+    .vec_axi_awid(vec_axi_awid),
+    .vec_axi_awcache(vec_axi_awcache),
+    .vec_axi_awprot(vec_axi_awprot),
+    .vec_axi_awlock(vec_axi_awlock),
+    .vec_axi_awqos(vec_axi_awqos),
+    .vec_axi_awvalid(vec_axi_awvalid),
+    .vec_axi_awready(vec_axi_awready),
+    .vec_axi_wdata(vec_axi_wdata),
+    .vec_axi_wstrb(vec_axi_wstrb),
+    .vec_axi_wlast(vec_axi_wlast),
+    .vec_axi_wvalid(vec_axi_wvalid),
+    .vec_axi_wready(vec_axi_wready),
+    .vec_axi_bresp(vec_axi_bresp),
+    .vec_axi_bid(vec_axi_bid),
+    .vec_axi_bvalid(vec_axi_bvalid),
+    .vec_axi_bready(vec_axi_bready),
+    .attn_axi_araddr(attn_axi_araddr),
+    .attn_axi_arlen(attn_axi_arlen),
+    .attn_axi_arsize(attn_axi_arsize),
+    .attn_axi_arburst(attn_axi_arburst),
+    .attn_axi_arid(attn_axi_arid),
+    .attn_axi_arcache(attn_axi_arcache),
+    .attn_axi_arprot(attn_axi_arprot),
+    .attn_axi_arlock(attn_axi_arlock),
+    .attn_axi_arqos(attn_axi_arqos),
+    .attn_axi_arvalid(attn_axi_arvalid),
+    .attn_axi_arready(attn_axi_arready),
+    .attn_axi_rdata(attn_axi_rdata),
+    .attn_axi_rresp(attn_axi_rresp),
+    .attn_axi_rid(attn_axi_rid),
+    .attn_axi_rlast(attn_axi_rlast),
+    .attn_axi_rvalid(attn_axi_rvalid),
+    .attn_axi_rready(attn_axi_rready),
+    .attn_axi_awaddr(attn_axi_awaddr),
+    .attn_axi_awlen(attn_axi_awlen),
+    .attn_axi_awsize(attn_axi_awsize),
+    .attn_axi_awburst(attn_axi_awburst),
+    .attn_axi_awid(attn_axi_awid),
+    .attn_axi_awcache(attn_axi_awcache),
+    .attn_axi_awprot(attn_axi_awprot),
+    .attn_axi_awlock(attn_axi_awlock),
+    .attn_axi_awqos(attn_axi_awqos),
+    .attn_axi_awvalid(attn_axi_awvalid),
+    .attn_axi_awready(attn_axi_awready),
+    .attn_axi_wdata(attn_axi_wdata),
+    .attn_axi_wstrb(attn_axi_wstrb),
+    .attn_axi_wlast(attn_axi_wlast),
+    .attn_axi_wvalid(attn_axi_wvalid),
+    .attn_axi_wready(attn_axi_wready),
+    .attn_axi_bresp(attn_axi_bresp),
+    .attn_axi_bid(attn_axi_bid),
+    .attn_axi_bvalid(attn_axi_bvalid),
+    .attn_axi_bready(attn_axi_bready)
 );
 endmodule

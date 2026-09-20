@@ -7,10 +7,11 @@
     "rtl/multiport_read_probe.sv": "c51502c3d9ed3a3039d2d73338b4262002efc13caea560b5c98d2da4423c5d04",
     "rtl/read_probe_registers.sv": "d5e5135b1f89a23d1e5870fd3dbeb8f1e24f1fb0fc10422296854511878a6a64",
     "rtl/read_probe_control.sv": "70b2eb7f3ad74ef3a35fcd4135c28b605277e833da53c0fac1a498ba971a9412",
-    "tests/read_probe_control_tb.sv": "fb1bab85ad410a1f59e710f8bcb563fed0772dc19460f8fd3db1431d660629f7",
-    "rtl/read_probe_wrapper.v": "5a61b8b9a7fc0a38fd619997e63c56de089967f9554bd27534428eabdc68266a",
-    "tools/sim_read_probe.py": "737f694006bc783c5d34ba52950dc0c30771ca5d4df97a44fcb532dd33f276ea"
+    "tests/read_probe_control_tb.sv": "b7f684ac4a0a19d66b237f2794266e55f15990284c7bc69e3edbb6ece3cb90ae",
+    "rtl/read_probe_flat.sv": "7c70dc7325de26d6f7f4c238c2b9ba8571bd1cf6bf3c32d672645ed101bdfb13",
+    "rtl/read_probe_wrapper.v": "12bba2cf93926992a20b0d878902086e61f090fd1c07c4487f880858a16ebc71",
+    "tools/sim_read_probe.py": "9d109d34ffc1e6a2bd062e1d7fa57b3439604554cc3e04ca4de4c8ed44e5fdbf"
   },
-  "log_sha256": "055650c9033912bba6d8ae79c3014101b62e8e661105b67af649897cc97a13a5",
+  "log_sha256": "fa846bb7f9d95865003fa2823d2a3e8891cdfee7b97e2e3c718d0ccc15db3943",
   "scope": "Flattened four-port board wrapper plus AXI-Lite and real readers against independent responders; writes prohibited; no physical measurement"
 }

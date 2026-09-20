@@ -1,0 +1,62 @@
+
+*** Running vivado
+    with args -log system_control_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_control_0.tcl
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Sep 20 08:42:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source system_control_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/2025.2/data/ip'.
+source /home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/scripts/synth_limits.tcl
+SYNTHESIS_LIMITS: general=2 synth=2
+Command: synth_design -top system_control_0 -part xck26-sfvc784-2LV-c -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 981469
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2750.355 ; gain = 150.688 ; free physical = 3268 ; free virtual = 11004
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-9210] cannot access memory 'probe_araddr' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:343]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arlen' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:344]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arsize' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:345]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arburst' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:346]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arid' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:347]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arcache' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:348]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arprot' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:349]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arlock' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:350]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arqos' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:351]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arvalid' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:352]
+ERROR: [Synth 8-9210] cannot access memory 'probe_arready' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:353]
+ERROR: [Synth 8-9210] cannot access memory 'probe_rdata' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:354]
+ERROR: [Synth 8-9210] cannot access memory 'probe_rresp' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:355]
+ERROR: [Synth 8-9210] cannot access memory 'probe_rid' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:356]
+ERROR: [Synth 8-9210] cannot access memory 'probe_rlast' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:357]
+ERROR: [Synth 8-9210] cannot access memory 'probe_rvalid' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:358]
+ERROR: [Synth 8-9210] cannot access memory 'probe_rready' directly [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:359]
+INFO: [Synth 8-10285] module 'read_probe_wrapper' is ignored due to previous errors [/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v:361]
+INFO: [Synth 8-9084] Verilog file '/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v' ignored due to errors
+ERROR: [Synth 8-12188] Failed to read verilog '/home/kyle/fpga_transformer/.cache/performance-ddr-probe-worktree/rtl/read_probe_wrapper.v'
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2834.324 ; gain = 234.656 ; free physical = 3170 ; free virtual = 10906
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Synthesis
+11 Infos, 0 Warnings, 0 Critical Warnings and 19 Errors encountered.
+synth_design failed
+synth_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2834.332 ; gain = 1232.062 ; free physical = 3168 ; free virtual = 10905
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2136.995; main = 1895.404; forked = 241.591
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3828.539; main = 2834.328; forked = 994.211
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Sun Sep 20 08:42:34 2026...
