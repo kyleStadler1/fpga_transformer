@@ -33,3 +33,24 @@ validate exact multiport arithmetic, and route the best complete accelerator
 configuration. The observed savings suggest three ports may fit; four still
 needs additional resource reduction. Confirm those estimates in the full
 design before integrating dynamic HP-port ownership or claiming a speedup.
+
+## Complete three-port head synthesis
+
+The complete three-port head synthesizes to 45,304 LUTs, 34,491 registers,
+six BRAM tiles and 171 DSPs, with +3.050 ns estimated setup slack at 100 MHz.
+The unchanged mapping used 58,286 LUTs, so this saves 12,982 LUTs in the
+complete head. The source snapshot is `324ede3`; source hashes were checked
+after synthesis. This remains an out-of-context result, not full-board timing.
+
+Vivado warns that the wide feedback accumulators cannot map to DSP cascades
+without additional pipeline registers; those stay in LUT logic. It maps the
+wide reduction adders into DSP cascades but warns that the cascades are not
+fully pipelined. Preserve that distinction when assessing frequency: positive
+synthesis estimates do not establish routed timing. Warning text is archived
+with the reports.
+
+Next validate this mapped netlist or a routed complete candidate. Additional
+LUT savings may require changing the accumulator organization rather than
+adding mapping attributes. Any such change must retain exact 315-bit modular
+accumulation and the supported BF16 range, including cancellation and signed
+results; final BF16 rounding must remain unchanged.
