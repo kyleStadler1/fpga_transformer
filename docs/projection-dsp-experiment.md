@@ -20,3 +20,11 @@ and 504 DSPs. Against the shared-LUT baseline, this saves 6,224 LUTs and costs
 would remain below 1,248, but standalone deltas cannot prove full-design fit.
 Source hashes match the completed run and reports are archived. Full-layer
 validation is starting; complete synthesis and routed timing are next gates.
+
+
+Full public-layer validation passes: 20 commands, 126 stages and 434,560 exact
+BF16 intermediates, including public ownership/IRQ, fault and recovery checks.
+All per-command cycle counts, DDR read/write counts, errors and stages are
+identical to the shared-quantization baseline, as expected for a synthesis-only
+mapping hint. Source-bound receipts are archived. Full project synthesis is
+still active; resource/timing acceptance remains outstanding.

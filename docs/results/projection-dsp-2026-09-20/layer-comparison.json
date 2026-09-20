@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "scope": "Identical fixture, command errors, stages, cycles and DDR counts in RTL simulation; synthesis mapping only",
+  "commands": 20,
+  "baseline_sha256": "d011c6baf601925dd645941bd73459575173890d34cb7af9874bd6330061ce79",
+  "candidate_sha256": "9c163959fee855ef6795edea3d7de1d6ce47e2d60f8b70ad3f8edc45ac433fb7"
+}
