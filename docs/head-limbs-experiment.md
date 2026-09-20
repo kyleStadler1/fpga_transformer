@@ -61,3 +61,19 @@ public control tests with dynamic HP2/HP3 ownership, exact partitioned output,
 read/write faults on each port, active reset, and attention after head work.
 The complete four-port head synthesis is still running; no full-design fit or
 frequency conclusion is justified yet.
+
+
+## Complete four-port synthesis
+
+The complete head now synthesizes to **43,114 LUTs, 18,751 external registers,
+eight BRAM tiles, and 632 DSPs**, with +3.689 ns estimated setup slack at
+100 MHz. All synthesis sources still match e90605b. This is smaller in LUTs
+than the previous three-port DSP candidate (45,304), despite providing a fourth
+stream. It costs considerably more DSPs, but remains below the device's 1,248
+DSP capacity before accounting for the rest of the accelerator.
+
+This is sufficient evidence to proceed with full implementation of the
+four-port candidate after the running three-port build completes. Source-bound
+reports are archived as four-port-* in results/head-limbs-2026-09-20. The
+645-case mapped-netlist regression is now running separately; no functional
+netlist or routed timing pass is claimed yet.

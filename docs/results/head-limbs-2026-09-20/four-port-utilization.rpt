@@ -1,0 +1,66 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sun Sep 20 04:31:14 2026
+| Host         : kyle-ASUS-Zenbook-S-16-UM5606WA-UM5606WA running 64-bit Ubuntu 24.04.2 LTS
+| Command      : report_utilization -hierarchical -file /home/kyle/fpga_transformer/.cache/performance-head-limbs-worktree/build/head-width-synth-4/utilization.rpt
+| Design       : lm_head_parallel_dma
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------+------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|         Instance         |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------+------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| lm_head_parallel_dma     |                        (top) |      43114 |      43050 |      64 |    0 | 18751 |      8 |      0 |    0 |        632 |
+|   (lm_head_parallel_dma) |                        (top) |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|   controller             | lm_head_partition_controller |       1849 |       1849 |       0 |    0 |   969 |      0 |      0 |    0 |          0 |
+|   lane[0].dma            |                  lm_head_dma |      10357 |      10341 |      16 |    0 |  4464 |      2 |      0 |    0 |        158 |
+|     (lane[0].dma)        |                  lm_head_dma |          9 |          9 |       0 |    0 |   640 |      0 |      0 |    0 |          0 |
+|     head                 |            lm_head_engine_13 |       9757 |       9757 |       0 |    0 |  3586 |      2 |      0 |    0 |        158 |
+|       (head)             |            lm_head_engine_13 |        296 |        296 |       0 |    0 |   235 |      2 |      0 |    0 |          0 |
+|       dot                |               lm_head_dot_16 |       9461 |       9461 |       0 |    0 |  3351 |      0 |      0 |    0 |        158 |
+|         (dot)            |               lm_head_dot_16 |       7018 |       7018 |       0 |    0 |  2995 |      0 |      0 |    0 |        158 |
+|         rounder          |             lm_head_round_17 |       2443 |       2443 |       0 |    0 |   356 |      0 |      0 |    0 |          0 |
+|     reader               |           axi_read_stream_14 |        298 |        290 |       8 |    0 |   117 |      0 |      0 |    0 |          0 |
+|     writer               |          axi_write_stream_15 |        293 |        285 |       8 |    0 |   121 |      0 |      0 |    0 |          0 |
+|   lane[1].dma            |                lm_head_dma_0 |      10274 |      10258 |      16 |    0 |  4427 |      2 |      0 |    0 |        158 |
+|     (lane[1].dma)        |                lm_head_dma_0 |          8 |          8 |       0 |    0 |   607 |      0 |      0 |    0 |          0 |
+|     head                 |             lm_head_engine_8 |       9718 |       9718 |       0 |    0 |  3582 |      2 |      0 |    0 |        158 |
+|       (head)             |             lm_head_engine_8 |        278 |        278 |       0 |    0 |   231 |      2 |      0 |    0 |          0 |
+|       dot                |               lm_head_dot_11 |       9440 |       9440 |       0 |    0 |  3351 |      0 |      0 |    0 |        158 |
+|         (dot)            |               lm_head_dot_11 |       6998 |       6998 |       0 |    0 |  2995 |      0 |      0 |    0 |        158 |
+|         rounder          |             lm_head_round_12 |       2442 |       2442 |       0 |    0 |   356 |      0 |      0 |    0 |          0 |
+|     reader               |            axi_read_stream_9 |        293 |        285 |       8 |    0 |   117 |      0 |      0 |    0 |          0 |
+|     writer               |          axi_write_stream_10 |        255 |        247 |       8 |    0 |   121 |      0 |      0 |    0 |          0 |
+|   lane[2].dma            |                lm_head_dma_1 |      10278 |      10262 |      16 |    0 |  4427 |      2 |      0 |    0 |        158 |
+|     (lane[2].dma)        |                lm_head_dma_1 |         12 |         12 |       0 |    0 |   607 |      0 |      0 |    0 |          0 |
+|     head                 |             lm_head_engine_3 |       9718 |       9718 |       0 |    0 |  3582 |      2 |      0 |    0 |        158 |
+|       (head)             |             lm_head_engine_3 |        278 |        278 |       0 |    0 |   231 |      2 |      0 |    0 |          0 |
+|       dot                |                lm_head_dot_6 |       9440 |       9440 |       0 |    0 |  3351 |      0 |      0 |    0 |        158 |
+|         (dot)            |                lm_head_dot_6 |       6998 |       6998 |       0 |    0 |  2995 |      0 |      0 |    0 |        158 |
+|         rounder          |              lm_head_round_7 |       2442 |       2442 |       0 |    0 |   356 |      0 |      0 |    0 |          0 |
+|     reader               |            axi_read_stream_4 |        293 |        285 |       8 |    0 |   117 |      0 |      0 |    0 |          0 |
+|     writer               |           axi_write_stream_5 |        255 |        247 |       8 |    0 |   121 |      0 |      0 |    0 |          0 |
+|   lane[3].dma            |                lm_head_dma_2 |      10356 |      10340 |      16 |    0 |  4464 |      2 |      0 |    0 |        158 |
+|     (lane[3].dma)        |                lm_head_dma_2 |          9 |          9 |       0 |    0 |   640 |      0 |      0 |    0 |          0 |
+|     head                 |               lm_head_engine |       9756 |       9756 |       0 |    0 |  3586 |      2 |      0 |    0 |        158 |
+|       (head)             |               lm_head_engine |        296 |        296 |       0 |    0 |   235 |      2 |      0 |    0 |          0 |
+|       dot                |                  lm_head_dot |       9460 |       9460 |       0 |    0 |  3351 |      0 |      0 |    0 |        158 |
+|         (dot)            |                  lm_head_dot |       7018 |       7018 |       0 |    0 |  2995 |      0 |      0 |    0 |        158 |
+|         rounder          |                lm_head_round |       2442 |       2442 |       0 |    0 |   356 |      0 |      0 |    0 |          0 |
+|     reader               |              axi_read_stream |        298 |        290 |       8 |    0 |   117 |      0 |      0 |    0 |          0 |
+|     writer               |             axi_write_stream |        293 |        285 |       8 |    0 |   121 |      0 |      0 |    0 |          0 |
++--------------------------+------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+
