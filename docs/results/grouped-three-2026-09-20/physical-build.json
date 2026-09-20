@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "Full implementation and firmware packaging; not board deployment or measured performance",
+  "hardware_source_commit": "fc38b17",
+  "clock_mhz": 100,
+  "setup_slack_ns": 0.018,
+  "hold_slack_ns": 0.01,
+  "luts": 108568,
+  "registers": 58233,
+  "bram_tiles": 117.5,
+  "dsps": 530,
+  "board_deployed": false
+}
