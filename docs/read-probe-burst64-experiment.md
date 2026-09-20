@@ -25,3 +25,7 @@ errors. Firmware remains unchanged. After physical acceptance, add the
 source-verified firmware package and create the complete `sources.json`
 manifest before invoking the session runner. Host staging alone does not
 authorize a measurement result.
+
+Full physical implementation passes at 100 MHz: setup +3.964 ns, hold
++0.011 ns. Source/artifact receipt verification and firmware packaging pass.
+Board deployment and bandwidth measurements remain pending.
