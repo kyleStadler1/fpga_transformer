@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "sources": {
+    "rtl/bitnet_board_pkg.sv": "e7a59df7712bba71b20bc81afebac6330e28cfb0a0414832b8040827c887585d",
+    "rtl/axi_read_stream.sv": "e493bea58255a0e041446922452634283aee2205c2a322abbd940a29c1f2df7f",
+    "rtl/multiport_read_probe.sv": "c51502c3d9ed3a3039d2d73338b4262002efc13caea560b5c98d2da4423c5d04",
+    "rtl/read_probe_registers.sv": "d5e5135b1f89a23d1e5870fd3dbeb8f1e24f1fb0fc10422296854511878a6a64",
+    "rtl/read_probe_control.sv": "70b2eb7f3ad74ef3a35fcd4135c28b605277e833da53c0fac1a498ba971a9412",
+    "rtl/read_probe_flat.sv": "7c70dc7325de26d6f7f4c238c2b9ba8571bd1cf6bf3c32d672645ed101bdfb13",
+    "rtl/read_probe_wrapper.v": "12bba2cf93926992a20b0d878902086e61f090fd1c07c4487f880858a16ebc71",
+    "scripts/create_read_probe_project.tcl": "936d2087724c38d6600a96c7eec4a0b1785b667e24e703f6bc5cbcf7ee701191",
+    "scripts/build_read_probe.tcl": "12794aba4ef620784c5921c6f57e808cb18ef59a05a4c9e30c477a290e3c4773",
+    "scripts/synth_limits.tcl": "45214518d44aa554216d48f194456f0e30736501adb1da296362e8268fc79e76",
+    "boards/kv260/probe_board_config.tcl": "7d32c9b9188de1cdd8e131674b40f76edfb5f660f45486685339b17aa1bde6ae",
+    "boards/kv260/probe_clock.xdc": "f1de22050e84adffaca1bcbce894ab09ebfcd1b71c62182c58759bcbfbe4efe0",
+    "tools/read_probe_build.py": "60572e699853bc0a4bd8e43e52c4913e9e808868d06ae49031a568f111df8c7f"
+  },
+  "artifacts": {
+    "read-probe.bit": "18db871681f0f92be5f018d09c860cbe25c04c35748ac4ef5d9ee0e0ec165330",
+    "read-probe.xsa": "47964915cd391f89ddbc9d86ae629e8b237173667e24d2e2577345ea535a2e8f",
+    "timing.rpt": "1f646b192cca06306ad6c7f49c66969f1b70f6f2c9ce902b7e318661508c364c",
+    "utilization.rpt": "0d7a08912571786ca915e6cc4a071667c000df114e14e51445584052823b91d6",
+    "result.json": "3d9bc47fa492d6bf781d206b9f8f8674a719fd3ea32e8cec3474352bb4014ccd",
+    "inputs.json": "2d7b643354c6b4d8593cc3de44a43342e8fe47bb983da8218bf413b342664007"
+  },
+  "scope": "Source-bound physical probe build; not board measurements"
+}

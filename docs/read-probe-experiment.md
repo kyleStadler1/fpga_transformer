@@ -141,3 +141,10 @@ interconnect is additional. Physical implementation is running. Read-only
 board preflight confirms the original boot ID, operating bitnet-control app,
 matching saved grouped-three deployment manifests and no active benchmark.
 No firmware was changed and no new full-DDR validation is claimed.
+
+Full probe implementation passes 100 MHz timing: setup +4.174 ns, hold
++0.011 ns. Physical source/artifact verification passes, and the distinct
+`bitnet-read-probe` xmutil firmware package is produced. Timing, utilization,
+build receipt and firmware manifest are archived. Deployment, native board
+checks and actual bandwidth measurements remain pending; the chatbot
+firmware is still loaded.
