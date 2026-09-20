@@ -173,3 +173,8 @@ stages and 434,560 exact BF16 intermediate comparisons, including complete layer
 executions and partial-stage checks during cache/AXI error scenarios.
 Widths 1/4 are still running. Public integration is being developed separately
 in `performance-grouped-control` to keep these test sources frozen.
+
+Fixed grouping widths 1, 2 and 4 now all pass full layer DMA: 20 commands,
+126 checked stages and 434,560 exact BF16 intermediate comparisons each.
+These include complete layer-0 execution plus partial checks in fault cases.
+Results are simulation evidence; none proves physical timing or throughput.
