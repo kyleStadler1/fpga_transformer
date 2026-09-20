@@ -805,3 +805,12 @@ comparison has completed the original baseline at 125 MHz with setup
 +0.276 ns and hold +0.042 ns; candidate routing is active. This shows full-chip
 placement/routing pressure contributes to the observed timing failure, so
 isolated arithmetic timing cannot substitute for a complete routed build.
+
+
+The DSP-mapped projection candidate (`performance-projection-dsp`, `8a163d4`)
+completes standalone synthesis at 25,332 LUTs, 13,655 registers, 100 BRAM
+tiles and 504 DSPs: 6,224 fewer LUTs and 488 more DSPs than shared LUT
+reduction. Both full public-layer validation and full project synthesis are
+now running. The preceding shared project synthesis terminated successfully
+with unchanged source hashes (`8142da8`), but its core LUT overflow remains
+a fit rejection; synthesis success alone is not device-fit acceptance.
