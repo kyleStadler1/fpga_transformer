@@ -24,7 +24,8 @@ At two physical heads, mixed-mode arithmetic passes 114 fixture commands
 tokens, framing, causal masking, nonfinite operands, reset and stalls. The
 same mixed fixtures pass AXI DMA plus 32 descriptor/fault/boundary/reset
 cases. Alternating modes includes inactive-query nonfinite data and mode
-changes after command acceptance. Four-head mixed-mode tests are running.
+changes after command acceptance. Four-head mixed-mode tests also pass: 84 arithmetic commands (28 grouped
+and 56 single), plus 32 DMA fault/bounds/reset cases.
 Complete layer execution through public control is also running.
 
 The fixture adapter extracts individual query/reference outputs from accepted
