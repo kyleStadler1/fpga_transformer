@@ -712,3 +712,17 @@ as `long-context-reference-results.json` and `long-cpu-reference-results.json`.
 Shared preparation is committed on `performance-shared-quant` at `4420a74`:
 all 190 integrated four-port DMA commands pass. Two-port shared validation is
 running next; full-layer integration and resource measurement remain open.
+
+
+Shared preparation (`performance-shared-quant`, `cd56afd`) now passes both
+2-port and 4-port DMA suites and retains default 4-port behavior. A matched
+143-command simulation comparison puts representative 128-row BF16 timings
+within about 1% of compact replicated preparation. Standalone synthesis uses
+31,556 LUTs, 14,063 registers, 100 BRAM tiles and 16 DSPs, down from 136 tiles
+with compact replicated quantizers and 166 originally. The full public-layer
+shared configuration is connected and under simulation; full-accelerator
+fit/timing remains unproven. This is resource evidence, not board throughput.
+
+The first grouped-attention 512-token physical repeat reports 1.103846 tok/s
+and 236.297663 seconds TTFT. The remaining repeats and 1024-token cases are
+still running; retain this as provisional evidence until the profile completes.
