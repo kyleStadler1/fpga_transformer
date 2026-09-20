@@ -26,7 +26,9 @@ same mixed fixtures pass AXI DMA plus 32 descriptor/fault/boundary/reset
 cases. Alternating modes includes inactive-query nonfinite data and mode
 changes after command acceptance. Four-head mixed-mode tests also pass: 84 arithmetic commands (28 grouped
 and 56 single), plus 32 DMA fault/bounds/reset cases.
-Complete layer execution through public control is also running.
+Complete layer execution through public control passes 20 commands, 126
+stages and 434,560 exact BF16 intermediate comparisons, including owner
+exclusion, IRQ behavior and AXI fault recovery.
 
 The fixture adapter extracts individual query/reference outputs from accepted
 grouped fixtures and checks original provenance and unchanged numerical
