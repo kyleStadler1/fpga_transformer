@@ -29,3 +29,12 @@ authorize a measurement result.
 Full physical implementation passes at 100 MHz: setup +3.964 ns, hold
 +0.011 ns. Source/artifact receipt verification and firmware packaging pass.
 Board deployment and bandwidth measurements remain pending.
+
+All 420 production cases / 18,900 trials pass on Kria, followed by verified
+chatbot firmware restoration with unchanged boot ID. Weighted payload
+bandwidth is 3.14901 GB/s on two ports and 6.29078 GB/s on four ports,
+98.41% and 98.29% of their respective interface ceilings. Four-port
+projection reads improve by about 4.63% versus 16-beat bursts, reducing
+projection-read time from 69.449 ms to 66.374 ms per decoder pass.
+These figures exclude head/KV/compute and are not chatbot tok/s measurements.
+Raw session/case data, plans, summaries and comparison are archived.

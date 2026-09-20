@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Measured contiguous projection-weight reads at 100 MHz, 64-beat bursts, 8 outstanding; excludes LM head, KV and compute; not whole-model tok/s",
+  "plan_sha256": "35e987bd783f4164f2fc38814818612d648114e1e74de02178dbed2f577c05ce",
+  "session_sha256": "49c8527e3ab2367a392cca99f87cce4d4dcf6e79b934d946bbd2d9e2f7c529ce",
+  "cases": 420,
+  "trials": 18900,
+  "groups": {
+    "2": {
+      "cases": 210,
+      "projection_bytes": 417546240,
+      "measured_read_seconds_per_selected_layer_pass": 0.13259619,
+      "weighted_bytes_per_second": 3149006317.6023383,
+      "interface_bytes_per_second": 3200000000,
+      "interface_fraction": 0.9840644742507307,
+      "minimum_case_bytes_per_second": 3135693779.9043064,
+      "maximum_case_bytes_per_second": 3149970829.674765
+    },
+    "4": {
+      "cases": 210,
+      "projection_bytes": 417546240,
+      "measured_read_seconds_per_selected_layer_pass": 0.06637435,
+      "weighted_bytes_per_second": 6290777084.822677,
+      "interface_bytes_per_second": 6400000000,
+      "interface_fraction": 0.9829339195035433,
+      "minimum_case_bytes_per_second": 6171966724.219117,
+      "maximum_case_bytes_per_second": 6297752014.703804
+    }
+  },
+  "archive_sha256": "6badf230b85b858ee23f9139a6e0e01136d27b0bb249ca4b36dad733a36d376b",
+  "analysis_sha256": "72eb598d983858ebecfbfdf564f35568fb6d99675238d5caec482652d5860b14"
+}

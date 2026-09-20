@@ -1,0 +1,15 @@
+{
+  "scope": "Contiguous projection-only reads at identical clock, layout and outstanding depth; no chatbot speedup claimed",
+  "baseline_burst_beats": 16,
+  "candidate_burst_beats": 64,
+  "groups": {
+    "2": {
+      "bandwidth_ratio": 1.046116583993351,
+      "saved_seconds_per_projection_pass": 0.006114883333333321
+    },
+    "4": {
+      "bandwidth_ratio": 1.046321809554444,
+      "saved_seconds_per_projection_pass": 0.0030745800000000073
+    }
+  }
+}
