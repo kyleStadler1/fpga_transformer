@@ -644,3 +644,19 @@ changes after the numerical run releases its source snapshot. A standalone
 four-port resource estimate is running from `432503f`, with a two-thread
 synthesis limit. The physical wrapper continues to select two ports pending
 full-layer acceptance and fit assessment.
+
+## Combined 100 MHz physical build accepted
+
+The three-port column-head/two-query candidate (`fc38b17` hardware source)
+passes full implementation and source-bound firmware packaging: setup
++0.018 ns, hold +0.010 ns, 108,568 LUTs, 58,233 registers, 117.5 BRAM tiles,
+530 DSPs. It is awaiting board deployment until the four-port-head long-context
+benchmark finishes. The separate 125 MHz combined implementation is now
+running. These build results do not establish a chatbot speedup.
+
+Direct four-port projection replication passes complete layer arithmetic but
+uses 166 BRAM tiles in standalone synthesis, beyond the board's 144. Preserve
+it as a correctness reference/larger-device option; sharing/compacting storage
+is required. `performance-quant-rom` (`b1a97a5`) separates the 128-entry floor
+bank from a 16K coefficient ROM without changing its table or latency. It
+passes 2,319,576 element cases and 54 vector cases; its BRAM estimate is running.
