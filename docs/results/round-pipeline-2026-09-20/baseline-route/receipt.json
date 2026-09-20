@@ -1,0 +1,21 @@
+{
+  "clock_mhz": 125,
+  "setup_slack_ns": 0.276,
+  "hold_slack_ns": 0.042,
+  "passed": true,
+  "scope": "Isolated weighted-V internal registered paths; not full accelerator or board acceptance",
+  "exit_code": 0,
+  "source_hashes": {
+    "/home/kyle/fpga_transformer/.cache/performance-grouped-125-worktree/rtl/bitnet_float_pkg.sv": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+    "/home/kyle/fpga_transformer/.cache/performance-grouped-125-worktree/rtl/bitnet_fp32_pkg.sv": "888e91a139b5453d8918a17a6be21d002d3386bfde4719753cdcde84f3bd8327",
+    "/home/kyle/fpga_transformer/.cache/performance-grouped-125-worktree/rtl/attention_weighted_v.sv": "a1d925ca61f75cd27013727025f4b5deac2d2ff947ac9ef6ffd26329e2704f84",
+    "/home/kyle/fpga_transformer/.cache/performance-round-pipeline-worktree/scripts/route_weighted_v.tcl": "00fdd5343ee29dbd9d61f4adde47df90ddacc079f1e65e629373dda6b726c11f"
+  },
+  "artifacts": {
+    "utilization_synth.rpt": "4e43fcbcab8ef928500689ab26ac70d95575686ac48d96dbe47a26406cd5f8f5",
+    "utilization_route.rpt": "fe3d4cd426c7fbf1ba270790956d1458bc055745d40ef22b74221c7ad6a99d55",
+    "timing_route.rpt": "0cf9d9c9f72534cad27b581773545976f9c60f83fe487d6e1e71c0213e19d412",
+    "weighted-v.dcp": "7afb470856de20538f9a70e831b59174114302d7cc9125af8b42ba620d450c27",
+    "console.log": "afd155c169c9a6853abb31c0410663d84634b781a768bcbff1e29ca9aee4152d"
+  }
+}

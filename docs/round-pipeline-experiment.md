@@ -46,3 +46,11 @@ ownership/IRQ checks and injected faults/recovery. The source-bound receipt
 is `results/round-pipeline-2026-09-20/layer-results.json`. Matched isolated
 125 MHz baseline/candidate routing is active; a numerical pass does not
 establish a timing improvement.
+
+
+The original weighted-V block passes the matched isolated 125 MHz route:
+setup +0.276 ns, hold +0.042 ns. This does not contradict its failure in the
+full accelerator: interconnect and placement congestion are absent from
+this isolated result. Candidate routing is still running. Preserve this
+baseline when judging whether the extra stages improve margin and resources;
+neither isolated pass proves full-accelerator timing closure.
