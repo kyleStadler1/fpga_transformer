@@ -797,3 +797,11 @@ archived on `performance-shared-quant` at `d7b62fe`.
 The first grouped-attention 1024-token physical repeat reports 0.677428 tok/s
 and 764.318592 seconds TTFT. The second repeat remains active. Results remain
 provisional until the complete profile and reference comparisons finish.
+
+
+The rounding pipeline passes full-layer validation (`c12809f`): 20 commands,
+126 checked stages and 434,560 exact BF16 values. Its matched isolated route
+comparison has completed the original baseline at 125 MHz with setup
++0.276 ns and hold +0.042 ns; candidate routing is active. This shows full-chip
+placement/routing pressure contributes to the observed timing failure, so
+isolated arithmetic timing cannot substitute for a complete routed build.
