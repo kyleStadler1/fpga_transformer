@@ -752,3 +752,16 @@ comparison saves 8,352 activation read beats (133,632 bytes) per full layer
 with cycle changes within 0.1% in the stalled-memory simulation. Full-design
 synthesis has started with one worker; source/package/timing and board gates
 remain outstanding.
+
+
+An isolated rounding experiment (`performance-round-pipeline`, `5388556`)
+splits weighted-V product/sum rounding preparation from shifting and rounding.
+It preserves accumulation order and passes all 204 weighted-V commands
+(104,430 tokens, 26,112 exact BF16 outputs), including CPU decode and captured
+checkpoint cases. NumPy FP32 validation passes 163,600 vectors, including
+staged/original add and multiply. Its full public-layer test is running.
+This adds two pipeline stages and one block-merge cycle; timing/resources and
+physical benefit are not established. It addresses rounding paths only;
+addition alignment, QK and head-control critical paths still need assessment.
+The existing combined 125 MHz optimization and shared four-port synthesis
+remain separate live builds; neither result is yet accepted for deployment.
