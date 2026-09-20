@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "commands": null,
+  "sources": {
+    "rtl/bitnet_board_pkg.sv": "e7a59df7712bba71b20bc81afebac6330e28cfb0a0414832b8040827c887585d",
+    "rtl/read_probe_registers.sv": "d5e5135b1f89a23d1e5870fd3dbeb8f1e24f1fb0fc10422296854511878a6a64",
+    "tests/read_probe_registers_tb.sv": "974ae23121522abd127df690e4a9bc4733fe072fd2bbd87e371de4946e61031d",
+    "tools/sim_read_probe.py": "9d5ef7dc4e8ce9878c22e7c502b6f863fba104c1c1d221aa51a6315632bd3b69"
+  },
+  "log_sha256": "805f2b01309bfb3e93743e0a1e94653469ab8c547f226d6ec308a307fff92ab3",
+  "scope": "Probe AXI-Lite register tests with mock backend; not integrated DDR traffic"
+}

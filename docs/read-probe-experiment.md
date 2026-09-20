@@ -34,3 +34,23 @@ lengths, burst/outstanding settings and repetitions. Validate data against PS
 memory, archive source/firmware/clock receipts, then calculate sustainable
 aggregate throughput and compare against measured chatbot traffic. Restore
 accepted chatbot firmware after measurements. No board firmware changed yet.
+
+The separate `read_probe_registers` AXI-Lite frontend passes tests with a mock
+backend: AW/W in either order, delayed channels, response backpressure, byte
+strobes, four descriptor banks, counter/checksum readback, invalid addresses,
+and launch/descriptor rejection during busy. Run
+`.venv/bin/python -m tools.sim_read_probe --registers`.
+
+Register map: identity/version/clock/scratch at 0x00/04/08/0c; command/status
+at 0x10 (write bit 0 to launch); total cycles at 0x14; mask at 0x18;
+outstanding/burst settings at 0x1c; free-running clock counter at 0x20.
+Status bits 0/1/2/3 are busy/done/invalid-command/pending-launch, with the
+four AXI error bits at 8..11. Port p occupies 0x100+0x40*p: address low/high
+at +0/+4, length +8, cycles/beats/address-stalls/data-stalls/memory-wait at
++0x10/+14/+18/+1c/+20, four checksum words at +0x24..30. Unknown/unaligned
+accesses return SLVERR; configuration writes during busy are rejected.
+The clock parameter must match the eventual generated probe clock.
+
+The frontend and reader still need integration and an integrated test before
+building firmware. Existing tests cover them separately, not a complete board
+control path. No physical bandwidth is claimed.
