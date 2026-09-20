@@ -169,3 +169,9 @@ candidate should not proceed to implementation. Full project synthesis is
 still finishing; source verification and the core utilization report are
 archived. A separate `performance-projection-dsp` experiment requests DSP
 mapping for the ternary reduction trees to recover LUT/routing headroom.
+
+
+The full project synthesis driver now completes successfully (exit 0), with
+source-input verification passing. This does not override the control-core
+LUT overflow recorded above: do not implement this unchanged candidate.
+The DSP-mapped variant is the next full-design resource test.
