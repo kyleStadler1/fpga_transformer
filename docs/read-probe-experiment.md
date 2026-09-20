@@ -148,3 +148,15 @@ Full probe implementation passes 100 MHz timing: setup +4.174 ns, hold
 build receipt and firmware manifest are archived. Deployment, native board
 checks and actual bandwidth measurements remain pending; the chatbot
 firmware is still loaded.
+
+First physical smoke session passes all 15 masks on a layer-0 Q projection
+partition, after a native AArch64 warnings-as-errors build. Source/package
+hashes match. Observed probe clock is 99.996553 MHz; measured payload rates
+for masks 1/3/15 are 1.50488/3.00907/6.01510 GB/s. The mask-15 smoke case
+repeats addresses from a two-port partition plan; do not present it as the
+final four-way production sweep or a whole-model ceiling.
+
+The session restored the accepted chatbot firmware. Its post-restore smoke
+check passes 1,024 MMIO round trips, 100.004 MHz clock and IRQ delivery.
+The broader first/middle/last-layer plan is now running with three repeats;
+its complete receipt and restoration are still pending.

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "restored": true,
+  "boot_id": "6467c2c4-a4cf-472d-8cfe-5dd76f5909fc",
+  "plan_sha256": "a622ae55b8c9558c850383c2e43aff3ec1d93db3a2da027f102199b34f89d046",
+  "runner_sha256": "214567dc530abe614d36c7788c48290dd9de33c41b46ae4d5a55ebc75cd7dd94",
+  "binary_sha256": "b502e0e5809efa10428633ffa32059b5b78c2ba3a8b63774cae191d8cc2e825c",
+  "staged_sources": {
+    "ps/read_probe_bench.c": "9cfd2f240b5fc9f7333b96622a75f6240fe3a4d02945e1312921e67515b4b65f",
+    "ps/uio_control.c": "a70cfba22e730741133cd26cb1995c8af389221c1c7079160126ae7d8dd9cff3",
+    "ps/uio_control.h": "7b037802d9ecea3b0f06ba8fb556107755ff69809b69301169eb2438f96856a8",
+    "ps/reserved_memory.c": "1de967057c5d497e1d2aad13ed26564f817da8b9d4c57eaf7c3a06a23591f1d6",
+    "ps/reserved_memory.h": "fdff8a515010f516b10cf675b4c7234158285d66f69e9da33cc8411bff7375af",
+    "ps/board_config.h": "8ee3f76bb7d99b48494bfcdffdd84708b1b0897eccf8f71b7e9890cbb38c034e",
+    "ps/model_config.h": "8e71601b726f6311bbf8388262ae00b5b09f0629e3e5125041e4e24a0eedef1a",
+    "ps/Makefile": "58cded08f00e235780f05d3b68356053c5f9ec418f9799600d9be56ce93a5665",
+    "build/projection-probe-cases.json": "35e987bd783f4164f2fc38814818612d648114e1e74de02178dbed2f577c05ce",
+    "build/projection-probe-quick-cases.json": "a622ae55b8c9558c850383c2e43aff3ec1d93db3a2da027f102199b34f89d046",
+    "build/firmware/bitnet-read-probe/bitnet-read-probe.dtbo": "2ff934dafd89351920cdaf9517a76144df2ba199c147c7ee47b4b3ee37a3489f",
+    "build/firmware/bitnet-read-probe/shell.json": "802dbc8b3f118313a5a74df46f56dc550a61b687dfd484fc6a8fd5ac7895c344",
+    "build/firmware/bitnet-read-probe/bitnet-read-probe.bit.bin": "0d437cd2c83e1378bfd884c37c0e0dc3bda87142088938f95092b6e52d89cd97",
+    "build/firmware/bitnet-read-probe/manifest.json": "b70ba41b4910e3d036909dbffaba1b1e6b683ba15a1ed44bb9a4fc2c5bcb4b3d"
+  },
+  "probe_manifest_sha256": "b70ba41b4910e3d036909dbffaba1b1e6b683ba15a1ed44bb9a4fc2c5bcb4b3d",
+  "restore_manifest_sha256": "9244babf9f5b1033a04ec0ff249ee7884053a4c499d0d1eee6ec1bf41a66f5a3",
+  "cases": [
+    {
+      "name": "model_layers_0_self_attn_q_proj_weight-p2",
+      "primary_mask": 3,
+      "sha256": "56ffa64bc80edeb0b599288631a4fff2d64df0365915615658ea5f548ac2f8eb"
+    }
+  ]
+}
