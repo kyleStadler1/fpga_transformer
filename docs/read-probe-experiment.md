@@ -160,3 +160,27 @@ The session restored the accepted chatbot firmware. Its post-restore smoke
 check passes 1,024 MMIO round trips, 100.004 MHz clock and IRQ delivery.
 The broader first/middle/last-layer plan is now running with three repeats;
 its complete receipt and restoration are still pending.
+
+Full production sweep passes 420 cases / 18,900 trials with three repeats,
+covering every projection matrix in all 30 layers. Chatbot firmware was
+restored. Source, firmware, plan and individual result hashes are verified;
+raw results and plans are archived as board-full-raw.tar.gz (quick equivalent
+also retained). Extract the archive and run tools.read_probe_summary on its
+plan.json and directory to reproduce the result. Five summary tests cover
+weighted aggregation and rejected incomplete/layout/checksum/restoration data.
+
+Measured aggregate payload bandwidth, summing bytes over summed measured
+read time for the intended partition mask:
+
+| Projection ports | Sustained GB/s | Interface ceiling GB/s | Fraction | Weight-read time per decoder pass |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 3.01019 | 3.2 | 94.068% | 0.138711 s |
+| 4 | 6.01228 | 6.4 | 93.942% | 0.069449 s |
+
+These are actual contiguous projection reads with 16-beat bursts and eight
+outstanding requests at 100 MHz. They exclude transformer arithmetic,
+activations/scales, LM-head column reads and KV traffic, and therefore are
+not an overall chatbot tok/s ceiling. Larger bursts are a worthwhile next
+memory experiment; the remaining ~6% interface gap is not yet attributed
+solely to a specific cause. End-to-end speed still requires deploying the
+wider accelerator and profiling the same contexts.
