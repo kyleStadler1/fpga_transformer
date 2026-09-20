@@ -874,3 +874,17 @@ and `long-bandwidth-bound.json` in the grouped-three result archive. This is
 not a measured sustainable DDR ceiling or a complete DDR-only bound, and it
 does not establish TTFT optimality. Wider projections address short-context
 bandwidth; attention and prefill work remain essential at longer contexts.
+
+
+The bandwidth analysis now also accounts for the current token-major TTFT
+path: one full projection-weight stream per prompt token, then one head.
+Its weight-interface-only lower bounds for contexts 8/32/128/512/1024 are
+1.180672/4.312269/16.838656/66.944205/133.751603 seconds. The measured TTFTs
+reach 73.6%/67.6%/52.9%/28.3%/17.5% of the corresponding weight-only prefill
+throughput ceilings. The actual profile prompt lengths and clocks are checked
+before applying this model. These figures exclude KV and all other traffic;
+they are neither a sustainable DDR measurement nor an optimal TTFT bound for
+tiled prefill, which can reuse weights across prompt tokens. The updated
+source-bound reports are `short-prefill-bound.json` and `long-prefill-bound.json`
+in the grouped-three archive. The remaining prefill work is not discharged
+by this analysis.

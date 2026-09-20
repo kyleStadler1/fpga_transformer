@@ -34,10 +34,25 @@ def report(profile_path, layout_path, projection_ports, head_ports):
         projection_min = projection_bytes / (16 * hz * projection_ports)
         head_min = head_bytes / (16 * hz * head_ports)
         lower_bound = projection_min + head_min
+        prefill = case['prefill']['completion']
+        prompt_tokens = len(case['prompt_ids'])
+        if prompt_tokens != case['context'] or prefill['clock_hz'] != hz:
+            raise ValueError('Prefill prompt length or clock differs from decode')
+        # Current token-major prefill streams all projection weights once per
+        # prompt token, then invokes the vocabulary head once for first output.
+        # A future tiled prefill design requires a different traffic model.
+        prefill_min = prompt_tokens * projection_min + head_min
+        ttft = prefill['first_token_seconds']
+        if ttft < prefill_min:
+            raise ValueError('Prefill contradicts the specified token-major interface')
         if hz <= 0 or head_seconds < head_min or seconds < lower_bound:
             raise ValueError('Measurements contradict the specified interface')
         groups.setdefault(case['context'], []).append(dict(
             measured_seconds_per_token=seconds,
+            measured_time_to_first_token_seconds=ttft,
+            token_major_prefill_weight_interface_min_seconds=prefill_min,
+            fraction_of_token_major_prefill_weight_ceiling=prefill_min / ttft,
+            ttft_above_token_major_weight_interface_min_seconds=ttft-prefill_min,
             weight_stream_interface_min_seconds=lower_bound,
             weight_only_interface_max_tokens_per_second=1 / lower_bound,
             fraction_of_weight_only_interface_ceiling=lower_bound / seconds,
@@ -59,7 +74,9 @@ def report(profile_path, layout_path, projection_ports, head_ports):
               'Last head timing is a representative invocation, not the sum of instrumented head times. '
               'Residual time combines other traffic, computation, dependencies and host overhead; it is not solely compute. '
               'Observed head payload rate includes application stalls and does not establish sustainable DDR bandwidth. '
-              'No TTFT bound or unmeasured wider-port speedup is claimed.')
+              'The TTFT comparison assumes the current token-major prefill with one projection-weight stream per prompt token and one head. '
+              'It excludes other traffic and is not a minimum for tiled/layer-major prefill or a complete DDR-only TTFT bound. '
+              'No unmeasured wider-port or prefill speedup is claimed.')
 
 
 def main():
