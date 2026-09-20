@@ -40,3 +40,8 @@ Full public-layer validation passes: 20 commands, 126 stages, 434,560 exact
 BF16 intermediate values. Source hashes verified. Matched fixtures have the
 same command/error/stage/read/write counts as the combined unpipelined
 baseline; cycle differences are archived, not claimed as board speedup.
+
+Source-verified isolated routing passes 100 MHz: setup +0.675 ns, hold
++0.010 ns. This establishes the registered reduction can close isolated
+timing; the 800-DSP mapping still exceeds the combined device budget.
+Proceed with the selective-DSP variant rather than deploy this experiment.

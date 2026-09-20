@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "clock_mhz": 100,
+  "setup_slack_ns": 0.675,
+  "hold_slack_ns": 0.01,
+  "scope": "Isolated registered four-port projection wrapper; full accelerator exceeds DSP budget with this mapping",
+  "log_sha256": "acadfeec016d14df36d7ff4dbaa8efc3a8df4e9e0edadec566552ef040938ebd",
+  "timing_sha256": "fda49b96c945ddffe8795e6f6daf52fcda917f8106396a47526043d0743f76a2"
+}
