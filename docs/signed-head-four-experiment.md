@@ -18,3 +18,7 @@ Public control tests pass with two-query grouped attention. All 190 shared
 four-port projection DMA commands pass, including checkpoint row sums and
 fault/reset checks. Full layer, resource fit, routing and board validation
 remain pending. The three-port-head candidate continues building separately.
+
+Full public-layer validation passes: 20 commands, 126 stages and 434,560
+exact BF16 values. Source hashes verified. Full-chip resource fit and
+physical timing remain pending.
