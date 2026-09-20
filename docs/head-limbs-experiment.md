@@ -29,4 +29,19 @@ latency is 341 cycles versus 331 before; ten finish cycles are the cost of
 avoiding wide carry chains. The intended benefit is smaller LUT use and better
 feedback timing, enabling more ports; those benefits require synthesis, full
 DMA regression, routed implementation and physical measurement. This is an
-isolated branch and is not deployed. No LUT savings are claimed yet.
+isolated branch and is not deployed. Standalone savings are recorded below; full-design fit remains unproven.
+
+
+## Standalone synthesis
+
+Source e90605b synthesizes to 9,297 LUTs, 3,400 external registers and 158 DSPs,
+with +4.192 ns estimated setup slack at 100 MHz. Compared with the earlier
+DSP mapping (13,772 LUTs / 10,142 external registers / 57 DSPs), this saves
+4,475 LUTs, or 32.5%, per dot engine. Register counts exclude registers inside
+DSP primitives. All 80 column feedback additions now map to native DSP-width
+accumulators; the previous 315-bit feedback additions remained in LUTs.
+
+This trades 101 additional DSPs and ten finish cycles for the LUT savings.
+The complete four-port DMA regression and head synthesis are running. These
+results suggest a four-port complete accelerator may fit but do not prove
+full-design resource usage, routed timing, or a chatbot speedup.
