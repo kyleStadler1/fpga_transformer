@@ -1,0 +1,9 @@
+{
+  "baseline_commit": "64d26f6",
+  "sources": {
+    "rtl/lm_head_dot.sv": "ec6c8d60a4cda16762b6d651fde7abdaa2952cb395088e3912be3dfea68ed09c",
+    "rtl/lm_head_round.sv": "257a5454e28d99f518118ba658a81e721dfc20a498700c71252fea76575b0c11",
+    "build/baseline-lm_head_dot.sv": "5d423ad913173cad79430372aa0904bd43fc6702f2e29ac8621a053ea3fb41d9",
+    "scripts/synth_head_dot.tcl": "3d1295c2145d4f8dc0c2011963bf8c41889201752efe240bb10a2af74009c256"
+  }
+}

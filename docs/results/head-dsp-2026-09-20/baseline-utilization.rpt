@@ -1,0 +1,30 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sun Sep 20 03:52:29 2026
+| Host         : kyle-ASUS-Zenbook-S-16-UM5606WA-UM5606WA running 64-bit Ubuntu 24.04.2 LTS
+| Command      : report_utilization -hierarchical -file /home/kyle/fpga_transformer/.cache/performance-head-dsp-worktree/build/dot-baseline-synth/utilization.rpt
+| Design       : lm_head_dot
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+---------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|     Instance    |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------+---------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| lm_head_dot     |         (top) |      17917 |      17917 |       0 |    0 | 10454 |      0 |      0 |    0 |          0 |
+|   (lm_head_dot) |         (top) |      15221 |      15221 |       0 |    0 | 10098 |      0 |      0 |    0 |          0 |
+|   rounder       | lm_head_round |       2696 |       2696 |       0 |    0 |   356 |      0 |      0 |    0 |          0 |
++-----------------+---------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+
