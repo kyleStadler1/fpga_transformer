@@ -134,3 +134,10 @@ do not treat them as equivalent two-/four-port model workloads. These cases
 cover projections only. LM-head column-stride and KV access patterns still
 need separate representative measurements before a whole-model DDR ceiling
 can be claimed.
+
+Full probe project synthesis now completes successfully, with source inputs
+verified. The control core uses 2,846 LUTs and 2,494 registers, no BRAM/DSPs;
+interconnect is additional. Physical implementation is running. Read-only
+board preflight confirms the original boot ID, operating bitnet-control app,
+matching saved grouped-three deployment manifests and no active benchmark.
+No firmware was changed and no new full-DDR validation is claimed.

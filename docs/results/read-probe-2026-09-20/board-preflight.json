@@ -1,0 +1,11 @@
+{
+  "hostname": "kria",
+  "boot_id": "6467c2c4-a4cf-472d-8cfe-5dd76f5909fc",
+  "fpga_state": "operating",
+  "active_application": "bitnet-control",
+  "uio": "uio4",
+  "active_benchmarks": [],
+  "saved_model_manifest_sha256": "7bfceff7523f62e9e6b0a0e5a6d0c4ecb8de28575127ae3a42f52f01afa197c7",
+  "saved_firmware_manifest_sha256": "9244babf9f5b1033a04ec0ff249ee7884053a4c499d0d1eee6ec1bf41a66f5a3",
+  "scope": "Read-only SSH/xmutil preflight; saved deployment manifests, not a new full DDR validation; firmware unchanged"
+}
