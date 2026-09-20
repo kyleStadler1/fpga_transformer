@@ -304,3 +304,20 @@ and attention re-use afterward. See `docs/head-four-integration.md` on that
 branch. Full implementation waits for the already-running three-port build;
 the mapped column-netlist check is running independently. The board continues
 using accepted arithmetic candidate 6dd836c.
+
+
+## Grouped-query K reuse experiment
+
+Branch `performance-grouped-qk`, commit `6426344`, implements two/four Q heads
+sharing one K stream. It preserves the existing single-head FP32 operation
+order and emits token-major scores with head tags. The wrapper broadcasts each
+K beat atomically, retains scores under output backpressure, aggregates errors,
+and waits for all children before completing.
+
+All 36 two-query and 26 four-query cases pass exact score comparison, including
+source checkpoint data, 4096 tokens, causal masks, framing/nonfinite faults,
+reset and randomized stalls. Both widths consume exactly 16 K beats per token;
+query/scoring work scales with the head count. This proves stream reuse, not
+physical DDR bandwidth or full attention performance. Area/timing measurement,
+per-query score/softmax storage, shared-V processing, and controller integration
+remain necessary. The stage is not part of the accepted board image.
