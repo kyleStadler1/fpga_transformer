@@ -9,6 +9,9 @@ module lm_head_dot_tb;
     always #5 clk=~clk;
     integer fd,count,n,expected_errors,corrupt,parsed,commands=0,cycles=0,start_cycle,fast_cycles=0;
     logic [15:0] expected;
+    logic [314:0] expected_accumulator;
+    always @(posedge clk) if(resetn && dut.rounder.in_valid && errors==0 && dut.total!==expected_accumulator)
+        $fatal(1,"Exact accumulator mismatch in case %0d",commands);
     logic [31:0] rng=32'h2560;
     always @(posedge clk) cycles<=cycles+1;
     task automatic tick;
@@ -24,8 +27,8 @@ module lm_head_dot_tb;
         parsed=$fscanf(fd,"%d",count);
         if(parsed!=1) $fatal(1,"missing count");
         repeat(count) begin
-            parsed=$fscanf(fd,"%d %d %h %d",n,expected_errors,expected,corrupt);
-            if(parsed!=4 || !cmd_ready) $fatal(1,"bad command");
+            parsed=$fscanf(fd,"%d %d %h %d %h",n,expected_errors,expected,corrupt,expected_accumulator);
+            if(parsed!=5 || !cmd_ready) $fatal(1,"bad command");
             cmd_length=16'(n); cmd_valid=1; start_cycle=cycles; tick(); cmd_valid=0;
             if(!(expected_errors&1)) begin
                 for(integer i=0;i<n/8;i=i+1) begin

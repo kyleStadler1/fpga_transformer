@@ -1,0 +1,32 @@
+# Exact LM-head accumulation with independent columns
+
+This experiment replaces each 315-bit feedback accumulator with ten unsigned
+32-bit columns. Each column accumulates 320 beat contributions in 41 bits.
+The eight lanes reduce through 42-, 43-, and 44-bit registered additions.
+These widths fit individual DSP48 arithmetic paths. A ten-cycle finish pass
+propagates carries between columns, then sends the low 315 bits to the existing
+BF16 rounder. Products and signed alignment retain their existing pipeline.
+
+Correctness follows from modular accumulation: a negative signed product is
+represented by its two's-complement residue modulo 2**315. Zero-extending that
+residue to 320 bits preserves the low 315 bits of any sum. Every per-lane
+column is at most 320*(2**32-1), strictly below 2**41. Summing eight lanes is
+at most 2560*(2**32-1), below 2**44. The carry into the next column is at most
+2559, so a 12-bit carry and 44-bit fold addition suffice. Discarding bits above
+314 at the end exactly reproduces the original accumulator, including negative
+results and cancellation. The upper input column has only 27 significant bits.
+
+All 645 arithmetic cases pass, including 414 checkpoint rows, nonfinite and
+range errors, active reset, input stalls, and 81 new positive/negative/canceling
+carry cases around every 32-bit boundary. The test now compares the full
+315-bit accumulator before rounding as well as the BF16 output. Test vectors
+are copied on insertion so later cancellation mutations cannot alter previous
+cases. The exact CPU accumulator is calculated independently with Python
+integers from decoded BF16 operands. Receipt: results/head-limbs-2026-09-20/.
+
+The stream still accepts eight products per clock. Full 2560-element command
+latency is 341 cycles versus 331 before; ten finish cycles are the cost of
+avoiding wide carry chains. The intended benefit is smaller LUT use and better
+feedback timing, enabling more ports; those benefits require synthesis, full
+DMA regression, routed implementation and physical measurement. This is an
+isolated branch and is not deployed. No LUT savings are claimed yet.

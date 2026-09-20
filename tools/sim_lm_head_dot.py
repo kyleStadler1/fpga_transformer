@@ -9,7 +9,7 @@ import numpy as np
 
 from tools.fetch_model import sha256
 from tools.layer_reference import Checkpoint
-from tools.lm_head_audit import exact_dot
+from tools.lm_head_audit import exact_dot, decode as decode_bf16
 from tools.model_spec import ROOT
 from tools.numerical import bf16_float
 
@@ -24,7 +24,7 @@ def main():
     def add(x,w,errors=0,corrupt=0,length=None):
         n=len(x) if length is None else length
         value=0x7fc0 if errors else exact_dot(x,w)[0]
-        cases.append((n,errors,value,corrupt,np.asarray(x,dtype=np.uint16),np.asarray(w,dtype=np.uint16)))
+        cases.append((n,errors,value,corrupt,np.array(x,dtype=np.uint16,copy=True),np.array(w,dtype=np.uint16,copy=True)))
     rng=np.random.default_rng(3152560)
     for n in [8,16,24,40,128,640,2560]:
         for trial in range(12):
@@ -47,6 +47,19 @@ def main():
         x=np.full(2560,0x3f80,dtype=np.uint16); w=x.copy(); x[-1]=a; w[-1]=b
         add(x,w,errors=4)
     for n in [0,12,2568,65535]: add(np.zeros(8,dtype=np.uint16),np.zeros(8,dtype=np.uint16),errors=1,length=n)
+    # Force carries across every internal column boundary, including negative
+    # residues and cancellation after long runs of equal-sign products.
+    for boundary in range(32, 289, 32):
+        for bit in (boundary-1,boundary,boundary+1):
+            be=97 if bit<=267 else 130
+            ae=bit+84-be
+            x=np.full(2560,ae<<7,dtype=np.uint16)
+            w=np.full(2560,be<<7,dtype=np.uint16)
+            add(x,w)
+            add(x|0x8000,w)
+            x[1280:]|=0x8000
+            x[-1]=0
+            add(x,w)
     provenance={}; model_cases=0
     if args.reference_root:
         base=args.reference_root.resolve()
@@ -78,7 +91,12 @@ def main():
     with (out/'vectors.txt').open('w') as f:
         f.write(f'{len(cases)}\n')
         for n,errors,value,corrupt,x,w in cases:
-            f.write(f'{n} {errors} {value:04x} {corrupt}\n')
+            accumulator=0
+            if not errors:
+                lm,left_exp=decode_bf16(x); rm,right_exp=decode_bf16(w)
+                accumulator=sum(int(a)*int(b) << int(ea+eb+170)
+                                for a,b,ea,eb in zip(lm,rm,left_exp,right_exp) if a and b)
+            f.write(f'{n} {errors} {value:04x} {corrupt} {accumulator % (1<<315):079x}\n')
             if errors&1: continue
             for a,b in zip(x.reshape(-1,8),w.reshape(-1,8)):
                 f.write(f'{int.from_bytes(a.astype("<u2").tobytes(),"little"):032x} '
@@ -97,7 +115,7 @@ def main():
         raise SystemExit('Incomplete simulation or source drift')
     result=dict(passed=True,commands=len(cases),model_cases=model_cases,full_row_cycles=int(match[2]),
                 sources=hashes,provenance=provenance,vectors_sha256=sha256(out/'vectors.txt'),
-                scope='Eight-lane exact dot arithmetic and command/stream/reset checks; sampled model rows '
+                scope='Exact 315-bit accumulator and BF16 output including all column-boundary carry fixtures; eight-lane dot arithmetic and command/stream/reset checks; sampled model rows '
                       'and finite-range synthetic inputs. No DDR, whole-vocabulary sequencing or deployment.')
     (out/'results.json').write_text(json.dumps(result,indent=2)+'\n')
 
