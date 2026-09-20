@@ -609,3 +609,15 @@ public-control simulation pass. Fresh project generation and the vendor MMCM
 simulation pass (512 periods at 125 MHz, reset and relock), archived on that
 branch in `b4db01f`. Full numerical layer regression and staged synthesis are
 running. No full 125 MHz fit, timing or physical performance is established.
+
+## Wider projection preparation
+
+`performance-matvec-four` at `7cb93b9` adds one/two/four-port row partitioning
+to the projection controller and DMA wrapper. The default two-port split is
+preserved. Behavioral-child scheduling tests pass 302 cases per width,
+including exact row coverage, output-beat boundaries, delayed admission,
+counters, faults, descriptor rejection and reset recovery. Real four-port
+DMA numerical testing and HP2/HP3 ownership integration are next; the current
+accelerator and physical candidates still use two-port projections. This
+is not yet a measured projection performance improvement. See that branch's
+`docs/matvec-four-experiment.md` and source-bound receipts.
