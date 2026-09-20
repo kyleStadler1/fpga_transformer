@@ -475,3 +475,26 @@ The single-mode change avoids duplicating a separate attention engine. It
 still needs full resource/timing measurement. Combine with a head width that
 fits KV260, then validate physical long-context speed and energy before
 selecting it for the final branch.
+
+## Combined fit candidate
+
+`performance-grouped-three` at `a9503f4` combines three-port head ownership,
+the exact column-accumulator head, and two-query grouped attention with
+standalone single-head compatibility. The hardware wrapper selects grouping
+width two, and the Vivado source list includes the grouped engines. Projection
+remains two-port radix-3; clocks remain 100 MHz. Public control passes all 39
+synthetic vector packets, three-port head faults/partitions/canaries and owner
+exclusion. Four staged-build tests pass. Full synthesis is running with one
+worker; combined numerical layer and board validation remain outstanding.
+
+This combination trades one head port versus the four-port candidate for
+room for grouped attention. Actual combined fit/timing has not been proved.
+The independent four-port head build continues routing; Vivado reports local
+CLB congestion, which is a timing risk rather than a completed failure.
+
+Four-physical-head mixed-mode validation now passes 84 arithmetic commands
+(28 grouped, 56 single), plus 32 DMA boundary/fault/reset cases. Single-head
+full-layer DMA regression also passes 20 commands and 434,560 intermediate
+comparisons. Width-four fixed-group and two-query public-layer tests remain
+running. The next physical candidate must pass full-model generation and
+matched profiles before replacing the accepted three-port DSP runtime.
