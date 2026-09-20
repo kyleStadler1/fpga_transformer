@@ -67,11 +67,19 @@ argmax ties, traffic ownership, stalls and AXI faults pass. Receipts are in
 functional netlist, and replays the existing 564 exact arithmetic cases using
 AMD primitive models. It checks unchanged 331-cycle full-row latency and hashes
 all sources, vectors and generated artifacts. Only the initial testbench reset
-is extended to allow the primitive global reset to release. This run is still
-in progress; no mapped-netlist pass is claimed. DSP cascade model warnings
-require inspection alongside full implementation DRC and timing.
+is extended to allow the primitive global reset to release. The run passes all 564 cases, including 414 checkpoint rows, with unchanged
+331-cycle full-row latency. DSP cascade model warnings still require
+inspection alongside full implementation DRC and timing. Source-bound receipt
+and simulator log are archived as mapped-dot-* in the results directory.
 
 A separate complete accelerator branch, `performance-head-three` at ffd201b,
 uses this arithmetic and three head ports with temporary HP2 ownership.
 Its public integration tests pass and full implementation is running. Neither
 candidate has been activated on the board.
+
+
+The synthesized functional netlist pass applies to the original 315-bit DSP
+reduction mapping used by the three-port candidate, not the newer column
+accumulator. That separate candidate has its own 645-case mapped regression
+in progress. Neither functional test substitutes for routed setup/hold or
+physical full-model acceptance.

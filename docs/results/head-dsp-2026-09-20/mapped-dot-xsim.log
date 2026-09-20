@@ -1,0 +1,229 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Sep 20 04:13:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/mapped_sim/xsim_script.tcl
+# xsim {mapped_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_1__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_1__0__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_1__1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_1__2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_1__3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_2__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_2__0__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_2__1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_2__2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_2__3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_3__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_3__0__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_3__1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_3__2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_3__3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_4 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_4__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_4__0__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_4__1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_4__2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_4__3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_5 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_5__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_5__0__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_5__1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_5__2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_5__3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_6 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_6__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_6__0__0 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_6__1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_6__2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_6__3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_total0_1 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_total0_2 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_total0_3 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_total0_4 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_total0_5 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-11] CARRYINSEL is set to 010 with OPMODEREG set to 0. This causes unknown values after reset occurs. It is suggested to use OPMODEREG = 1 when cascading large adders. DSP48E2 instance lm_head_dot_tb.dut.wideAddDsp_total0_6 at 0.001 ns.
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 295.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_6__3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 305.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_6
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 305.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_6__1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 305.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_5
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 305.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_5__1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 315.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_total0_6
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 455.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_4
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 465.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_total0_5
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 465.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_total0_4
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_2__0__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_5__3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_3__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_3__0__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_4__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_4__0__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_5__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_5__0__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_6__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 605.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_6__0__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 615.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_4__1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 615.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 615.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_3__1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 625.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_total0_2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 755.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_4__3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 765.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_2__1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 765.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 775.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_total0_1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 775.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_total0_3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1065.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_2__2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1065.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_3__2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1065.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_4__2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1065.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_5__2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1065.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_6__2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 3675.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_2__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 4255.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_3__3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 4755.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_2__3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 4775.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_1__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 4955.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_1__1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 7395.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_1
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 8175.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_1__3
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 9115.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_1__0__0
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 15775.100 ns. Instance lm_head_dot_tb.dut.wideAddDsp_1__2
+
+The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
+
+PASS: 564 exact LM-head dots; no-stall 2560-element command 331 cycles
+$finish called at time : 2586516 ns : File "/home/kyle/fpga_transformer/.cache/performance-head-dsp-worktree/build/lm_head_mapped_sim/mapped_tb.sv" Line 57
+run: Time (s): cpu = 00:00:00.49 ; elapsed = 00:31:38 . Memory (MB): peak = 1428.703 ; gain = 0.000 ; free physical = 2068 ; free virtual = 8331
+exit
+INFO: xsimkernel Simulation Memory Usage: 414332 KB (Peak: 477060 KB), Simulation CPU Usage: 1894870 ms
+INFO: [Common 17-206] Exiting xsim at Sun Sep 20 04:45:30 2026...
