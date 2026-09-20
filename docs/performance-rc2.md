@@ -934,3 +934,32 @@ The deployed grouped-attention chatbot remains unchanged. Next gates are
 final setup/hold timing, complete layer acceptance, full-chip synthesis/route,
 then matched board measurements. Sustainable aggregate DDR measurement and
 multi-token/layer-major prefill remain required parts of the overall goal.
+
+## Physical projection bandwidth and latest accelerator candidate
+
+The separate `performance-ddr-probe` branch (`084d14e`) now measures actual
+production projection row partitions. All 420 cases / 18,900 trials pass,
+covering every layer with two- and four-port layouts and three repeats.
+At 100 MHz, 16-beat bursts and eight outstanding requests, sustained payload
+bandwidth is 3.01019 GB/s (two ports) and 6.01228 GB/s (four), about 94% of
+the corresponding 3.2/6.4 GB/s interface ceilings. Projection weight-read time
+alone is 0.138711/0.069449 seconds per decoder pass. This excludes LM-head,
+KV, activations/scales and compute; it is not a whole-chatbot tok/s bound.
+Raw data, firmware/source receipts and validation tools are retained on that
+branch. Chatbot firmware was restored and passed 1,024 MMIO round trips,
+100.003 MHz clock and IRQ checks after the full sweep.
+
+The selective-adder candidate failed full placement at 119,824 logic LUTs
+versus 117,120 available. The replacement on `performance-dsp-hybrid3`
+(`d41beb0`) uses DSP products plus two DSP reduction levels, retaining elastic
+registers throughout. It passes all 190 DMA commands and full-layer checks
+(20 commands, 126 stages, 434,560 exact BF16 values), with identical simulated
+cycles and DDR counts. Isolated 100 MHz timing passes (+0.873 ns setup,
++0.011 ns hold). Full core synthesis uses 109,965 LUTs, 134 BRAM and 1,197
+DSPs; full project synthesis is complete and implementation is running.
+Full-chip fit/timing and measured chatbot speedup remain unproven.
+
+Remaining major work includes deploying and profiling the wider accelerator,
+LM-head/KV access-pattern bandwidth measurements, burst/clock experiments,
+further attention acceleration and tiled/layer-major prefill. The full
+performance goal remains active.
