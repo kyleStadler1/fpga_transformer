@@ -1,0 +1,14 @@
+{
+  "projection-probe-cases.json": {
+    "sha256": "35e987bd783f4164f2fc38814818612d648114e1e74de02178dbed2f577c05ce",
+    "cases": 420,
+    "identical_to_accepted_16_beat_plan": true,
+    "projection_bytes": 417546240
+  },
+  "projection-probe-quick-cases.json": {
+    "sha256": "a622ae55b8c9558c850383c2e43aff3ec1d93db3a2da027f102199b34f89d046",
+    "cases": 42,
+    "identical_to_accepted_16_beat_plan": true,
+    "projection_bytes": 41754624
+  }
+}
