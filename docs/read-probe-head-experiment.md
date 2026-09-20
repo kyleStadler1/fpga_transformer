@@ -18,3 +18,11 @@ and rejection of incomplete, corrupt or unrestored data. Thirty mock host
 trials, three injected faults and five invalid-argument checks pass. Board
 measurements remain pending. The planned 64-beat run measures a candidate
 head read interface; deployed head readers still use 16-beat bursts.
+
+The 64-beat board run passes all three partition layouts / 135 trials.
+Weighted bandwidth is 3.15076 / 4.72613 / 6.30087 GB/s on two / three /
+four ports, about 98.46% of each interface ceiling. Complete head-weight
+read times are 208.416 / 138.945 / 104.219 ms. The session verifies
+chatbot restoration and unchanged boot ID. These exclude hidden loads,
+compute backpressure, KV and other stages, and do not establish tok/s.
+The matching 16-beat head comparison is prepared but not yet measured.
