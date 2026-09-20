@@ -28,3 +28,11 @@ All per-command cycle counts, DDR read/write counts, errors and stages are
 identical to the shared-quantization baseline, as expected for a synthesis-only
 mapping hint. Source-bound receipts are archived. Full project synthesis is
 still active; resource/timing acceptance remains outstanding.
+
+
+Full control-core synthesis completes at 112,353 LUTs, 57,072 registers,
+134 BRAM tiles and 1,043 DSPs. It saves 6,633 LUTs against the prior shared
+core and is individually within device limits. This excludes interconnect
+and top-level overhead, and does not establish routability or timing.
+Source-input hashes match; the core report is archived. Combined rounding
+pipeline synthesis is active separately to provide additional LUT headroom.

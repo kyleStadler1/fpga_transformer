@@ -1,0 +1,11 @@
+{
+  "scope": "Synthesized control core, excludes interconnect and top-level overhead; not routed fit",
+  "core_within_device_capacity": true,
+  "luts": 112353,
+  "registers": 57072,
+  "bram_tiles": 134,
+  "dsps": 1043,
+  "previous_shared_luts": 118986,
+  "lut_reduction": 6633,
+  "report_sha256": "2412d96c184dc90863612052a295d8569b592a19407a6aa1d6eaadc917c81f32"
+}
