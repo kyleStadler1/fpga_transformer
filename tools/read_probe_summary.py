@@ -12,7 +12,11 @@ def summarize(plan_path, directory, burst_beats=16, outstanding=8):
     if not session['passed'] or not session['restored'] or session['plan_sha256']!=sha(plan_path):
         raise ValueError('Incomplete, unrestored or mismatched session')
     expected={c['name']:c for c in plan['cases']}
-    seen=set();groups={2:[],4:[]};trials=0
+    workload=plan.get('workload','projection_weights')
+    if workload not in ('projection_weights','lm_head_weights'): raise ValueError('Unknown workload')
+    ports_set={c['parallel_ports'] for c in plan['cases']}
+    if not ports_set or not ports_set<={2,3,4}: raise ValueError('Unsupported port count')
+    seen=set();groups={p:[] for p in sorted(ports_set)};trials=0
     for case in session['cases']:
         name=case['name']
         if name in seen or name not in expected: raise ValueError('Duplicate or unknown case')
@@ -55,15 +59,17 @@ def summarize(plan_path, directory, burst_beats=16, outstanding=8):
     results={}
     for ports,rows in groups.items():
         total=sum(r['bytes'] for r in rows);seconds=sum(r['seconds'] for r in rows)
-        if total!=plan['projection_bytes']: raise ValueError('Total projection coverage mismatch')
+        if total!=plan.get('weight_bytes',plan.get('projection_bytes')): raise ValueError('Total projection coverage mismatch')
         bandwidth=total/seconds
-        results[str(ports)]=dict(cases=len(rows),projection_bytes=total,
+        results[str(ports)]=dict(cases=len(rows),weight_bytes=total,
             measured_read_seconds_per_selected_layer_pass=seconds,
             weighted_bytes_per_second=bandwidth,interface_bytes_per_second=ports*16*100000000,
             interface_fraction=bandwidth/(ports*16*100000000),
             minimum_case_bytes_per_second=min(r['bytes_per_second'] for r in rows),
             maximum_case_bytes_per_second=max(r['bytes_per_second'] for r in rows))
-    return dict(passed=True,scope=f'Measured contiguous projection-weight reads at 100 MHz, {burst_beats}-beat bursts, {outstanding} outstanding; excludes LM head, KV and compute; not whole-model tok/s',
+    if workload=='projection_weights':
+        for group in results.values(): group['projection_bytes']=group['weight_bytes']
+    return dict(passed=True,scope=f'Measured contiguous {workload} reads at 100 MHz, {burst_beats}-beat bursts, {outstanding} outstanding; excludes other tensors, KV and compute; not whole-model tok/s',
         plan_sha256=sha(plan_path),session_sha256=sha(directory/'session.json'),
         cases=len(seen),trials=trials,groups=results)
 

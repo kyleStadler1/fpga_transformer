@@ -5,13 +5,15 @@ import unittest
 from tools.read_probe_summary import summarize,sha
 
 class ProbeSummaryTests(unittest.TestCase):
+    ports=(2,4)
+    fixtures=[('a',64,12),('b',128,48)]
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name);self.plan=self.root/'plan.json'
         self.session=dict(passed=True,restored=True,cases=[])
         cases=[]
-        for tensor,total,cycles in [('a',64,12),('b',128,48)]:
-            for ports in (2,4):
+        for tensor,total,cycles in self.fixtures:
+            for ports in self.ports:
                 length=total//ports;name=f'{tensor}-p{ports}';offsets=[p*length if p<ports else 0 for p in range(4)]
                 case=dict(name=name,parallel_ports=ports,primary_mask=(1<<ports)-1,bytes_per_port=length,offsets=offsets,total_weight_bytes=total)
                 cases.append(case);records=[]
@@ -28,7 +30,7 @@ class ProbeSummaryTests(unittest.TestCase):
                 path.write_text(json.dumps(dict(passed=True,offsets=offsets,bytes_per_port=length,clock_hz=100000000,
                     observed_clock_hz=100000000,outstanding=8,burst_beats=16,records=records)))
                 self.session['cases'].append(dict(name=name,primary_mask=case['primary_mask'],sha256=sha(path)))
-        self.plan.write_text(json.dumps(dict(cases=cases,projection_bytes=192)))
+        self.plan.write_text(json.dumps(dict(cases=cases,projection_bytes=sum(t[1] for t in self.fixtures))))
         self.session['plan_sha256']=sha(self.plan);self.save()
     def save(self): (self.root/'session.json').write_text(json.dumps(self.session))
     def change_first(self,callback):
@@ -50,5 +52,25 @@ class ProbeSummaryTests(unittest.TestCase):
     def test_restoration_required(self):
         self.session['restored']=False;self.save()
         with self.assertRaisesRegex(ValueError,'unrestored'):summarize(self.plan,self.root)
+
+class HeadSummaryTests(ProbeSummaryTests):
+    ports=(2,3,4)
+    fixtures=[('a',192,12),('b',384,48)]
+    def setUp(self):
+        super().setUp()
+        plan=json.loads(self.plan.read_text())
+        plan['workload']='lm_head_weights'
+        plan['weight_bytes']=plan.pop('projection_bytes')
+        self.plan.write_text(json.dumps(plan))
+        self.session['plan_sha256']=sha(self.plan);self.save()
+    def test_byte_weighted_time(self):
+        r=summarize(self.plan,self.root)
+        self.assertEqual(r['trials'],270)
+        self.assertEqual(set(r['groups']),{'2','3','4'})
+        self.assertIn('lm_head_weights',r['scope'])
+        for group in r['groups'].values():
+            self.assertAlmostEqual(group['weighted_bytes_per_second'],960000000)
+            self.assertEqual(group['weight_bytes'],576)
+            self.assertNotIn('projection_bytes',group)
 
 if __name__=='__main__':unittest.main()

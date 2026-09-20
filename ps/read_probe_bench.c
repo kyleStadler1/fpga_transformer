@@ -36,7 +36,7 @@ int main(int argc,char **argv) {
     }
     uint64_t length=number(argv[2]),offsets[4];
     uint64_t repeats=argc==8 ? number(argv[7]) : 3;
-    require(length && !(length%16) && length<=UINT64_C(128)*1024*1024,"Bytes must be 16-aligned, 16..128 MiB");
+    require(length && !(length%16) && length<=UINT64_C(512)*1024*1024,"Bytes must be 16-aligned, 16..512 MiB");
     require(repeats && repeats<=100,"Repeats must be 1..100");
     for(unsigned p=0;p<4;p++) {
         offsets[p]=number(argv[3+p]);

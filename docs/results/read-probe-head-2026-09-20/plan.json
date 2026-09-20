@@ -1,0 +1,85 @@
+{
+  "workload": "lm_head_weights",
+  "scope": "Contiguous production head weight partitions; excludes hidden-vector reads, compute backpressure and KV",
+  "manifest_sha256": "7bfceff7523f62e9e6b0a0e5a6d0c4ecb8de28575127ae3a42f52f01afa197c7",
+  "image_sha256": "757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e",
+  "generator_sha256": "3cb34506865960a822660420e6af901e73b6a6cdf991746aab5dee60b66be70a",
+  "weight_bytes": 656670720,
+  "cases": [
+    {
+      "name": "lm_head_weight-p2",
+      "tensor": "model.embed_tokens.weight",
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 328335360,
+      "offsets": [
+        4096,
+        328339456,
+        4096,
+        4096
+      ],
+      "total_weight_bytes": 656670720,
+      "tensor_sha256": "a1d4154c1e61a8d6197176e52db28a5e734b9feb78fdc5995cbfa03bf710ae16",
+      "argv": [
+        "./ps/read_probe_bench",
+        "lm_head_weight-p2.json",
+        "328335360",
+        "4096",
+        "328339456",
+        "4096",
+        "4096",
+        "3"
+      ]
+    },
+    {
+      "name": "lm_head_weight-p3",
+      "tensor": "model.embed_tokens.weight",
+      "primary_mask": 7,
+      "parallel_ports": 3,
+      "bytes_per_port": 218890240,
+      "offsets": [
+        4096,
+        218894336,
+        437784576,
+        4096
+      ],
+      "total_weight_bytes": 656670720,
+      "tensor_sha256": "a1d4154c1e61a8d6197176e52db28a5e734b9feb78fdc5995cbfa03bf710ae16",
+      "argv": [
+        "./ps/read_probe_bench",
+        "lm_head_weight-p3.json",
+        "218890240",
+        "4096",
+        "218894336",
+        "437784576",
+        "4096",
+        "3"
+      ]
+    },
+    {
+      "name": "lm_head_weight-p4",
+      "tensor": "model.embed_tokens.weight",
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 164167680,
+      "offsets": [
+        4096,
+        164171776,
+        328339456,
+        492507136
+      ],
+      "total_weight_bytes": 656670720,
+      "tensor_sha256": "a1d4154c1e61a8d6197176e52db28a5e734b9feb78fdc5995cbfa03bf710ae16",
+      "argv": [
+        "./ps/read_probe_bench",
+        "lm_head_weight-p4.json",
+        "164167680",
+        "4096",
+        "164171776",
+        "328339456",
+        "492507136",
+        "3"
+      ]
+    }
+  ]
+}

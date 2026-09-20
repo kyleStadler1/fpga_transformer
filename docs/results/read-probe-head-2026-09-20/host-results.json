@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "successful_trials": 30,
+  "rejected_faults": [
+    "PROBE_BAD_BEATS",
+    "PROBE_BAD_CHECKSUM",
+    "PROBE_AXI_ERROR"
+  ],
+  "rejected_arguments": 5,
+  "sources": {
+    "ps/read_probe_bench.c": "f5d66c0c2faf4d74bcd8d3aaf733a7e013ba4e504d2f30711ca2024bceb16d27",
+    "tests/read_probe_host_mock.c": "4413f97a6312312f1e1e93256a31ade0eb65984a773951b2c826c296d7c6921f",
+    "ps/board_config.h": "8ee3f76bb7d99b48494bfcdffdd84708b1b0897eccf8f71b7e9890cbb38c034e",
+    "ps/uio_control.h": "7b037802d9ecea3b0f06ba8fb556107755ff69809b69301169eb2438f96856a8",
+    "ps/reserved_memory.h": "fdff8a515010f516b10cf675b4c7234158285d66f69e9da33cc8411bff7375af",
+    "tools/test_read_probe_host.py": "242703a22671d7197df241b971af65847fbf7ce80df1e9f2a63379f189a8a3e0"
+  },
+  "scope": "Host runner acceptance with read-only mock memory; not board bandwidth"
+}
