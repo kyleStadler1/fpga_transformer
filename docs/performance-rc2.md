@@ -7,7 +7,8 @@ Development branch: `performance-rc2`. Protected correctness/performance baselin
 FPGA now runs the timing-passing four-port column-head candidate (`703c132`
 source) from `~/bitnet-performance-head-four`. MMIO/IRQ/clock and resident
 model reuse, full-model generation and matched short-context performance pass.
-Independent CPU auditing and 512/1024 profiling are running.
+Independent CPU auditing passes all 27 token choices at contexts 8/32/128;
+512/1024 profiling is running.
 The accepted three-port DSP candidate remains preserved in
 `~/bitnet-performance-head-three`, with passing head/generation fixtures,
 matched contexts 8/32/128 and 27 independent CPU token checks. The earlier
@@ -594,8 +595,9 @@ token histories, with valid power, clock and error records.
 
 Sampled SOM energy/token falls 9.3%, 6.5%, and 5.6% versus three ports. These
 remain sampled phase estimates, not wall-power measurements. Four-port
-512/1024 profiling is now running, alongside an independent short-context
-CPU audit. The four-port candidate reaches 74.2%, 65.6%, and 45.0% of its
+512/1024 profiling is running. The independent short-context CPU audit passes
+all 27 token choices against both CPU and exact-head references; this does
+not assert identical CPU and hardware logits. The four-port candidate reaches 74.2%, 65.6%, and 45.0% of its
 recalculated weight-only interface ceiling; this excludes KV/other traffic
 and does not establish the sustainable DDR-only ceiling.
 
@@ -603,5 +605,7 @@ The combined 100 MHz three-column-head/two-query candidate completed
 synthesis and is in placement/routing. `performance-grouped-125` at `ce9fbf6`
 integrates the validated extra FMA stage with the prepared 125 MHz common
 PL/AXI clock. Configuration consistency, eight host clock/build tests and
-public-control simulation pass. Fresh project/clock generation is running;
-no full 125 MHz fit, timing or physical performance is established.
+public-control simulation pass. Fresh project generation and the vendor MMCM
+simulation pass (512 periods at 125 MHz, reset and relock), archived on that
+branch in `b4db01f`. Full numerical layer regression and staged synthesis are
+running. No full 125 MHz fit, timing or physical performance is established.

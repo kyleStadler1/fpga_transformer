@@ -29,7 +29,16 @@
     ],
     "repeats": 2,
     "matched_baseline_histories": true,
-    "independent_cpu_audit": "running",
+    "independent_cpu_audit": {
+      "passed": true,
+      "compared_outputs": 27,
+      "contexts": [
+        8,
+        32,
+        128
+      ],
+      "scope": "CPU and exact-head token choices match PL; logits are not asserted identical"
+    },
     "long_context_profiles": "running"
   },
   "head_validation": {
