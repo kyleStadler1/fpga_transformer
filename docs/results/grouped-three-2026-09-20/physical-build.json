@@ -14,8 +14,17 @@
   "observed_clock_mhz": 100.003,
   "mmio_round_trips": 1024,
   "model_reuse_seconds": 0.071,
-  "board_numerical_acceptance": "head and generation passed; long-context profile running",
+  "board_numerical_acceptance": "head and generation passed; matched physical contexts 8/32/128/512/1024 passed; independent long CPU audit running",
   "compared_logits": 1667328,
   "generation_scenarios": 5,
-  "numerical_errors": 0
+  "numerical_errors": 0,
+  "long_contexts": {
+    "passed": true,
+    "contexts": [
+      512,
+      1024
+    ],
+    "repeats": 2,
+    "independent_cpu_audit": "running"
+  }
 }

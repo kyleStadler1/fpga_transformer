@@ -836,3 +836,16 @@ cycles, DDR counts, errors and stage counts exactly match the preceding
 shared-quantization simulation, confirming that the mapping hint changes
 synthesis rather than RTL behavior. Full synthesis and the combined candidate's
 own full-layer validation remain active.
+
+
+The grouped-attention long-context profile is complete: two physical repeats
+at both 512 and 1024 tokens pass clock/error checks and match baseline token
+histories. Mean decode is 1.103852/0.677425 tok/s and TTFT is
+236.298026/764.317875 seconds. Versus the four-port head this improves decode
+1.294x/1.385x and reduces TTFT by 24.7%/28.8%; sampled decode SOM energy/token
+falls 23.3%/26.3%. Versus RC1, decode improves 1.590x/1.537x and TTFT improves
+1.721x/1.619x. These energy samples cover the SOM, not wall power. Raw profiles
+and comparisons against four-port head, arithmetic and RC1 are archived under
+`results/grouped-three-2026-09-20/`. Independent long-context CPU auditing is
+running; matching histories alone are not that audit. The board benchmark
+session completed and no hardware benchmark remains active.
