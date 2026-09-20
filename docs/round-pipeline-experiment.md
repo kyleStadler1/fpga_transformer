@@ -25,3 +25,16 @@ Full-layer validation is next. Resource cost, routed timing, complete-design
 fit and physical performance are unverified. Extra cycles must be offset by
 a measured frequency/throughput benefit before integration into the final
 chatbot. The live board and active physical builds use separate worktrees.
+
+
+Use `scripts/route_weighted_v.tcl` for matched isolated routes. Its three
+arguments are the source root, a fresh output directory and clock MHz.
+Example from this worktree: `vivado -mode batch -source
+scripts/route_weighted_v.tcl -tclargs . build/weighted-v-route-125 125`
+(on one line). Repeat with the unchanged `performance-grouped-125-worktree`
+source root and a separate output directory. Snapshot source hashes before
+each run and verify them afterward. The script times internal registered
+paths, writes utilization/timing/checkpoint/result artifacts, and rejects
+negative setup or hold slack. External interface paths are excluded; a pass
+cannot establish full-accelerator timing. These routes have not yet run:
+the active full-design builds currently consume the host's memory budget.
