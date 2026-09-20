@@ -86,5 +86,10 @@ The inherited vendor clock receipts above describe the original experiment;
 Fresh combined project generation and block-design validation pass. The generated
 vendor MMCM simulation also passes 512 periods at 125 MHz, including reset and
 relock; receipts are in `results/grouped-125-2026-09-20/`. The complete public
-layer numerical regression with the added FMA stage is running. Full-design
-synthesis, timing closure and physical clock/performance checks remain pending.
+layer regression with the added FMA stage passes 20 commands, 126 checked
+stages and 434,560 exact BF16 values, including partial fault/recovery checks.
+Read/write beat counts, stage counts and errors match the preceding combined
+100 MHz test. `layer-cycle-comparison.json` records the extra FMA latency in
+cycles; this functional testbench uses a 100 MHz clock and is separate from
+the generated 125 MHz MMCM test. Full-design synthesis is running; timing
+closure and physical clock/performance checks remain pending.

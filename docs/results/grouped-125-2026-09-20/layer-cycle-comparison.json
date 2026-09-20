@@ -1,0 +1,145 @@
+{
+  "scope": "Same functional testbench at 100 MHz simulation clock; candidate config reports 125 MHz. Cycle changes measure FMA pipeline latency, not physical speedup.",
+  "commands": [
+    {
+      "command": 1,
+      "stages": 0,
+      "baseline_cycles": 8,
+      "candidate_cycles": 8,
+      "extra_cycles": 0
+    },
+    {
+      "command": 2,
+      "stages": 18,
+      "baseline_cycles": 765940,
+      "candidate_cycles": 765940,
+      "extra_cycles": 0
+    },
+    {
+      "command": 3,
+      "stages": 18,
+      "baseline_cycles": 772304,
+      "candidate_cycles": 772711,
+      "extra_cycles": 407
+    },
+    {
+      "command": 4,
+      "stages": 18,
+      "baseline_cycles": 775918,
+      "candidate_cycles": 776371,
+      "extra_cycles": 453
+    },
+    {
+      "command": 5,
+      "stages": 18,
+      "baseline_cycles": 780143,
+      "candidate_cycles": 781104,
+      "extra_cycles": 961
+    },
+    {
+      "command": 6,
+      "stages": 18,
+      "baseline_cycles": 785331,
+      "candidate_cycles": 786400,
+      "extra_cycles": 1069
+    },
+    {
+      "command": 7,
+      "stages": 0,
+      "baseline_cycles": 0,
+      "candidate_cycles": 0,
+      "extra_cycles": 0
+    },
+    {
+      "command": 8,
+      "stages": 0,
+      "baseline_cycles": 0,
+      "candidate_cycles": 0,
+      "extra_cycles": 0
+    },
+    {
+      "command": 9,
+      "stages": 0,
+      "baseline_cycles": 0,
+      "candidate_cycles": 0,
+      "extra_cycles": 0
+    },
+    {
+      "command": 10,
+      "stages": 0,
+      "baseline_cycles": 8,
+      "candidate_cycles": 8,
+      "extra_cycles": 0
+    },
+    {
+      "command": 11,
+      "stages": 0,
+      "baseline_cycles": 11630,
+      "candidate_cycles": 11595,
+      "extra_cycles": -35
+    },
+    {
+      "command": 12,
+      "stages": 0,
+      "baseline_cycles": 0,
+      "candidate_cycles": 0,
+      "extra_cycles": 0
+    },
+    {
+      "command": 13,
+      "stages": 0,
+      "baseline_cycles": 8,
+      "candidate_cycles": 8,
+      "extra_cycles": 0
+    },
+    {
+      "command": 14,
+      "stages": 1,
+      "baseline_cycles": 11620,
+      "candidate_cycles": 11600,
+      "extra_cycles": -20
+    },
+    {
+      "command": 15,
+      "stages": 0,
+      "baseline_cycles": 0,
+      "candidate_cycles": 0,
+      "extra_cycles": 0
+    },
+    {
+      "command": 16,
+      "stages": 0,
+      "baseline_cycles": 8,
+      "candidate_cycles": 8,
+      "extra_cycles": 0
+    },
+    {
+      "command": 17,
+      "stages": 18,
+      "baseline_cycles": 766405,
+      "candidate_cycles": 766244,
+      "extra_cycles": -161
+    },
+    {
+      "command": 18,
+      "stages": 17,
+      "baseline_cycles": 771803,
+      "candidate_cycles": 772212,
+      "extra_cycles": 409
+    },
+    {
+      "command": 19,
+      "stages": 0,
+      "baseline_cycles": 0,
+      "candidate_cycles": 0,
+      "extra_cycles": 0
+    },
+    {
+      "command": 20,
+      "stages": 0,
+      "baseline_cycles": 8,
+      "candidate_cycles": 8,
+      "extra_cycles": 0
+    }
+  ]
+}
