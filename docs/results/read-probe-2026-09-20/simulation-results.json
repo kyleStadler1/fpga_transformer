@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "commands": 20,
+  "sources": {
+    "rtl/bitnet_board_pkg.sv": "e7a59df7712bba71b20bc81afebac6330e28cfb0a0414832b8040827c887585d",
+    "rtl/axi_read_stream.sv": "e493bea58255a0e041446922452634283aee2205c2a322abbd940a29c1f2df7f",
+    "rtl/multiport_read_probe.sv": "c51502c3d9ed3a3039d2d73338b4262002efc13caea560b5c98d2da4423c5d04",
+    "tests/multiport_read_probe_tb.sv": "49ec826254f9a0e00f8ae2611acf0019471178ab5fbf55f9853eea6ba65ab5e4",
+    "tools/sim_read_probe.py": "f4bc81bac5cdc540bde529d47f6c4052372261215e679cbea333f665ee351813"
+  },
+  "log_sha256": "0aac385973520377dea1616080162cfafba368e2cbf2707328b64c4852581c25",
+  "scope": "Standalone read-probe control/data checks with independent AXI responders; not physical DDR bandwidth"
+}
