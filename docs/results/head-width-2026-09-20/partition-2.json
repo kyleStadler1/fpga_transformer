@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "ports": 2,
+  "sources": {
+    "rtl/bitnet_board_pkg.sv": "e7a59df7712bba71b20bc81afebac6330e28cfb0a0414832b8040827c887585d",
+    "rtl/bitnet_model_pkg.sv": "6253356929cbd74fa429f0501817bee022df0159580612c330c05e73a9146ed1",
+    "rtl/lm_head_partition_controller.sv": "3dde0eb532f30cec4636e7c01f83adf192e5e1f7a0004da54ae7b901dd7f08e5",
+    "tests/lm_head_width_tb.sv": "63682c6a3465de8f056e05fa0f0301d84875ba37e912ca40795bf58bb404c932",
+    "tools/sim_lm_head_width.py": "dc94e3d85bbe0dc8294cb913ea5b7c3f67dd370518c2212bd956f263d341c875"
+  },
+  "scope": "Mocked children: contiguous beat-aligned partitions, capture overlap, staggered completion, counters, ties/signed zeros, errors. Not arithmetic, AXI or board performance."
+}
