@@ -545,3 +545,9 @@ routing, across 22 logic levels. This identifies a concrete target for the
 exact FP32 results, then rerun full timing. A clock-only change is unproven.
 The combined candidate synthesis is confirmed to execute its internal
 thread limit in the actual system_control_0 run, as well as PS/reset runs.
+
+The combined three-port column-head/two-query candidate's own public layer
+test has now passed: 20 commands, 126 checked stages and 434,560 exact BF16
+intermediate comparisons, with tracked source hashes reverified. This closes
+the combined layer simulation gate; its synthesis/fit and physical acceptance
+remain pending. Receipt: results/grouped-three-2026-09-20/layer-control-results.json.
