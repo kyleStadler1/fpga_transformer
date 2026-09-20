@@ -1,0 +1,11 @@
+{
+  "fits": false,
+  "scope": "Synthesized control module, before interconnect/top-level overhead; full project synthesis not yet terminal",
+  "luts": 118986,
+  "available_luts": 117120,
+  "registers": 57545,
+  "bram_tiles": 134,
+  "available_bram_tiles": 144,
+  "dsps": 537,
+  "report_sha256": "da840739dd0c7e6fc3382c0fd59ca15298577d2ff59c85989bf150589cd58731"
+}

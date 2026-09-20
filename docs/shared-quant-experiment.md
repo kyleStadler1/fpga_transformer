@@ -158,3 +158,14 @@ errors, stage counts and write counts. Each successful 18-stage layer saves
 +0.07%, including random-stall alignment. Shared preparation therefore
 preserves layer performance in this model while reducing traffic and storage;
 physical gains remain to be measured. See `layer-cycle-comparison.json`.
+
+
+## Full control core LUT limit
+
+The complete control module synthesizes to 118,986 LUTs, 57,545 registers,
+134 BRAM tiles and 537 DSPs. BRAM is within the 144-tile device capacity, but
+LUTs exceed 117,120 before top-level and interconnect overhead. The unchanged
+candidate should not proceed to implementation. Full project synthesis is
+still finishing; source verification and the core utilization report are
+archived. A separate `performance-projection-dsp` experiment requests DSP
+mapping for the ternary reduction trees to recover LUT/routing headroom.
