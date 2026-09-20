@@ -338,3 +338,18 @@ Two-query QK synthesis uses 10,392 LUTs, 13,073 registers and eight DSPs,
 with +1.836 ns estimated setup slack at 100 MHz; receipt commit `347c4db`.
 These are isolated stage results. Softmax/probability buffering, complete
 attention integration, full fit/timing and physical validation are outstanding.
+
+
+Complete grouped attention is now verified on `performance-grouped-qk` at
+`14da417`: 38 two-query and 28 four-query cases pass exact per-query softmax
+probabilities and output vectors, including 4096 tokens and CPU checkpoint
+comparisons. The pipeline uses banked score/probability RAM and time-shares
+one softmax engine. Both K and V are consumed once per group. A complete
+two-query engine synthesis is running to check resource cost and RAM inference.
+AXI DMA, multihead/layer integration and physical performance remain unverified.
+
+Four-query QK alone uses 20,746 LUTs, while grouped V uses 14,578 LUTs at two
+queries and 29,121 at four. These costs favor evaluating two-query grouping
+first on KV260; four-query grouping remains a larger-device or further-area-
+optimization option until complete fit is demonstrated. This is an inference
+from standalone area, not a reported full-design implementation failure.
