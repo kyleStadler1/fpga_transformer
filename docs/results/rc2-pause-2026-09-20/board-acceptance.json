@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "date": "2026-09-20",
+  "installation": "/home/ubuntu/bitnet-v1-rc2",
+  "archive_source_commit": "1fb86fd29e9011aa86de8a2134b6b963796d9ab5",
+  "cold_launcher_exit_code": 0,
+  "warm_interactive_launcher_exit_code": 0,
+  "offline_dependency_install": true,
+  "full_model_validation": true,
+  "model_bytes": 1076318208,
+  "tensors_verified": 542,
+  "cold_model_initialization_seconds": 399.7450409849989,
+  "warm_model_probe_seconds": 1.3825467720016604,
+  "warm_model_reused": true,
+  "interactive_reset_passed": true,
+  "interactive_quit_passed": true,
+  "cold_and_two_reset_outputs_identical": true,
+  "example_response": "Hello! How can I assist you today?",
+  "example_statistics": {
+    "output_tokens": 10,
+    "first_token_seconds": 1.603357904,
+    "generation_seconds": 4.710978874,
+    "decode_tokens_per_second": 2.8961060846490554,
+    "context_tokens": 18
+  },
+  "rd_paused": true,
+  "performance_goal_complete": false,
+  "evidence_sha256": {
+    "cold-model-load.json": "22a7c5b4c5ef337face7776185b8bd31cfa7cc06b36da1131369fd1f79cdb455",
+    "host-release.json": "6181d39c5cb11094233c3ee968b5f3a54661d53e938a713abfff9202afa9f4c1",
+    "rc2-cold-demo.json": "4e457ff79ac19e88ccc025f6da399ff1efc631af89e6e1c98e3bf6058cf15152",
+    "rc2-cold-launch.log": "63d61f77d2c80fd598d69b8b54c64947cd8c8b103e104afd004f4d4c3f7b8b5d",
+    "rc2-interactive-input.txt": "2deb960e7ab62b262894478949c7736fec48f836073f2df06bea578b0e168f55",
+    "rc2-warm-demo.json": "e500446185c7e30a736a25d9a6bb5c4aed4ad8574f4da964b897c9981d15f94a",
+    "rc2-warm-launch.log": "dc2e9106da4182939bb497923f8115604b97edfccafefee4291e56640cf906df",
+    "warm-model-load.json": "1f1907d3e67e0204af9021de114a4598ea20ab04e8e43a1ec2b2e038f811c287"
+  }
+}

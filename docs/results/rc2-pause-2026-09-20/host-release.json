@@ -1,0 +1,24 @@
+{
+  "scope": "Host release preparation; physical launcher acceptance recorded separately",
+  "source_commit": "1fb86fd29e9011aa86de8a2134b6b963796d9ab5",
+  "archive_sha256": "aa064d343c9117b9aab01525a3e83b80da12ed04d0ec4aafa4ffce0161976dc6",
+  "archive": "build/releases/bitnet-kv260-v1-rc2.tar",
+  "archive_bytes": 1171169280,
+  "firmware_manifest_sha256": "9244babf9f5b1033a04ec0ff249ee7884053a4c499d0d1eee6ec1bf41a66f5a3",
+  "model_image_sha256": "757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e",
+  "model_abi": 2,
+  "source_bound_hardware_verified": true,
+  "archive_verified_on_host": true,
+  "model_specification_check_passed": true,
+  "host_unit_tests_passed": 13,
+  "host_test_modules": [
+    "tests.test_chat",
+    "tests.test_release_bundle",
+    "tests.test_model_cache"
+  ],
+  "rd_workers_stopped": true,
+  "performance_goal_complete": false,
+  "archive_verified_on_board": true,
+  "archive_board_sha256": "aa064d343c9117b9aab01525a3e83b80da12ed04d0ec4aafa4ffce0161976dc6",
+  "archive_files_verified": 1216
+}

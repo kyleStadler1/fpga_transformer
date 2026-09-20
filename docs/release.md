@@ -43,3 +43,19 @@ from `build/model-radix3-production`, not the older ABI1 model directory.
 This is a working release checkpoint, not completion of every performance or
 4096-token qualification goal. See README.md and docs/rc2-pause.md for measured
 performance, exact limits and future work. R&D is paused by user request.
+
+## Final acceptance
+
+Fresh offline installation and both cold and warm launch checks passed on Kria.
+Full validation checked all 542 tensors and read back the entire model in DDR.
+Interactive `/reset` and `/quit` passed; repeated replies matched exactly.
+The `Hello!` example produced 10 tokens at 2.896 decode tok/s with a 1.603 s
+first token. Full model initialization took 399.745 s; the warm identity probe
+took 1.383 s, excluding other launcher steps.
+
+Frozen archive source: `1fb86fd29e9011aa86de8a2134b6b963796d9ab5`.
+Archive size: 1,171,169,280 bytes; SHA256:
+`aa064d343c9117b9aab01525a3e83b80da12ed04d0ec4aafa4ffce0161976dc6`.
+Final evidence and documentation are supplemental commits after archive creation;
+the accepted runtime/hardware did not change. See
+[acceptance records](results/rc2-pause-2026-09-20/README.md).

@@ -1,0 +1,4 @@
+Hello!
+/reset
+Hello!
+/quit
