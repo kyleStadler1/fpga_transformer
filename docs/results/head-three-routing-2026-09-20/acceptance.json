@@ -19,7 +19,7 @@
     "capabilities": "0x00007fff"
   },
   "model_reused": true,
-  "numerical_acceptance": "rerunning after native benchmark port-count fix",
+  "numerical_acceptance": "standalone head passed; full generation running",
   "matched_performance": "pending",
   "initial_head_run": {
     "passed": false,
@@ -27,5 +27,14 @@
     "exact_capture_files": 13,
     "errors": 26,
     "cause": "Native benchmark assumed two ports, rejecting the correct third activation load; Python verifier already expected three. Full rerun required."
+  },
+  "head_validation": {
+    "passed": true,
+    "fixtures": 13,
+    "runs": 26,
+    "compared_logits": 1667328,
+    "errors": 0,
+    "mean_head_seconds": 0.15049439423076924,
+    "scope": "Standalone full-vocabulary head fixtures, not complete chatbot throughput"
   }
 }

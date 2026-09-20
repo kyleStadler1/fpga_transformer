@@ -6,8 +6,8 @@ Development branch: `performance-rc2`. Protected correctness/performance baselin
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
 FPGA now runs the timing-passing three-port head candidate (`ffd201b` hardware,
 `fb90572` board source) from `~/bitnet-performance-head-three`. MMIO/IRQ/clock
-smoke and resident-model reuse pass; numerical and performance acceptance are
-running. The prior accepted arithmetic candidate `6dd836c` remains preserved
+smoke, resident-model reuse and standalone head acceptance pass; full-model
+generation and matched performance acceptance are running. The prior accepted arithmetic candidate `6dd836c` remains preserved
 in `~/bitnet-performance-abi2` with completed matched profiles at all five
 contexts. Its independent CPU token audits pass at all five contexts (27 short-context
 and 18 long-context choices).
@@ -403,3 +403,24 @@ argument coverage for three/four ports; native compilation passes with warnings
 as errors. The board uses runtime source `fb90572`, with unchanged hardware.
 Full physical acceptance is rerunning; generation and matched context profiles
 run only after head acceptance succeeds. No failed result was converted to a pass.
+
+## Grouped DMA accepted; three-port head retest passed
+
+The corrected native three-port benchmark passes all 26 capture/no-capture
+runs with zero errors, comparing 1,667,328 logits across 13 fixtures. Mean
+head execution is 0.150494 seconds; this is standalone head time, not
+end-to-end chatbot throughput. The board acceptance chain has advanced to
+full-model generation and will then run matched short-context profiles.
+
+Grouped attention branch `performance-grouped-qk` at `1aee7b3` now includes
+AXI DMA and a parameterized multihead/cache controller. Two/four-head DMA
+passes 70/60 commands with exact output and one K/V read per group, including
+4096 tokens, stalls, faults, bounds, aliases and reset. The complete cache,
+COPY and attention DMA path passes 61 commands at each of widths 1/2/4,
+comparing 30 full vectors / 76,800 BF16 elements per width against the CPU
+checkpoint. Layer/public-control integration and physical performance remain
+pending. Receipts are in results/grouped-qk-2026-09-20/.
+
+Four-port column-head placement/routing is still active. Preserve that frozen
+build while integrating grouped attention separately; select the head/group
+combination using full-design fit, timing and matched board measurements.
