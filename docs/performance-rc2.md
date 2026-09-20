@@ -321,3 +321,20 @@ query/scoring work scales with the head count. This proves stream reuse, not
 physical DDR bandwidth or full attention performance. Area/timing measurement,
 per-query score/softmax storage, shared-V processing, and controller integration
 remain necessary. The stage is not part of the accepted board image.
+
+
+The original DSP-mapped head's synthesized functional netlist now passes all
+564 exact-dot fixtures (414 checkpoint rows), with unchanged 331-cycle full-row
+latency. Evidence is on `performance-head-dsp` at `b36ff7f`. DSP cascade model
+warnings remain relevant to implementation DRC; the functional pass does not
+establish routed setup/hold. The separate column accumulator's 645-case mapped
+regression continues.
+
+Grouped weighted V now passes 35 two-query and 25 four-query commands, including
+CPU checkpoint output comparisons and 4096-token cases. It consumes exactly
+one shared V stream per group; together with grouped QK this supplies both
+arithmetic endpoints for KV reuse. Commit `dfbeb40` contains this stage.
+Two-query QK synthesis uses 10,392 LUTs, 13,073 registers and eight DSPs,
+with +1.836 ns estimated setup slack at 100 MHz; receipt commit `347c4db`.
+These are isolated stage results. Softmax/probability buffering, complete
+attention integration, full fit/timing and physical validation are outstanding.
