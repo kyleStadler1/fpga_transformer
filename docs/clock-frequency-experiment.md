@@ -98,3 +98,19 @@ this excludes top-level/SmartConnect overhead and is not routed utilization.
 Source-input verification passes after synthesis. Full implementation is next
 after the existing 100 MHz routing run; timing closure and physical
 clock/performance checks remain pending.
+
+
+## Combined 125 MHz timing rejection
+
+Post-route physical optimization completes with WNS -1.352 ns, TNS -781.704 ns,
+1,802 failing setup endpoints and WHS +0.001 ns. The nominal 8 ns compute/AXI
+clock does not close timing. Source-input verification passes; the final
+post-route report and rejection receipt are archived under
+`results/grouped-125-2026-09-20/`. This hardware must not be deployed at 125 MHz,
+even if downstream bitstream generation succeeds. The build driver is still
+active at the time of this entry; its terminal result remains to be collected.
+
+The result rules out the current FMA-only pipeline change as sufficient for
+125 MHz. Weighted-V rounding/addition, QK arithmetic and head-control paths
+need further work. A separate weighted-V rounding pipeline is under test in
+`performance-round-pipeline`; isolated and full-design timing remain necessary.
