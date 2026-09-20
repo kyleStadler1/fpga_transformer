@@ -92,5 +92,9 @@ Read/write beat counts, stage counts and errors match the preceding combined
 100 MHz test. `layer-cycle-comparison.json` records cycle differences, including altered
 alignment with randomized AXI stalls as well as FMA latency; this functional
 testbench uses a 100 MHz clock and is separate from
-the generated 125 MHz MMCM test. Full-design synthesis is running; timing
-closure and physical clock/performance checks remain pending.
+the generated 125 MHz MMCM test. Full-design synthesis passes with the two-thread per-run limit. The control
+module alone uses 104,588 LUTs, 52,124 registers, 117.5 BRAM tiles and 530 DSPs;
+this excludes top-level/SmartConnect overhead and is not routed utilization.
+Source-input verification passes after synthesis. Full implementation is next
+after the existing 100 MHz routing run; timing closure and physical
+clock/performance checks remain pending.
