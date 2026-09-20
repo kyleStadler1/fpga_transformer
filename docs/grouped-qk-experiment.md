@@ -167,3 +167,9 @@ using grouped commands under layer ownership. Prefer enabling one active
 query in the same grouped datapath over duplicating the complete old engine.
 Then connect the group-width parameter through decoder/layer control and test
 full public command ownership and IRQ behavior before a combined FPGA build.
+
+The fixed two-head full-layer DMA test now passes: 20 commands, 126 completed
+stages and 434,560 exact BF16 intermediate comparisons, including seven full
+layer-0 executions, cache behavior, in-place output and AXI error recovery.
+Widths 1/4 are still running. Public integration is being developed separately
+in `performance-grouped-control` to keep these test sources frozen.
