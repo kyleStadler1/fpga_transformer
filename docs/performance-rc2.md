@@ -680,3 +680,23 @@ passes 54 vector cases plus cancellation/reset tests but is not yet connected
 to parallel DMA ownership. The compact-ROM path separately passes complete
 four-port DMA and layer validation (`110f0d5`) with 30 BRAM tiles saved in the
 standalone four-port synthesis. Shared preparation integration remains next.
+
+
+## Combined grouped-attention board acceptance
+
+The deployed `fc38b17` candidate passes 26 head runs with 1,667,328 exact
+reference logits and five generation scenarios with no token/hidden errors.
+At contexts 8/32/128, two-repeat decode means are 2.900668/2.692141/2.091101
+tok/s and TTFT means are 1.603380/6.375890/31.861053 seconds. Matched token
+histories and physical measurement checks pass against the four-port head.
+Compared with that candidate, short-context decode loses 8.8%/4.4%, while
+context-128 decode improves 8.4% and TTFT falls 13.4%. This combination is
+therefore a tradeoff, not the final best design. Full raw receipts and the
+comparison are under `results/grouped-three-2026-09-20/`; long-context
+512/1024 physical profiling is now running. Independent CPU auditing remains
+separate from matched-history comparisons.
+
+Shared-quantization integration now passes the original four-port DMA
+regression. The active shared path is under test; its scale-fault traffic
+expectations must include the single preparation read and its 4-KiB burst
+boundary. No shared-path synthesis or physical performance claim is made.

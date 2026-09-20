@@ -14,5 +14,8 @@
   "observed_clock_mhz": 100.003,
   "mmio_round_trips": 1024,
   "model_reuse_seconds": 0.071,
-  "board_numerical_acceptance": "running"
+  "board_numerical_acceptance": "head and generation passed; long-context profile running",
+  "compared_logits": 1667328,
+  "generation_scenarios": 5,
+  "numerical_errors": 0
 }
