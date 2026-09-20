@@ -607,8 +607,14 @@ integrates the validated extra FMA stage with the prepared 125 MHz common
 PL/AXI clock. Configuration consistency, eight host clock/build tests and
 public-control simulation pass. Fresh project generation and the vendor MMCM
 simulation pass (512 periods at 125 MHz, reset and relock), archived on that
-branch in `b4db01f`. Full numerical layer regression and staged synthesis are
-running. No full 125 MHz fit, timing or physical performance is established.
+branch in `b4db01f`. The full layer regression passes 20 commands with 126 checked stages and
+434,560 exact BF16 comparisons, including partial fault/recovery checks
+(`3a8fda1`). Source hashes remain unchanged through simulation. Stage, error
+and DDR beat counts match the preceding combined design; cycle differences
+include FMA latency and changed alignment with randomized AXI stalls. This
+functional simulation uses a 100 MHz clock; the generated MMCM is checked
+separately. Staged synthesis is running. No full 125 MHz fit, timing or physical
+performance is established.
 
 ## Wider projection preparation
 
