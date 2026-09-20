@@ -888,3 +888,14 @@ tiled prefill, which can reuse weights across prompt tokens. The updated
 source-bound reports are `short-prefill-bound.json` and `long-prefill-bound.json`
 in the grouped-three archive. The remaining prefill work is not discharged
 by this analysis.
+
+
+The grouped-attention long-context CPU audit completes successfully: all 18
+checked token choices at contexts 512/1024 match independent CPU and exact-head
+references. The source/profile-bound adapter and detailed numerical receipts
+are archived as `long-context-reference-results.json` and
+`long-cpu-reference-results.json` in the grouped-three archive. This asserts
+token-choice equivalence, not bit-identical CPU logits. Independent short
+8/32/128 CPU auditing is next. The combined 100 MHz core has measured
+109,441 LUTs, 134 BRAM tiles and 1,043 DSPs (`a7ee2ed`); its full synthesis
+and the isolated DSP projection route remain active.
