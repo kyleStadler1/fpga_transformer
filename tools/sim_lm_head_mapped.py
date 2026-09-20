@@ -30,6 +30,17 @@ def main():
     if tb.count(old) != 1:
         raise ValueError('Unexpected testbench startup')
     tb = tb.replace(old, 'repeat(20) tick(); resetn=1; tick();')
+    # Synthesis changes hierarchy ports: rounder.in_valid may become the
+    # top-level stream-valid net. Check the stable final sum at public DONE
+    # instead of assuming preserved internal control names in a netlist.
+    monitor = ('    always @(posedge clk) if(resetn && dut.rounder.in_valid && errors==0 && dut.total!==expected_accumulator)\n'
+               '        $fatal(1,"Exact accumulator mismatch in case %0d",commands);\n')
+    if monitor in tb:
+        tb = tb.replace(monitor, '')
+        completion = '            while(!done) tick();'
+        if tb.count(completion) != 1:
+            raise ValueError('Unexpected completion check')
+        tb = tb.replace(completion, completion + '\n            if(expected_errors==0 && dut.total!==expected_accumulator) $fatal(1,"Mapped exact sum mismatch case %0d",commands);')
     tb = tb.replace('commands=commands+1;', 'commands=commands+1; if(commands%64==0) $display("PROGRESS: %0d mapped dots checked",commands);')
     (out / 'mapped_tb.sv').write_text(tb)
     tcl = '''set_param general.maxThreads 2

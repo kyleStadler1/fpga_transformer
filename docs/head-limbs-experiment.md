@@ -77,3 +77,14 @@ four-port candidate after the running three-port build completes. Source-bound
 reports are archived as four-port-* in results/head-limbs-2026-09-20. The
 645-case mapped-netlist regression is now running separately; no functional
 netlist or routed timing pass is claimed yet.
+
+
+Mapped-netlist validation initially stopped during startup because the test
+observed `rounder.in_valid` by hierarchy name. Vivado repurposes that internal
+port in its functional netlist, connecting it to the external input stream's
+valid signal; it no longer identifies the rounder's original handshake. The
+mapped test now compares the full 315-bit sum at public command completion,
+when the assembled sum is stable, while retaining the exact BF16 result,
+errors, throughput and reset checks. The corrected run is in progress. The
+initial failure does not establish an arithmetic mismatch, and no netlist
+pass is claimed until the corrected run completes.
