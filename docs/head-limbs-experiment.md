@@ -88,3 +88,14 @@ when the assembled sum is stable, while retaining the exact BF16 result,
 errors, throughput and reset checks. The corrected run is in progress. The
 initial failure does not establish an arithmetic mismatch, and no netlist
 pass is claimed until the corrected run completes.
+
+
+## Synthesized functional acceptance
+
+The corrected mapped-netlist run passes all 645 cases, including 414 checkpoint
+rows and 81 carry-boundary fixtures. It compares the full 315-bit sum at public
+completion, exact BF16 outputs and errors, resets and stalls, and confirms the
+341-cycle full-row latency. The source- and netlist-bound receipt and simulator
+log are archived as mapped-results.json and mapped-xsim.log. This proves the
+functional DSP mapping for these fixtures; complete routed timing and physical
+four-port inference remain separate pending gates.

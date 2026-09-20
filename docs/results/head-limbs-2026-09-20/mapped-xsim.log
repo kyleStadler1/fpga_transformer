@@ -1,0 +1,29 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Sep 20 04:40:47 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/mapped_sim/xsim_script.tcl
+# xsim {mapped_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PROGRESS: 64 mapped dots checked
+PROGRESS: 128 mapped dots checked
+PROGRESS: 192 mapped dots checked
+PROGRESS: 256 mapped dots checked
+PROGRESS: 320 mapped dots checked
+PROGRESS: 384 mapped dots checked
+PROGRESS: 448 mapped dots checked
+PROGRESS: 512 mapped dots checked
+PROGRESS: 576 mapped dots checked
+PROGRESS: 640 mapped dots checked
+PASS: 645 exact LM-head dots; no-stall 2560-element command 341 cycles
+$finish called at time : 3110436 ns : File "/home/kyle/fpga_transformer/.cache/performance-head-limbs-worktree/build/lm_head_mapped_sim/mapped_tb.sv" Line 59
+run: Time (s): cpu = 00:00:00.26 ; elapsed = 00:20:11 . Memory (MB): peak = 1428.703 ; gain = 0.000 ; free physical = 6354 ; free virtual = 10925
+exit
+INFO: xsimkernel Simulation Memory Usage: 383220 KB (Peak: 445948 KB), Simulation CPU Usage: 1210600 ms
+INFO: [Common 17-206] Exiting xsim at Sun Sep 20 05:01:00 2026...

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "commands": 645,
+  "model_cases": 414,
+  "full_row_cycles": 341,
+  "sources": {
+    "rtl/lm_head_round.sv": "257a5454e28d99f518118ba658a81e721dfc20a498700c71252fea76575b0c11",
+    "rtl/lm_head_dot.sv": "ae092619bbd9fd10228cbbe8c64d0e657d904be7b33738fefcd76e6df3051b8a",
+    "tests/lm_head_dot_tb.sv": "9f829668e00bacd379e62b63ea7727e5f77b9d9128b3cba8fee16aa1dec59130",
+    "tools/sim_lm_head_dot.py": "9fa0eb572fd9d1c96abc15898e6be9547a1b172fbfe1513c4f8bb0313804cdc2",
+    "tools/lm_head_audit.py": "fb4a2f153904543bac366776adb31e6a851a9bda721bec84aa5138e8fb7c7c68",
+    "tools/sim_lm_head_mapped.py": "67d319474ad3294e007d50c45de3950a55699130f9a107ed4c0effe786d60d25"
+  },
+  "provenance": {
+    "build/reference/full_model/model_vectors.npz": "f506208fd64062a1c688db4994f92814081124ed45ebb2d6362a21f504041b3e",
+    "build/lm_head_decode_audit/vectors.npz": "1d73b4d0767d97b316dfc2826584841a84ebc1d6299e7991ceab2593ec9bb5b2",
+    "checkpoint_sha256": "8143ae115ed6babe5e5ada8fb8c5b769d8f417802b2db042ad98b4f7ed73975b"
+  },
+  "artifacts": {
+    "synth.tcl": "ca32d90ff18c9f0494e882f92812607a6704bd866c031217dd6f744becffb62b",
+    "mapped_tb.sv": "ff26b845c849a99d06857b82d96b19244d3e339a1789328aeef66de287120f8c",
+    "mapped.v": "7a7a62f6af9f9a2433194a65c79e020d72c8dd75c9df832481fa4638619d341c",
+    "mapped.dcp": "444e789309bb6545b027b033f4ae6731793ac83db470a396f7e4a17962e2500c",
+    "vectors.txt": "cef684572e3d1b0da003e0ba2aec6826a2a1973d9d9eb87c03cbd4bbd8580b29",
+    "utilization.rpt": "a6a11894485def08c92a8042a598886fd4fb2ba4a1542f2b6b780e42a1da598a",
+    "4-xsim.log": "1650bf8a781741d64ee17df52175102c3e874bae3fbb5a7f4896d39355cb0469"
+  },
+  "scope": "Synthesized functional DSP netlist with AMD primitive models; exact dot outputs, errors, stalls and resets. No timing simulation, routed timing, complete head or physical validation."
+}
