@@ -765,3 +765,14 @@ physical benefit are not established. It addresses rounding paths only;
 addition alignment, QK and head-control critical paths still need assessment.
 The existing combined 125 MHz optimization and shared four-port synthesis
 remain separate live builds; neither result is yet accepted for deployment.
+
+
+The combined 125 MHz candidate is rejected by final post-route timing
+(`performance-grouped-125`, `6dacd18`): WNS -1.352 ns, TNS -781.704 ns,
+1,802 failing setup endpoints, WHS +0.001 ns. Source-input hashes still match.
+The report and rejection receipt are archived under
+`results/grouped-125-2026-09-20/`. Downstream artifact generation may still be
+active; this candidate is not deployable regardless of its eventual exit.
+Additional pipelining is required. The isolated weighted-V experiment now
+has a matched routing script (`performance-round-pipeline`, `1afc0cc`), queued
+until the active builds free host memory; its full-layer test remains active.
