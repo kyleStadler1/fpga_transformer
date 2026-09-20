@@ -63,3 +63,16 @@ additional ports into the complete design. Preserve all supported BF16 input
 ranges and the single final rounding; do not silently narrow arithmetic to
 fit observed samples. Dynamic port ownership and end-to-end board benchmarks
 remain necessary before claiming a chatbot improvement.
+
+## Completed standalone synthesis
+
+| Ports | LUTs | Registers | BRAM tiles | DSPs | Estimated setup slack |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 58,286 | 35,427 | 6 | 0 | +4.201 ns |
+| 4 | 76,975 | 47,127 | 8 | 0 | +4.201 ns |
+
+These are standalone synthesized heads at nominal 100 MHz, not routed
+complete accelerators. The source snapshot is `64d26f6`; all recorded source
+hashes were checked after both runs. Both require resource reduction to fit
+with the rest of the accelerator at its current size. The separate
+`performance-head-dsp` branch explores that reduction.
