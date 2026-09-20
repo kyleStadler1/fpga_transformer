@@ -956,10 +956,20 @@ registers throughout. It passes all 190 DMA commands and full-layer checks
 (20 commands, 126 stages, 434,560 exact BF16 values), with identical simulated
 cycles and DDR counts. Isolated 100 MHz timing passes (+0.873 ns setup,
 +0.011 ns hold). Full core synthesis uses 109,965 LUTs, 134 BRAM and 1,197
-DSPs; full project synthesis is complete and implementation is running.
-Full-chip fit/timing and measured chatbot speedup remain unproven.
+DSPs; full project synthesis is complete. Full implementation subsequently failed
+detailed placement (`ff28b1b`): 120,505 combined LUTs versus 117,120 available,
+with 1,852 control sets and 285 more CLBs needed than available to the
+unplaced instances. Source hashes match; this candidate is not deployable.
+Resource and packing reductions are required before another full build.
+Measured chatbot speedup remains unproven.
 
 Remaining major work includes deploying and profiling the wider accelerator,
 LM-head/KV access-pattern bandwidth measurements, burst/clock experiments,
 further attention acceleration and tiled/layer-major prefill. The full
 performance goal remains active.
+
+The 64-beat projection probe (`performance-ddr-burst64`, `c88b9d2`)
+passes full synthesis with verified source inputs and is now in physical
+implementation. Both comparison plans are byte-identical to the accepted
+16-beat plans. Its host sources are verified on Kria and compile natively;
+no 64-beat firmware has been loaded or measured yet.
