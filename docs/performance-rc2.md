@@ -973,3 +973,27 @@ passes full synthesis with verified source inputs and is now in physical
 implementation. Both comparison plans are byte-identical to the accepted
 16-beat plans. Its host sources are verified on Kria and compile natively;
 no 64-beat firmware has been loaded or measured yet.
+
+## Longer bursts measured; head resource reductions in progress
+
+The 64-beat projection probe now passes physical 100 MHz timing (+3.964 ns
+setup, +0.011 ns hold) and all 420 cases / 18,900 board trials. Compared
+with identical 16-beat plans, weighted four-port bandwidth increases from
+6.01228 to 6.29078 GB/s (+4.632%), reaching 98.293% of the interface ceiling.
+Two-port bandwidth increases from 3.01019 to 3.14901 GB/s. Raw evidence is
+on `performance-ddr-burst64` at `407b8c6`. Chatbot firmware was restored;
+1,024 MMIO round trips, 100.004 MHz clock and IRQ checks pass. These are
+projection-read measurements, not whole-chatbot throughput improvements.
+
+The exact-head narrow-sign candidate (`performance-head-sign`, `e48ed99`)
+saves 472 LUTs and 2,296 fabric registers per dot in matched isolated
+synthesis, retaining 158 DSPs. It passes 564 exact-dot cases including 414
+checkpoint cases, checkpoint-backed DMA tests, and standalone 100 MHz routing
+(+1.445/+0.064 ns). Savings alone are unlikely to resolve the full-chip fit.
+
+A signed-column variant (`performance-head-signed-columns`, `7b51e57`)
+instead adds/subtracts magnitude columns in DSPs and propagates signed
+carry/borrow during final folding. All 564 dot cases pass at the same
+341-cycle full-row latency. Isolated synthesis and DMA validation are running.
+No head variant has been deployed; further full-chip fit/timing and matched
+chatbot benchmarks remain required.
