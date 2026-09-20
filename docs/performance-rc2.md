@@ -4,13 +4,14 @@ Active objective: [PERFORMANCE_GOAL.md](../PERFORMANCE_GOAL.md).
 Development branch: `performance-rc2`. Protected correctness/performance baseline:
 `rc1` / `weighted-v-four-lanes` at `eb18650`. The protected board baseline is
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
-FPGA now runs the timing-passing three-port head candidate (`ffd201b` hardware,
-`fb90572` board source) from `~/bitnet-performance-head-three`. MMIO/IRQ/clock
-smoke, resident-model reuse, standalone head, full-model generation and
-matched short-context performance acceptance pass. The prior accepted arithmetic candidate `6dd836c` remains preserved
-in `~/bitnet-performance-abi2` with completed matched profiles at all five
-contexts. Its independent CPU token audits pass at all five contexts (27 short-context
-and 18 long-context choices).
+FPGA now runs the timing-passing four-port column-head candidate (`703c132`
+source) from `~/bitnet-performance-head-four`. MMIO/IRQ/clock and resident
+model reuse pass; numerical and matched performance acceptance are running.
+The accepted three-port DSP candidate remains preserved in
+`~/bitnet-performance-head-three`, with passing head/generation fixtures,
+matched contexts 8/32/128 and 27 independent CPU token checks. The earlier
+arithmetic candidate `6dd836c` remains in `~/bitnet-performance-abi2`, with
+completed profiles and CPU token checks at all five contexts.
 
 ## First change: fast resident-model startup
 
@@ -524,3 +525,23 @@ remain pending. Its runtime source `703c132` has been staged and compiled in
 ~/bitnet-performance-head-four, with all 66 hardware source hashes verified.
 No four-port firmware is active yet. The live board still uses the accepted
 three-port DSP head; deploy only after final build/package verification.
+
+## Four-port physical candidate activated
+
+The complete four-port column-head build passes 100 MHz setup/hold at
++0.119/+0.010 ns and uses 107,201 LUTs, 54,891 registers, 107.5 BRAM tiles
+and 676 DSPs. The completed source-bound receipt and package verify. All 66
+staged board hardware hashes match the build, and native clients compile
+with warnings as errors. It is now active as /dev/uio4: 1024 MMIO round trips
+and IRQ pass, measured clock is 100.005 MHz, and model reuse takes 0.071 s.
+Full-vocabulary numerical head, generation and matched profiles are running.
+No four-port throughput claim is established yet. Evidence is archived in
+results/head-four-routing-2026-09-20/. Earlier candidate files remain intact.
+
+The final worst setup path is softmax exponential FMA product-to-alignment,
+not the new head datapath: 9.623 ns data delay, of which 6.838 ns (71%) is
+routing, across 22 logic levels. This identifies a concrete target for the
+125 MHz experiment after combined fit: split alignment work and validate
+exact FP32 results, then rerun full timing. A clock-only change is unproven.
+The combined candidate synthesis is confirmed to execute its internal
+thread limit in the actual system_control_0 run, as well as PS/reset runs.
