@@ -1,0 +1,66 @@
+{
+  "scope": "Identical synthetic/checkpoint fixtures on independent queued AXI simulation models; not board speed or sustainable DDR bandwidth",
+  "fixture_sha256": "a8afdffd907e18ac9d0b9f52e329e7d216bed5bd7fd7b9d27cecb0750b216a36",
+  "wide_cases": [
+    {
+      "case": 27,
+      "rows": 128,
+      "capture": 1,
+      "cycles": {
+        "2": 31032,
+        "3": 23456,
+        "4": 15954
+      },
+      "speedup_vs_two": {
+        "2": 1.0,
+        "3": 1.322987721691678,
+        "4": 1.945092139902219
+      }
+    },
+    {
+      "case": 28,
+      "rows": 128,
+      "capture": 0,
+      "cycles": {
+        "2": 31142,
+        "3": 23304,
+        "4": 15903
+      },
+      "speedup_vs_two": {
+        "2": 1.0,
+        "3": 1.3363371095090972,
+        "4": 1.9582468716594352
+      }
+    },
+    {
+      "case": 29,
+      "rows": 256,
+      "capture": 1,
+      "cycles": {
+        "2": 61813,
+        "3": 42562,
+        "4": 31342
+      },
+      "speedup_vs_two": {
+        "2": 1.0,
+        "3": 1.4523048728913115,
+        "4": 1.972209814306681
+      }
+    },
+    {
+      "case": 30,
+      "rows": 256,
+      "capture": 0,
+      "cycles": {
+        "2": 61919,
+        "3": 42825,
+        "4": 31161
+      },
+      "speedup_vs_two": {
+        "2": 1.0,
+        "3": 1.4458610624635142,
+        "4": 1.987067167292449
+      }
+    }
+  ]
+}

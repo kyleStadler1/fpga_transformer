@@ -3,7 +3,7 @@
 Branch `performance-head-width`, based on `6dd836c`. This branch parameterizes
 `lm_head_partition_controller` and `lm_head_parallel_dma` with `PORTS=2..4`.
 The default remains two ports. It has not been integrated into the board's
-port ownership logic, synthesized for wider configurations, or deployed.
+port ownership logic or deployed. Wider synthesis is the next fit check.
 
 ## Partition and numerical contract
 
@@ -42,9 +42,22 @@ already used 102,198 of 117,120 LUTs. Simply adding another unchanged child
 is therefore likely too large; this is an estimate from the existing design,
 not a synthesis result for this branch.
 
-Next extend the actual DMA testbench to three/four independent memory models,
-compare exact logits and per-port read/write traffic, and measure cycle gains
-on identical vocabulary spans. Synthesize each width and record fit/timing.
+The new `.venv/bin/python -m tools.sim_lm_head_wide_dma --reference-root
+/home/kyle/fpga_transformer` passes 40 actual-DMA commands at each of two,
+three and four ports. Five cases use checkpoint-derived hidden vectors and
+embedding rows. Independent AXI queues share one backing memory; the test
+checks exact captured logits/argmax, per-port traffic, output beat ownership,
+canaries, protected inputs and global AXI faults. Fixture hashes match across
+all widths. The model permits each port to transfer independently; it does
+not emulate shared physical DDR contention.
+
+`results/head-width-2026-09-20/dma-comparison.json` records measured simulation
+cycles at 128 and 256 vocabulary rows with capture on/off. These spans are
+microbenchmarks, not the complete 128,256-row vocabulary or chatbot timings.
+
+Run `scripts/synth_head_width.tcl -tclargs PORTS` in batch Vivado for each
+width and record fit/timing. The script reports out-of-context estimates only;
+it does not place/route or accept a board image.
 Investigate a smaller exact accumulator implementation before integrating
 additional ports into the complete design. Preserve all supported BF16 input
 ranges and the single final rounding; do not silently narrow arithmetic to

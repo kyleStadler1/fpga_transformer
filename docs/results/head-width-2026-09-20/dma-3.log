@@ -1,0 +1,229 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/bitnet_board_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/bitnet_model_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/bitnet_layer_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/axi_read_stream.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_read_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/axi_write_stream.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_write_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/lm_head_round.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_round
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/lm_head_dot.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_dot
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/lm_head_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/lm_head_dma.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_dma
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/lm_head_partition_controller.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_partition_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/rtl/lm_head_parallel_dma.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_parallel_dma
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/tests/axi_multiport_test_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_multiport_test_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/tests/lm_head_wide_dma_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module lm_head_wide_dma_tb
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab lm_head_wide_dma_tb --timescale 1ns/1ps -generic_top PORTS=3 -s wide_sim 
+Multi-threading is on. Using 18 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.bitnet_board_pkg
+Compiling package work.bitnet_layer_pkg
+Compiling package work.bitnet_model_pkg
+Compiling module work.lm_head_partition_controller(POR...
+Compiling module work.lm_head_round
+Compiling module work.lm_head_dot
+Compiling module work.lm_head_engine
+Compiling module work.axi_read_stream_default
+Compiling module work.axi_write_stream_default
+Compiling module work.lm_head_dma
+Compiling module work.lm_head_parallel_dma(PORTS=3)
+Compiling module work.axi_multiport_test_memory(PORTS=...
+Compiling module work.lm_head_wide_dma_tb
+Built simulation snapshot wide_sim
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Sep 20 03:45:46 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/wide_sim/xsim_script.tcl
+# xsim {wide_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PORT case=0 port=0 reads=640 writes=1
+PORT case=0 port=1 reads=0 writes=0
+PORT case=0 port=2 reads=0 writes=0
+PROFILE case=0 ports=3 rows=1 capture=1 inplace=0 fault=0 cycles=1053 reads=640 writes=1
+PORT case=1 port=0 reads=640 writes=0
+PORT case=1 port=1 reads=0 writes=0
+PORT case=1 port=2 reads=0 writes=0
+PROFILE case=1 ports=3 rows=1 capture=0 inplace=0 fault=0 cycles=980 reads=640 writes=0
+PORT case=2 port=0 reads=640 writes=1
+PORT case=2 port=1 reads=0 writes=0
+PORT case=2 port=2 reads=0 writes=0
+PROFILE case=2 ports=3 rows=1 capture=1 inplace=1 fault=0 cycles=928 reads=640 writes=1
+PORT case=3 port=0 reads=2560 writes=1
+PORT case=3 port=1 reads=0 writes=0
+PORT case=3 port=2 reads=0 writes=0
+PROFILE case=3 ports=3 rows=7 capture=1 inplace=0 fault=0 cycles=3792 reads=2560 writes=1
+PORT case=4 port=0 reads=2560 writes=0
+PORT case=4 port=1 reads=0 writes=0
+PORT case=4 port=2 reads=0 writes=0
+PROFILE case=4 ports=3 rows=7 capture=0 inplace=0 fault=0 cycles=3784 reads=2560 writes=0
+PORT case=5 port=0 reads=2560 writes=1
+PORT case=5 port=1 reads=0 writes=0
+PORT case=5 port=2 reads=0 writes=0
+PROFILE case=5 ports=3 rows=7 capture=1 inplace=1 fault=0 cycles=3875 reads=2560 writes=1
+PORT case=6 port=0 reads=2880 writes=1
+PORT case=6 port=1 reads=0 writes=0
+PORT case=6 port=2 reads=0 writes=0
+PROFILE case=6 ports=3 rows=8 capture=1 inplace=0 fault=0 cycles=4347 reads=2880 writes=1
+PORT case=7 port=0 reads=2880 writes=0
+PORT case=7 port=1 reads=0 writes=0
+PORT case=7 port=2 reads=0 writes=0
+PROFILE case=7 ports=3 rows=8 capture=0 inplace=0 fault=0 cycles=4362 reads=2880 writes=0
+PORT case=8 port=0 reads=2880 writes=1
+PORT case=8 port=1 reads=0 writes=0
+PORT case=8 port=2 reads=0 writes=0
+PROFILE case=8 ports=3 rows=8 capture=1 inplace=1 fault=0 cycles=4345 reads=2880 writes=1
+PORT case=9 port=0 reads=2880 writes=1
+PORT case=9 port=1 reads=0 writes=0
+PORT case=9 port=2 reads=640 writes=1
+PROFILE case=9 ports=3 rows=9 capture=1 inplace=0 fault=0 cycles=4271 reads=3520 writes=2
+PORT case=10 port=0 reads=2880 writes=0
+PORT case=10 port=1 reads=0 writes=0
+PORT case=10 port=2 reads=640 writes=0
+PROFILE case=10 ports=3 rows=9 capture=0 inplace=0 fault=0 cycles=4268 reads=3520 writes=0
+PORT case=11 port=0 reads=3200 writes=2
+PORT case=11 port=1 reads=0 writes=0
+PORT case=11 port=2 reads=0 writes=0
+PROFILE case=11 ports=3 rows=9 capture=1 inplace=1 fault=0 cycles=4848 reads=3200 writes=2
+PORT case=12 port=0 reads=2880 writes=1
+PORT case=12 port=1 reads=2880 writes=1
+PORT case=12 port=2 reads=0 writes=0
+PROFILE case=12 ports=3 rows=16 capture=1 inplace=0 fault=0 cycles=4343 reads=5760 writes=2
+PORT case=13 port=0 reads=2880 writes=0
+PORT case=13 port=1 reads=2880 writes=0
+PORT case=13 port=2 reads=0 writes=0
+PROFILE case=13 ports=3 rows=16 capture=0 inplace=0 fault=0 cycles=4422 reads=5760 writes=0
+PORT case=14 port=0 reads=5440 writes=2
+PORT case=14 port=1 reads=0 writes=0
+PORT case=14 port=2 reads=0 writes=0
+PROFILE case=14 ports=3 rows=16 capture=1 inplace=1 fault=0 cycles=8024 reads=5440 writes=2
+PORT case=15 port=0 reads=2880 writes=1
+PORT case=15 port=1 reads=2880 writes=1
+PORT case=15 port=2 reads=640 writes=1
+PROFILE case=15 ports=3 rows=17 capture=1 inplace=0 fault=0 cycles=4358 reads=6400 writes=3
+PORT case=16 port=0 reads=2880 writes=0
+PORT case=16 port=1 reads=2880 writes=0
+PORT case=16 port=2 reads=640 writes=0
+PROFILE case=16 ports=3 rows=17 capture=0 inplace=0 fault=0 cycles=4351 reads=6400 writes=0
+PORT case=17 port=0 reads=5760 writes=3
+PORT case=17 port=1 reads=0 writes=0
+PORT case=17 port=2 reads=0 writes=0
+PROFILE case=17 ports=3 rows=17 capture=1 inplace=1 fault=0 cycles=8594 reads=5760 writes=3
+PORT case=18 port=0 reads=2880 writes=1
+PORT case=18 port=1 reads=2880 writes=1
+PORT case=18 port=2 reads=1280 writes=1
+PROFILE case=18 ports=3 rows=19 capture=1 inplace=0 fault=0 cycles=4402 reads=7040 writes=3
+PORT case=19 port=0 reads=2880 writes=0
+PORT case=19 port=1 reads=2880 writes=0
+PORT case=19 port=2 reads=1280 writes=0
+PROFILE case=19 ports=3 rows=19 capture=0 inplace=0 fault=0 cycles=4361 reads=7040 writes=0
+PORT case=20 port=0 reads=6400 writes=3
+PORT case=20 port=1 reads=0 writes=0
+PORT case=20 port=2 reads=0 writes=0
+PROFILE case=20 ports=3 rows=19 capture=1 inplace=1 fault=0 cycles=9569 reads=6400 writes=3
+PORT case=21 port=0 reads=2880 writes=1
+PORT case=21 port=1 reads=2880 writes=1
+PORT case=21 port=2 reads=3200 writes=2
+PROFILE case=21 ports=3 rows=25 capture=1 inplace=0 fault=0 cycles=4694 reads=8960 writes=4
+PORT case=22 port=0 reads=2880 writes=0
+PORT case=22 port=1 reads=2880 writes=0
+PORT case=22 port=2 reads=3200 writes=0
+PROFILE case=22 ports=3 rows=25 capture=0 inplace=0 fault=0 cycles=4677 reads=8960 writes=0
+PORT case=23 port=0 reads=8320 writes=4
+PORT case=23 port=1 reads=0 writes=0
+PORT case=23 port=2 reads=0 writes=0
+PROFILE case=23 ports=3 rows=25 capture=1 inplace=1 fault=0 cycles=12601 reads=8320 writes=4
+PORT case=24 port=0 reads=5440 writes=2
+PORT case=24 port=1 reads=2880 writes=1
+PORT case=24 port=2 reads=3200 writes=2
+PROFILE case=24 ports=3 rows=33 capture=1 inplace=0 fault=0 cycles=8202 reads=11520 writes=5
+PORT case=25 port=0 reads=5440 writes=0
+PORT case=25 port=1 reads=2880 writes=0
+PORT case=25 port=2 reads=3200 writes=0
+PROFILE case=25 ports=3 rows=33 capture=0 inplace=0 fault=0 cycles=7975 reads=11520 writes=0
+PORT case=26 port=0 reads=10880 writes=5
+PORT case=26 port=1 reads=0 writes=0
+PORT case=26 port=2 reads=0 writes=0
+PROFILE case=26 ports=3 rows=33 capture=1 inplace=1 fault=0 cycles=16262 reads=10880 writes=5
+PORT case=27 port=0 reads=15680 writes=6
+PORT case=27 port=1 reads=13120 writes=5
+PORT case=27 port=2 reads=13120 writes=5
+PROFILE case=27 ports=3 rows=128 capture=1 inplace=0 fault=0 cycles=23456 reads=41920 writes=16
+PORT case=28 port=0 reads=15680 writes=0
+PORT case=28 port=1 reads=13120 writes=0
+PORT case=28 port=2 reads=13120 writes=0
+PROFILE case=28 ports=3 rows=128 capture=0 inplace=0 fault=0 cycles=23304 reads=41920 writes=0
+PORT case=29 port=0 reads=28480 writes=11
+PORT case=29 port=1 reads=28480 writes=11
+PORT case=29 port=2 reads=25920 writes=10
+PROFILE case=29 ports=3 rows=256 capture=1 inplace=0 fault=0 cycles=42562 reads=82880 writes=32
+PORT case=30 port=0 reads=28480 writes=0
+PORT case=30 port=1 reads=28480 writes=0
+PORT case=30 port=2 reads=25920 writes=0
+PROFILE case=30 ports=3 rows=256 capture=0 inplace=0 fault=0 cycles=42825 reads=82880 writes=0
+PORT case=31 port=0 reads=5440 writes=2
+PORT case=31 port=1 reads=2880 writes=1
+PORT case=31 port=2 reads=3200 writes=2
+PROFILE case=31 ports=3 rows=33 capture=1 inplace=0 fault=0 cycles=8047 reads=11520 writes=5
+PORT case=32 port=0 reads=5440 writes=2
+PORT case=32 port=1 reads=2880 writes=1
+PORT case=32 port=2 reads=3200 writes=2
+PROFILE case=32 ports=3 rows=33 capture=1 inplace=0 fault=1 cycles=8137 reads=11520 writes=5
+PORT case=33 port=0 reads=5440 writes=2
+PORT case=33 port=1 reads=2880 writes=1
+PORT case=33 port=2 reads=3200 writes=2
+PROFILE case=33 ports=3 rows=33 capture=1 inplace=0 fault=2 cycles=8218 reads=11520 writes=5
+PORT case=34 port=0 reads=5440 writes=2
+PORT case=34 port=1 reads=2880 writes=1
+PORT case=34 port=2 reads=3200 writes=2
+PROFILE case=34 ports=3 rows=33 capture=1 inplace=0 fault=3 cycles=8167 reads=11520 writes=5
+PORT case=35 port=0 reads=2880 writes=1
+PORT case=35 port=1 reads=2880 writes=1
+PORT case=35 port=2 reads=640 writes=1
+PROFILE case=35 ports=3 rows=17 capture=1 inplace=0 fault=0 cycles=4277 reads=6400 writes=3
+PORT case=36 port=0 reads=2880 writes=1
+PORT case=36 port=1 reads=2880 writes=1
+PORT case=36 port=2 reads=640 writes=1
+PROFILE case=36 ports=3 rows=17 capture=1 inplace=0 fault=0 cycles=4428 reads=6400 writes=3
+PORT case=37 port=0 reads=2880 writes=1
+PORT case=37 port=1 reads=2880 writes=1
+PORT case=37 port=2 reads=640 writes=1
+PROFILE case=37 ports=3 rows=17 capture=1 inplace=0 fault=0 cycles=4297 reads=6400 writes=3
+PORT case=38 port=0 reads=2880 writes=1
+PORT case=38 port=1 reads=2880 writes=1
+PORT case=38 port=2 reads=640 writes=1
+PROFILE case=38 ports=3 rows=17 capture=1 inplace=0 fault=0 cycles=4359 reads=6400 writes=3
+PORT case=39 port=0 reads=2880 writes=1
+PORT case=39 port=1 reads=2880 writes=1
+PORT case=39 port=2 reads=640 writes=1
+PROFILE case=39 ports=3 rows=17 capture=1 inplace=0 fault=0 cycles=4299 reads=6400 writes=3
+PASS: 3 ports, 40 exact wide DMA commands
+$finish called at time : 3342671 ns : File "/home/kyle/fpga_transformer/.cache/performance-head-width-worktree/tests/lm_head_wide_dma_tb.sv" Line 217
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:07 . Memory (MB): peak = 1364.703 ; gain = 0.000 ; free physical = 4543 ; free virtual = 11087
+exit
+INFO: xsimkernel Simulation Memory Usage: 287028 KB (Peak: 339492 KB), Simulation CPU Usage: 7520 ms
+INFO: [Common 17-206] Exiting xsim at Sun Sep 20 03:45:55 2026...
