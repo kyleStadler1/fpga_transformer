@@ -899,3 +899,12 @@ token-choice equivalence, not bit-identical CPU logits. Independent short
 8/32/128 CPU auditing is next. The combined 100 MHz core has measured
 109,441 LUTs, 134 BRAM tiles and 1,043 DSPs (`a7ee2ed`); its full synthesis
 and the isolated DSP projection route remain active.
+
+## Grouped attention reference acceptance complete
+
+The independent short-context audit passes all 27 token choices at contexts
+8/32/128. Together with the accepted long-context audit, all 45 choices at
+8/32/128/512/1024 match CPU and exact-head references. Source and profile
+hashes were verified before archiving. This proves token-choice agreement
+for these workloads, not identical CPU logits. The combined shared-DSP
+100 MHz candidate has finished full synthesis; physical timing remains pending.

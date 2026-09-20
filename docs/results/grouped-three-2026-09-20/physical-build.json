@@ -14,7 +14,7 @@
   "observed_clock_mhz": 100.003,
   "mmio_round_trips": 1024,
   "model_reuse_seconds": 0.071,
-  "board_numerical_acceptance": "head and generation passed; matched physical contexts 8/32/128/512/1024 passed; long CPU audit passed; short CPU audit pending",
+  "board_numerical_acceptance": "head and generation passed; matched physical contexts 8/32/128/512/1024 passed; all 45 independent CPU/exact-head token choices passed",
   "compared_logits": 1667328,
   "generation_scenarios": 5,
   "numerical_errors": 0,
@@ -30,5 +30,15 @@
       "compared_outputs": 18,
       "scope": "CPU and exact-head token choices match; CPU logits are not asserted identical"
     }
+  },
+  "short_context_independent_cpu_audit": {
+    "passed": true,
+    "contexts": [
+      8,
+      32,
+      128
+    ],
+    "compared_outputs": 27,
+    "scope": "Token choices match; CPU logits are not asserted identical"
   }
 }

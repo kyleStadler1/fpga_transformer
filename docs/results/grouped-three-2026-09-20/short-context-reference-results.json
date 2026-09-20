@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "contexts": [
+    8,
+    32,
+    128
+  ],
+  "compared_outputs": 27,
+  "profile_sha256": "20fe8ed990e4f151563fc1491e3e901fa680ad524c4e9771eacbbc0b97b86e15",
+  "adapter_sha256": "002f65e022fdd7346db6f5bdeb161825544b31938eda1892b275e263eef68946",
+  "reference_results_sha256": "8b65bc3d76c35d4972f0dc3708339afb9035060522e10699f442713f1e6dcca3",
+  "scope": "One independent CPU/exact-head audit per distinct context; physical repeats validated before deduplication"
+}
