@@ -622,8 +622,12 @@ performance is established.
 to the projection controller and DMA wrapper. The default two-port split is
 preserved. Behavioral-child scheduling tests pass 302 cases per width,
 including exact row coverage, output-beat boundaries, delayed admission,
-counters, faults, descriptor rejection and reset recovery. Real four-port
-DMA numerical testing and HP2/HP3 ownership integration are next; the current
-accelerator and physical candidates still use two-port projections. This
-is not yet a measured projection performance improvement. See that branch's
+counters, faults, descriptor rejection and reset recovery. Real DMA testing now passes at `a87b0b4`: 182 two-port and 190 four-port
+commands, including checkpoint-derived row sums, BF16 scaling, canaries,
+per-port errors and reset recovery. On 128-row checkpoint-derived BF16-input
+fixtures, the four-port simulation is 1.309–1.341x faster in cycles. These
+independent stalled AXI models do not establish physical DDR throughput.
+HP2/HP3 ownership and full-layer integration are next; the current accelerator
+and physical candidates still use two-port projections. This is not yet a
+measured chatbot performance improvement. See that branch's
 `docs/matvec-four-experiment.md` and source-bound receipts.
