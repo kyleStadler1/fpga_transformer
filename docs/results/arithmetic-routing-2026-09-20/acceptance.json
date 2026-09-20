@@ -49,7 +49,9 @@
     "contexts": [
       8,
       32,
-      128
+      128,
+      512,
+      1024
     ],
     "repeats": 2,
     "matched_baseline_histories": true,
@@ -58,7 +60,7 @@
       "compared_outputs": 27,
       "scope": "Independent CPU transformer plus exact head choices; not physical hidden/logit captures"
     },
-    "long_context_profiles": "running",
+    "long_context_profiles": "passed matched-history performance comparison; independent CPU audit running",
     "scope": "Physical matched context workloads; performance goal remains incomplete"
   }
 }

@@ -4,12 +4,13 @@ Active objective: [PERFORMANCE_GOAL.md](../PERFORMANCE_GOAL.md).
 Development branch: `performance-rc2`. Protected correctness/performance baseline:
 `rc1` / `weighted-v-four-lanes` at `eb18650`. The protected board baseline is
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
-FPGA now runs the timing-passing `6dd836c` candidate from the independent
-`~/bitnet-performance-abi2` installation. MMIO/IRQ/clock smoke, full ABI-2 reload/readback and all 128 physical
-projection fixtures pass, as do layer and full-model generation fixtures.
-Matched contexts 8/32/128 show 30–47% higher decode throughput and 41–49%
-lower first-token time. Independent CPU auditing passes all 27 output choices;
-512/1024 profiles are running. Wider-head implementation remains experimental.
+FPGA now runs the timing-passing three-port head candidate (`ffd201b` hardware,
+`53e021c` board source) from `~/bitnet-performance-head-three`. MMIO/IRQ/clock
+smoke and resident-model reuse pass; numerical and performance acceptance are
+running. The prior accepted arithmetic candidate `6dd836c` remains preserved
+in `~/bitnet-performance-abi2` with completed matched profiles at all five
+contexts. Its short-context CPU audit passes; the long-context CPU audit runs
+on the host independently of board work.
 
 ## First change: fast resident-model startup
 
@@ -353,3 +354,30 @@ queries and 29,121 at four. These costs favor evaluating two-query grouping
 first on KV260; four-query grouping remains a larger-device or further-area-
 optimization option until complete fit is demonstrated. This is an inference
 from standalone area, not a reported full-design implementation failure.
+
+
+## Completed five-context arithmetic baseline and live three-port candidate
+
+The arithmetic candidate's two repeats match RC1 token histories at contexts
+512 and 1024. Decode is 0.78009 and 0.46434 tok/s, speedups of 1.1239x and
+1.0537x; TTFT is 314.064 and 1074.108 seconds, speedups of 1.2948x and 1.1518x.
+The sampled SOM energy/token estimate improves 1.0521x at 512 but worsens
+about 2.5% at 1024 (baseline/candidate ratio 0.9755). These are estimates from
+sampled phase power, not wall-input energy or confidence intervals. Raw data
+and matched comparisons are in results/arithmetic-routing-2026-09-20/.
+Long-context CPU token auditing is still running.
+
+The three-port head completes routed implementation at +0.024 ns setup and
++0.006 ns hold, using 108,904 LUTs, 70,634 registers, 105.5 BRAM tiles and
+215 DSPs. All 66 board build-source hashes match its receipt. It is now active
+on the board: smoke passes, the observed clock is 100.004 MHz, and the existing
+ABI2 model was reused in 0.071 seconds without reload. Physical full-vocabulary
+head, generation and matched-profile acceptance are running; no new throughput
+claim is made yet. Build/activation evidence is archived under
+results/head-three-routing-2026-09-20/.
+
+The four-port column-head candidate runs synthesis separately, using a new
+staged build driver at `performance-head-four` / `9c7b6fd`. The driver rechecks
+source hashes before implementation and does not accept a synthesis-only
+firmware package. The public head verifier now requires explicit expected
+three/four-port traffic (`--head-ports`), while retaining legacy defaults.

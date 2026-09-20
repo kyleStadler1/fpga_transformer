@@ -1,0 +1,24 @@
+{
+  "hardware_source_commit": "ffd201b",
+  "board_source_commit": "53e021c",
+  "routed_passed": true,
+  "setup_slack_ns": 0.024,
+  "hold_slack_ns": 0.006,
+  "clock_mhz": 100,
+  "luts": 108904,
+  "registers": 70634,
+  "bram_tiles": 105.5,
+  "dsps": 215,
+  "matched_board_sources": 66,
+  "deployed": true,
+  "control_smoke": {
+    "passed": true,
+    "mmio_round_trips": 1024,
+    "observed_clock_mhz": 100.004,
+    "uio": "uio4",
+    "capabilities": "0x00007fff"
+  },
+  "model_reused": true,
+  "numerical_acceptance": "running",
+  "matched_performance": "pending"
+}
