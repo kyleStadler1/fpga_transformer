@@ -1,0 +1,1101 @@
+{
+  "scope": "Planned contiguous projection-weight reads, not measured bandwidth; excludes LM-head column strides and KV access patterns",
+  "manifest_sha256": "7bfceff7523f62e9e6b0a0e5a6d0c4ecb8de28575127ae3a42f52f01afa197c7",
+  "image_sha256": "757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e",
+  "generator_sha256": "bfc730678326bc09530fe7f14f5d8b16db0d03f9e7530f84ad93cc9acf720d90",
+  "projection_bytes": 41754624,
+  "cases": [
+    {
+      "name": "model_layers_0_self_attn_q_proj_weight-p2",
+      "tensor": "model.layers.0.self_attn.q_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 655360,
+      "offsets": [
+        656719872,
+        657375232,
+        656719872,
+        656719872
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "79327395c52a2d33c6db54a824319fd7ce20e68d52a44071c8d0072e49a51fd5",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_q_proj_weight-p2.json",
+        "655360",
+        "656719872",
+        "657375232",
+        "656719872",
+        "656719872",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_q_proj_weight-p4",
+      "tensor": "model.layers.0.self_attn.q_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 327680,
+      "offsets": [
+        656719872,
+        657047552,
+        657375232,
+        657702912
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "79327395c52a2d33c6db54a824319fd7ce20e68d52a44071c8d0072e49a51fd5",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_q_proj_weight-p4.json",
+        "327680",
+        "656719872",
+        "657047552",
+        "657375232",
+        "657702912",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_k_proj_weight-p2",
+      "tensor": "model.layers.0.self_attn.k_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 163840,
+      "offsets": [
+        658034688,
+        658198528,
+        658034688,
+        658034688
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "7d2f3ca6467408b668bba06b5cb2912be8b2903adb174daf12cfc08d5c8ec57f",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_k_proj_weight-p2.json",
+        "163840",
+        "658034688",
+        "658198528",
+        "658034688",
+        "658034688",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_k_proj_weight-p4",
+      "tensor": "model.layers.0.self_attn.k_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 81920,
+      "offsets": [
+        658034688,
+        658116608,
+        658198528,
+        658280448
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "7d2f3ca6467408b668bba06b5cb2912be8b2903adb174daf12cfc08d5c8ec57f",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_k_proj_weight-p4.json",
+        "81920",
+        "658034688",
+        "658116608",
+        "658198528",
+        "658280448",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_v_proj_weight-p2",
+      "tensor": "model.layers.0.self_attn.v_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 163840,
+      "offsets": [
+        658366464,
+        658530304,
+        658366464,
+        658366464
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "e7bad5d3e34de1f21b9a231fba93cbf5c244d60fb354834fee88fa2f1a5bfc58",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_v_proj_weight-p2.json",
+        "163840",
+        "658366464",
+        "658530304",
+        "658366464",
+        "658366464",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_v_proj_weight-p4",
+      "tensor": "model.layers.0.self_attn.v_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 81920,
+      "offsets": [
+        658366464,
+        658448384,
+        658530304,
+        658612224
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "e7bad5d3e34de1f21b9a231fba93cbf5c244d60fb354834fee88fa2f1a5bfc58",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_v_proj_weight-p4.json",
+        "81920",
+        "658366464",
+        "658448384",
+        "658530304",
+        "658612224",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_o_proj_weight-p2",
+      "tensor": "model.layers.0.self_attn.o_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 655360,
+      "offsets": [
+        658698240,
+        659353600,
+        658698240,
+        658698240
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "60984a67beef3c4cea04888b13080932c2eff3f55473915e0f480ec931ba6acc",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_o_proj_weight-p2.json",
+        "655360",
+        "658698240",
+        "659353600",
+        "658698240",
+        "658698240",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_self_attn_o_proj_weight-p4",
+      "tensor": "model.layers.0.self_attn.o_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 327680,
+      "offsets": [
+        658698240,
+        659025920,
+        659353600,
+        659681280
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "60984a67beef3c4cea04888b13080932c2eff3f55473915e0f480ec931ba6acc",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_self_attn_o_proj_weight-p4.json",
+        "327680",
+        "658698240",
+        "659025920",
+        "659353600",
+        "659681280",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_mlp_gate_proj_weight-p2",
+      "tensor": "model.layers.0.mlp.gate_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1769472,
+      "offsets": [
+        660013056,
+        661782528,
+        660013056,
+        660013056
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "8ed076f0616bd846b80aa6da312b831880f2cbb567ba981bc21648b2e746f208",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_mlp_gate_proj_weight-p2.json",
+        "1769472",
+        "660013056",
+        "661782528",
+        "660013056",
+        "660013056",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_mlp_gate_proj_weight-p4",
+      "tensor": "model.layers.0.mlp.gate_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 884736,
+      "offsets": [
+        660013056,
+        660897792,
+        661782528,
+        662667264
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "8ed076f0616bd846b80aa6da312b831880f2cbb567ba981bc21648b2e746f208",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_mlp_gate_proj_weight-p4.json",
+        "884736",
+        "660013056",
+        "660897792",
+        "661782528",
+        "662667264",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_mlp_up_proj_weight-p2",
+      "tensor": "model.layers.0.mlp.up_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1769472,
+      "offsets": [
+        663556096,
+        665325568,
+        663556096,
+        663556096
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "6f416206aac69f3bd0d2b6324039950ec3683fd59f90ea01d05d319781a977e3",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_mlp_up_proj_weight-p2.json",
+        "1769472",
+        "663556096",
+        "665325568",
+        "663556096",
+        "663556096",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_mlp_up_proj_weight-p4",
+      "tensor": "model.layers.0.mlp.up_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 884736,
+      "offsets": [
+        663556096,
+        664440832,
+        665325568,
+        666210304
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "6f416206aac69f3bd0d2b6324039950ec3683fd59f90ea01d05d319781a977e3",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_mlp_up_proj_weight-p4.json",
+        "884736",
+        "663556096",
+        "664440832",
+        "665325568",
+        "666210304",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_mlp_down_proj_weight-p2",
+      "tensor": "model.layers.0.mlp.down_proj.weight",
+      "layer": 0,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1781760,
+      "offsets": [
+        667099136,
+        668880896,
+        667099136,
+        667099136
+      ],
+      "total_weight_bytes": 3563520,
+      "tensor_sha256": "9912b9a1999dc92a2eec3876e8fae2aecda3c65916c4618ff551832e971b59e3",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_mlp_down_proj_weight-p2.json",
+        "1781760",
+        "667099136",
+        "668880896",
+        "667099136",
+        "667099136",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_0_mlp_down_proj_weight-p4",
+      "tensor": "model.layers.0.mlp.down_proj.weight",
+      "layer": 0,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 890880,
+      "offsets": [
+        667099136,
+        667990016,
+        668880896,
+        669771776
+      ],
+      "total_weight_bytes": 3563520,
+      "tensor_sha256": "9912b9a1999dc92a2eec3876e8fae2aecda3c65916c4618ff551832e971b59e3",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_0_mlp_down_proj_weight-p4.json",
+        "890880",
+        "667099136",
+        "667990016",
+        "668880896",
+        "669771776",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_q_proj_weight-p2",
+      "tensor": "model.layers.14.self_attn.q_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 655360,
+      "offsets": [
+        852549632,
+        853204992,
+        852549632,
+        852549632
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "d30a54650d9cb242a350c22b1f240d1d334c0a306142ca7c50ebf92a2dba3037",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_q_proj_weight-p2.json",
+        "655360",
+        "852549632",
+        "853204992",
+        "852549632",
+        "852549632",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_q_proj_weight-p4",
+      "tensor": "model.layers.14.self_attn.q_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 327680,
+      "offsets": [
+        852549632,
+        852877312,
+        853204992,
+        853532672
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "d30a54650d9cb242a350c22b1f240d1d334c0a306142ca7c50ebf92a2dba3037",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_q_proj_weight-p4.json",
+        "327680",
+        "852549632",
+        "852877312",
+        "853204992",
+        "853532672",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_k_proj_weight-p2",
+      "tensor": "model.layers.14.self_attn.k_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 163840,
+      "offsets": [
+        853864448,
+        854028288,
+        853864448,
+        853864448
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "2c602dcaa1cdd211f7cc423c54430983c146e9add801eb2f55626cbb5a0caff4",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_k_proj_weight-p2.json",
+        "163840",
+        "853864448",
+        "854028288",
+        "853864448",
+        "853864448",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_k_proj_weight-p4",
+      "tensor": "model.layers.14.self_attn.k_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 81920,
+      "offsets": [
+        853864448,
+        853946368,
+        854028288,
+        854110208
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "2c602dcaa1cdd211f7cc423c54430983c146e9add801eb2f55626cbb5a0caff4",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_k_proj_weight-p4.json",
+        "81920",
+        "853864448",
+        "853946368",
+        "854028288",
+        "854110208",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_v_proj_weight-p2",
+      "tensor": "model.layers.14.self_attn.v_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 163840,
+      "offsets": [
+        854196224,
+        854360064,
+        854196224,
+        854196224
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "8f533b5eb5d71a7354c7131d9f14f68a2f530d540b31859cd058f9e3e6a23ffb",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_v_proj_weight-p2.json",
+        "163840",
+        "854196224",
+        "854360064",
+        "854196224",
+        "854196224",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_v_proj_weight-p4",
+      "tensor": "model.layers.14.self_attn.v_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 81920,
+      "offsets": [
+        854196224,
+        854278144,
+        854360064,
+        854441984
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "8f533b5eb5d71a7354c7131d9f14f68a2f530d540b31859cd058f9e3e6a23ffb",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_v_proj_weight-p4.json",
+        "81920",
+        "854196224",
+        "854278144",
+        "854360064",
+        "854441984",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_o_proj_weight-p2",
+      "tensor": "model.layers.14.self_attn.o_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 655360,
+      "offsets": [
+        854528000,
+        855183360,
+        854528000,
+        854528000
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "985067050c05a582dcc9bdb0436fea77de2cfd5e017cefcc788891d8a3b409ad",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_o_proj_weight-p2.json",
+        "655360",
+        "854528000",
+        "855183360",
+        "854528000",
+        "854528000",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_self_attn_o_proj_weight-p4",
+      "tensor": "model.layers.14.self_attn.o_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 327680,
+      "offsets": [
+        854528000,
+        854855680,
+        855183360,
+        855511040
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "985067050c05a582dcc9bdb0436fea77de2cfd5e017cefcc788891d8a3b409ad",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_self_attn_o_proj_weight-p4.json",
+        "327680",
+        "854528000",
+        "854855680",
+        "855183360",
+        "855511040",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_mlp_gate_proj_weight-p2",
+      "tensor": "model.layers.14.mlp.gate_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1769472,
+      "offsets": [
+        855842816,
+        857612288,
+        855842816,
+        855842816
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "0de85b0a2b64c8289423c31c9c48227f26c3e63528428523a438dccc2058278e",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_mlp_gate_proj_weight-p2.json",
+        "1769472",
+        "855842816",
+        "857612288",
+        "855842816",
+        "855842816",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_mlp_gate_proj_weight-p4",
+      "tensor": "model.layers.14.mlp.gate_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 884736,
+      "offsets": [
+        855842816,
+        856727552,
+        857612288,
+        858497024
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "0de85b0a2b64c8289423c31c9c48227f26c3e63528428523a438dccc2058278e",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_mlp_gate_proj_weight-p4.json",
+        "884736",
+        "855842816",
+        "856727552",
+        "857612288",
+        "858497024",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_mlp_up_proj_weight-p2",
+      "tensor": "model.layers.14.mlp.up_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1769472,
+      "offsets": [
+        859385856,
+        861155328,
+        859385856,
+        859385856
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "c7d9a9a260e9cba4f3ad4eff05f97393270b5f0a5a618f828d705657576ee3c9",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_mlp_up_proj_weight-p2.json",
+        "1769472",
+        "859385856",
+        "861155328",
+        "859385856",
+        "859385856",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_mlp_up_proj_weight-p4",
+      "tensor": "model.layers.14.mlp.up_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 884736,
+      "offsets": [
+        859385856,
+        860270592,
+        861155328,
+        862040064
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "c7d9a9a260e9cba4f3ad4eff05f97393270b5f0a5a618f828d705657576ee3c9",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_mlp_up_proj_weight-p4.json",
+        "884736",
+        "859385856",
+        "860270592",
+        "861155328",
+        "862040064",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_mlp_down_proj_weight-p2",
+      "tensor": "model.layers.14.mlp.down_proj.weight",
+      "layer": 14,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1781760,
+      "offsets": [
+        862928896,
+        864710656,
+        862928896,
+        862928896
+      ],
+      "total_weight_bytes": 3563520,
+      "tensor_sha256": "1ac063c8565e592f573e87b2bac0b18f723787fcccae89173a46329a5f8076a1",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_mlp_down_proj_weight-p2.json",
+        "1781760",
+        "862928896",
+        "864710656",
+        "862928896",
+        "862928896",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_14_mlp_down_proj_weight-p4",
+      "tensor": "model.layers.14.mlp.down_proj.weight",
+      "layer": 14,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 890880,
+      "offsets": [
+        862928896,
+        863819776,
+        864710656,
+        865601536
+      ],
+      "total_weight_bytes": 3563520,
+      "tensor_sha256": "1ac063c8565e592f573e87b2bac0b18f723787fcccae89173a46329a5f8076a1",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_14_mlp_down_proj_weight-p4.json",
+        "890880",
+        "862928896",
+        "863819776",
+        "864710656",
+        "865601536",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_q_proj_weight-p2",
+      "tensor": "model.layers.29.self_attn.q_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 655360,
+      "offsets": [
+        1062367232,
+        1063022592,
+        1062367232,
+        1062367232
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "7ce2a75fe0a3736c9b7f310456abcd42885e4bf10d26bb5936c78da4c539a341",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_q_proj_weight-p2.json",
+        "655360",
+        "1062367232",
+        "1063022592",
+        "1062367232",
+        "1062367232",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_q_proj_weight-p4",
+      "tensor": "model.layers.29.self_attn.q_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 327680,
+      "offsets": [
+        1062367232,
+        1062694912,
+        1063022592,
+        1063350272
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "7ce2a75fe0a3736c9b7f310456abcd42885e4bf10d26bb5936c78da4c539a341",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_q_proj_weight-p4.json",
+        "327680",
+        "1062367232",
+        "1062694912",
+        "1063022592",
+        "1063350272",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_k_proj_weight-p2",
+      "tensor": "model.layers.29.self_attn.k_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 163840,
+      "offsets": [
+        1063682048,
+        1063845888,
+        1063682048,
+        1063682048
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "da4fc91f3ca80ae915e5061f97a1f4098ba0a6954594a778308e80d19fb70940",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_k_proj_weight-p2.json",
+        "163840",
+        "1063682048",
+        "1063845888",
+        "1063682048",
+        "1063682048",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_k_proj_weight-p4",
+      "tensor": "model.layers.29.self_attn.k_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 81920,
+      "offsets": [
+        1063682048,
+        1063763968,
+        1063845888,
+        1063927808
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "da4fc91f3ca80ae915e5061f97a1f4098ba0a6954594a778308e80d19fb70940",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_k_proj_weight-p4.json",
+        "81920",
+        "1063682048",
+        "1063763968",
+        "1063845888",
+        "1063927808",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_v_proj_weight-p2",
+      "tensor": "model.layers.29.self_attn.v_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 163840,
+      "offsets": [
+        1064013824,
+        1064177664,
+        1064013824,
+        1064013824
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "4cba8ed0310d4535487ab3f6027391952f6154b6e49513ef7bf9b4258ef56757",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_v_proj_weight-p2.json",
+        "163840",
+        "1064013824",
+        "1064177664",
+        "1064013824",
+        "1064013824",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_v_proj_weight-p4",
+      "tensor": "model.layers.29.self_attn.v_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 81920,
+      "offsets": [
+        1064013824,
+        1064095744,
+        1064177664,
+        1064259584
+      ],
+      "total_weight_bytes": 327680,
+      "tensor_sha256": "4cba8ed0310d4535487ab3f6027391952f6154b6e49513ef7bf9b4258ef56757",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_v_proj_weight-p4.json",
+        "81920",
+        "1064013824",
+        "1064095744",
+        "1064177664",
+        "1064259584",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_o_proj_weight-p2",
+      "tensor": "model.layers.29.self_attn.o_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 655360,
+      "offsets": [
+        1064345600,
+        1065000960,
+        1064345600,
+        1064345600
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "50d5e9bbcbda2d63edb3e1f16c8fcefeca9fd4798fa2504c449152bfda5b1b40",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_o_proj_weight-p2.json",
+        "655360",
+        "1064345600",
+        "1065000960",
+        "1064345600",
+        "1064345600",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_self_attn_o_proj_weight-p4",
+      "tensor": "model.layers.29.self_attn.o_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 327680,
+      "offsets": [
+        1064345600,
+        1064673280,
+        1065000960,
+        1065328640
+      ],
+      "total_weight_bytes": 1310720,
+      "tensor_sha256": "50d5e9bbcbda2d63edb3e1f16c8fcefeca9fd4798fa2504c449152bfda5b1b40",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_self_attn_o_proj_weight-p4.json",
+        "327680",
+        "1064345600",
+        "1064673280",
+        "1065000960",
+        "1065328640",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_mlp_gate_proj_weight-p2",
+      "tensor": "model.layers.29.mlp.gate_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1769472,
+      "offsets": [
+        1065660416,
+        1067429888,
+        1065660416,
+        1065660416
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "5eb950efd6b1bb95f052204d42793619113a7920006b7cde07dd2e41ce634d70",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_mlp_gate_proj_weight-p2.json",
+        "1769472",
+        "1065660416",
+        "1067429888",
+        "1065660416",
+        "1065660416",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_mlp_gate_proj_weight-p4",
+      "tensor": "model.layers.29.mlp.gate_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 884736,
+      "offsets": [
+        1065660416,
+        1066545152,
+        1067429888,
+        1068314624
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "5eb950efd6b1bb95f052204d42793619113a7920006b7cde07dd2e41ce634d70",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_mlp_gate_proj_weight-p4.json",
+        "884736",
+        "1065660416",
+        "1066545152",
+        "1067429888",
+        "1068314624",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_mlp_up_proj_weight-p2",
+      "tensor": "model.layers.29.mlp.up_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1769472,
+      "offsets": [
+        1069203456,
+        1070972928,
+        1069203456,
+        1069203456
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "3ffe898e4cb5dcf10572f42f23e0119ea61485bb0a3f402839fa731ee07e5253",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_mlp_up_proj_weight-p2.json",
+        "1769472",
+        "1069203456",
+        "1070972928",
+        "1069203456",
+        "1069203456",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_mlp_up_proj_weight-p4",
+      "tensor": "model.layers.29.mlp.up_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 884736,
+      "offsets": [
+        1069203456,
+        1070088192,
+        1070972928,
+        1071857664
+      ],
+      "total_weight_bytes": 3538944,
+      "tensor_sha256": "3ffe898e4cb5dcf10572f42f23e0119ea61485bb0a3f402839fa731ee07e5253",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_mlp_up_proj_weight-p4.json",
+        "884736",
+        "1069203456",
+        "1070088192",
+        "1070972928",
+        "1071857664",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_mlp_down_proj_weight-p2",
+      "tensor": "model.layers.29.mlp.down_proj.weight",
+      "layer": 29,
+      "primary_mask": 3,
+      "parallel_ports": 2,
+      "bytes_per_port": 1781760,
+      "offsets": [
+        1072746496,
+        1074528256,
+        1072746496,
+        1072746496
+      ],
+      "total_weight_bytes": 3563520,
+      "tensor_sha256": "fb836d10a7013cbe161d7639a4a09df064627559ba0b4272ac10df19fd8b7a61",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_mlp_down_proj_weight-p2.json",
+        "1781760",
+        "1072746496",
+        "1074528256",
+        "1072746496",
+        "1072746496",
+        "3"
+      ]
+    },
+    {
+      "name": "model_layers_29_mlp_down_proj_weight-p4",
+      "tensor": "model.layers.29.mlp.down_proj.weight",
+      "layer": 29,
+      "primary_mask": 15,
+      "parallel_ports": 4,
+      "bytes_per_port": 890880,
+      "offsets": [
+        1072746496,
+        1073637376,
+        1074528256,
+        1075419136
+      ],
+      "total_weight_bytes": 3563520,
+      "tensor_sha256": "fb836d10a7013cbe161d7639a4a09df064627559ba0b4272ac10df19fd8b7a61",
+      "argv": [
+        "./ps/read_probe_bench",
+        "model_layers_29_mlp_down_proj_weight-p4.json",
+        "890880",
+        "1072746496",
+        "1073637376",
+        "1074528256",
+        "1075419136",
+        "3"
+      ]
+    }
+  ]
+}

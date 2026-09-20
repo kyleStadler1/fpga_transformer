@@ -1,0 +1,12 @@
+{
+  "scope": "Planned contiguous projection-weight reads, not measured bandwidth; excludes LM-head column strides and KV access patterns",
+  "manifest_sha256": "7bfceff7523f62e9e6b0a0e5a6d0c4ecb8de28575127ae3a42f52f01afa197c7",
+  "image_sha256": "757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e",
+  "generator_sha256": "bfc730678326bc09530fe7f14f5d8b16db0d03f9e7530f84ad93cc9acf720d90",
+  "projection_bytes": 417546240,
+  "full_cases": 420,
+  "quick_cases": 42,
+  "full_plan_sha256": "35e987bd783f4164f2fc38814818612d648114e1e74de02178dbed2f577c05ce",
+  "quick_plan_sha256": "a622ae55b8c9558c850383c2e43aff3ec1d93db3a2da027f102199b34f89d046",
+  "planner_tests_passed": 5
+}

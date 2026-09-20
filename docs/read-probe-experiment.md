@@ -119,3 +119,18 @@ Six synthetic receipt tests pass (valid receipt, source/artifact tampering,
 missing artifact, negative timing and input mismatch). An actual package
 attempt correctly refuses the currently incomplete build. No firmware package
 or board bandwidth result has been produced yet.
+
+`tools.read_probe_cases MANIFEST --output PLAN [--layers 0 14 29]` derives
+exact contiguous row partitions for both two and four projection ports.
+The production manifest yields 420 cases over 210 matrices and 417,546,240
+weight bytes per decoder pass. A first/middle/last-layer plan has 42 cases.
+The planner validates ABI, row stride, byte counts, bounds and partitionability;
+five tests cover partition coverage and invalid layouts/layer selections.
+The quick plan and full-plan hashes are archived as plans, not measurements.
+
+Each case identifies `primary_mask`, the mask that matches the intended
+partition count. Other masks emitted by the host runner are diagnostics;
+do not treat them as equivalent two-/four-port model workloads. These cases
+cover projections only. LM-head column-stride and KV access patterns still
+need separate representative measurements before a whole-model DDR ceiling
+can be claimed.
