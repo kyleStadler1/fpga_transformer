@@ -4,11 +4,13 @@ Active objective: [PERFORMANCE_GOAL.md](../PERFORMANCE_GOAL.md).
 Development branch: `performance-rc2`. Protected correctness/performance baseline:
 `rc1` / `weighted-v-four-lanes` at `eb18650`. The protected board baseline is
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
-FPGA now runs the timing-passing four-port column-head candidate (`703c132`
-source) from `~/bitnet-performance-head-four`. MMIO/IRQ/clock and resident
-model reuse, full-model generation and matched short-context performance pass.
-Independent CPU auditing passes all 27 token choices at contexts 8/32/128;
-512/1024 profiling is running.
+FPGA runs the combined three-port column-head/two-query attention candidate
+(`fc38b17` hardware source) from `~/bitnet-performance-grouped-three`. All 71
+hardware source hashes match; MMIO/IRQ, measured 100.003 MHz clock and model
+reuse pass. Numerical acceptance and matched performance tests are running.
+The four-port head candidate remains preserved in `~/bitnet-performance-head-four`:
+all five context profiles pass, with 27 independently checked short-context
+CPU token choices. Its long-context CPU audit is running.
 The accepted three-port DSP candidate remains preserved in
 `~/bitnet-performance-head-three`, with passing head/generation fixtures,
 matched contexts 8/32/128 and 27 independent CPU token checks. The earlier
@@ -660,3 +662,21 @@ it as a correctness reference/larger-device option; sharing/compacting storage
 is required. `performance-quant-rom` (`b1a97a5`) separates the 128-entry floor
 bank from a 16K coefficient ROM without changing its table or latency. It
 passes 2,319,576 element cases and 54 vector cases; its BRAM estimate is running.
+
+## Four-port head long-context measurements
+
+Matched physical histories, clock and error checks pass at 512/1024, with two
+repeats each. Decode averages 0.853022 and 0.489249 tok/s; TTFT averages
+313.957 and 1074.011 seconds. Decode improves 1.229x/1.110x versus RC1 and
+1.093x/1.054x versus the arithmetic candidate. Prefill is effectively unchanged
+from the arithmetic candidate. Sampled decode SOM energy/token also improves
+in those comparisons; this is not wall power or a sustainable DDR ceiling.
+Independent long-context CPU auditing is running. The completed raw profiles
+and comparisons are archived under `results/head-four-routing-2026-09-20/`.
+
+`performance-shared-quant` at `d1faf69` adds external-activation DMA mode; both
+it and the original mode pass 113 commands. The shared quantizer/broadcast
+passes 54 vector cases plus cancellation/reset tests but is not yet connected
+to parallel DMA ownership. The compact-ROM path separately passes complete
+four-port DMA and layer validation (`110f0d5`) with 30 BRAM tiles saved in the
+standalone four-port synthesis. Shared preparation integration remains next.

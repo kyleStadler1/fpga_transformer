@@ -39,7 +39,15 @@
       ],
       "scope": "CPU and exact-head token choices match PL; logits are not asserted identical"
     },
-    "long_context_profiles": "running"
+    "long_context_profiles": {
+      "passed": true,
+      "contexts": [
+        512,
+        1024
+      ],
+      "repeats": 2,
+      "independent_cpu_audit": "running"
+    }
   },
   "head_validation": {
     "passed": true,
