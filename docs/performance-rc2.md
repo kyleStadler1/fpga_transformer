@@ -5,12 +5,12 @@ Development branch: `performance-rc2`. Protected correctness/performance baselin
 `rc1` / `weighted-v-four-lanes` at `eb18650`. The protected board baseline is
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
 FPGA now runs the timing-passing three-port head candidate (`ffd201b` hardware,
-`53e021c` board source) from `~/bitnet-performance-head-three`. MMIO/IRQ/clock
+`fb90572` board source) from `~/bitnet-performance-head-three`. MMIO/IRQ/clock
 smoke and resident-model reuse pass; numerical and performance acceptance are
 running. The prior accepted arithmetic candidate `6dd836c` remains preserved
 in `~/bitnet-performance-abi2` with completed matched profiles at all five
-contexts. Its short-context CPU audit passes; the long-context CPU audit runs
-on the host independently of board work.
+contexts. Its independent CPU token audits pass at all five contexts (27 short-context
+and 18 long-context choices).
 
 ## First change: fast resident-model startup
 
@@ -367,7 +367,9 @@ The sampled SOM energy/token estimate improves 1.0521x at 512 but worsens
 about 2.5% at 1024 (baseline/candidate ratio 0.9755). These are estimates from
 sampled phase power, not wall-input energy or confidence intervals. Raw data
 and matched comparisons are in results/arithmetic-routing-2026-09-20/.
-Long-context CPU token auditing is still running.
+Long-context CPU token auditing passes all 18 choices at contexts 512 and
+1024. CPU and exact-head logits differ in some entries; the audited token
+choices all match the physical profile.
 
 The three-port head completes routed implementation at +0.024 ns setup and
 +0.006 ns hold, using 108,904 LUTs, 70,634 registers, 105.5 BRAM tiles and
@@ -378,8 +380,26 @@ head, generation and matched-profile acceptance are running; no new throughput
 claim is made yet. Build/activation evidence is archived under
 results/head-three-routing-2026-09-20/.
 
-The four-port column-head candidate runs synthesis separately, using a new
+The four-port column-head candidate passed synthesis and is now in placement
+and routing, using a new
 staged build driver at `performance-head-four` / `9c7b6fd`. The driver rechecks
 source hashes before implementation and does not accept a synthesis-only
 firmware package. The public head verifier now requires explicit expected
 three/four-port traffic (`--head-ports`), while retaining legacy defaults.
+
+## Native head acceptance correction
+
+The first three-port physical run compared 1,667,328 logits across 13 fixtures,
+and all capture files matched exactly. It nevertheless failed acceptance: the
+native C benchmark still required two hidden-vector loads, while the firmware
+correctly reported three (41,042,880 total read beats). Each of the 26 capture
+and no-capture runs recorded that traffic-check failure. The failed receipt is
+preserved in results/head-three-routing-2026-09-20/head-before-native-port-fix.json.
+
+Commit `d75f0d5` passes `--head-ports` through the Python launcher to the native
+checker, retains strict expected traffic and capability checks, and preserves
+the legacy one/two-port default. Six host tests pass, including launcher/native
+argument coverage for three/four ports; native compilation passes with warnings
+as errors. The board uses runtime source `fb90572`, with unchanged hardware.
+Full physical acceptance is rerunning; generation and matched context profiles
+run only after head acceptance succeeds. No failed result was converted to a pass.

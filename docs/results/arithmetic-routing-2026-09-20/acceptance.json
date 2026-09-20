@@ -60,7 +60,19 @@
       "compared_outputs": 27,
       "scope": "Independent CPU transformer plus exact head choices; not physical hidden/logit captures"
     },
-    "long_context_profiles": "passed matched-history performance comparison; independent CPU audit running",
-    "scope": "Physical matched context workloads; performance goal remains incomplete"
+    "long_context_profiles": "passed matched-history performance comparison and independent CPU token audit",
+    "scope": "Physical matched context workloads; performance goal remains incomplete",
+    "independent_long_context_cpu_audit": {
+      "passed": true,
+      "contexts": [
+        512,
+        1024
+      ],
+      "compared_outputs": 18,
+      "profile_sha256": "5fcb6a1723da7608cbe24cdf87700b7f4cb003eb0720e76c40a7b52111519aa7",
+      "adapter_sha256": "002f65e022fdd7346db6f5bdeb161825544b31938eda1892b275e263eef68946",
+      "reference_results_sha256": "bfb1907865771457ffe5dad76abd0659753665208c09e04f4c8a2e5bd3ac496a",
+      "scope": "One independent CPU/exact-head audit per distinct context; physical repeats validated before deduplication"
+    }
   }
 }
