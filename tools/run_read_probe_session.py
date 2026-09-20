@@ -25,6 +25,7 @@ def main():
     parser.add_argument('--model-manifest',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--smoke',action='store_true')
+    parser.add_argument('--application',choices=['bitnet-read-probe','bitnet-read-probe-b64'],default='bitnet-read-probe-b64')
     args=parser.parse_args()
     if os.geteuid()!=0: raise SystemExit('Run as root on the board')
     if args.output.exists(): raise SystemExit('Results directory exists; inspect the previous session')
@@ -36,9 +37,10 @@ def main():
     old=json.loads((args.restore_package/'manifest.json').read_text())
     old_installed=Path('/lib/firmware/xilinx/bitnet-control')
     verify_package(old_installed,old)
-    firmware=ROOT/'build/firmware/bitnet-read-probe-b64'
+    firmware=ROOT/'build/firmware'/args.application
     new=json.loads((firmware/'manifest.json').read_text());verify_package(firmware,new)
-    installed=Path('/lib/firmware/xilinx/bitnet-read-probe-b64')
+    if new['application']!=args.application: raise ValueError('Probe application mismatch')
+    installed=Path('/lib/firmware/xilinx')/args.application
     if installed.exists(): verify_package(installed,new)
     else:
         installed.mkdir()
@@ -54,7 +56,7 @@ def main():
     try:
         changed=True
         checked(['xmutil','unloadapp'])
-        checked(['xmutil','loadapp','bitnet-read-probe-b64'])
+        checked(['xmutil','loadapp',args.application])
         for case in plan['cases'][:1] if args.smoke else plan['cases']:
             name=case['name']
             if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' for c in name):
