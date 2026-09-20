@@ -17,3 +17,11 @@ Sixteen host analysis/planning/receipt tests pass. Summary CLI accepts explicit
 The package uses distinct application name bitnet-read-probe-b64 to preserve
 the accepted 16-beat probe and chatbot packages. Physical synthesis/routing,
 board measurement and comparison remain pending. No chatbot RTL was changed.
+
+Host sources, the session runner and both identical comparison plans are staged
+on Kria in `/home/ubuntu/bitnet-performance-ddr-burst64`. All eleven file
+hashes match; native `make -C ps read_probe_bench` passes with warnings as
+errors. Firmware remains unchanged. After physical acceptance, add the
+source-verified firmware package and create the complete `sources.json`
+manifest before invoking the session runner. Host staging alone does not
+authorize a measurement result.
