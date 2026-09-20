@@ -50,3 +50,12 @@ synthesis checkpoint using `scripts/route_projection_checkpoint.tcl`. This
 checks whether DSP reduction timing is a bottleneck before full-chip routing.
 The checkpoint, synthesis-input receipt and route script hashes were captured
 before launch. Full-accelerator timing remains a separate required gate.
+
+## Isolated physical timing rejected
+
+Source-verified 100 MHz routing fails setup with WNS -20.767 ns; hold
+passes at +0.010 ns. The worst path runs from the radix-3 decoder ROM
+to the first group-sum register through 30 DSP ALUs (30.428 ns data delay).
+Forcing DSP use saved LUTs but synthesized an unacceptable combinational
+cascade. Pipeline the reduction before full-accelerator implementation.
+No firmware from this experiment is accepted or deployed.
