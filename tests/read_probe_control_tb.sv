@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-module read_probe_control_tb;
+module read_probe_control_tb #(parameter WRAPPER=0);
     localparam PORTS=4;
     import bitnet_board_pkg::*;
     logic clk=0; always #5 clk=~clk;
@@ -45,7 +45,196 @@ module read_probe_control_tb;
     logic [1:0] s_axi_rresp;
     logic s_axi_rvalid;
     logic s_axi_rready;
-    read_probe_control dut(.*);
+    if(WRAPPER) begin : flattened
+        wire [3:0] write_awvalid,write_wvalid;
+        read_probe_wrapper dut(
+            .clk(clk),
+            .resetn(resetn),
+            .s_axi_awaddr(s_axi_awaddr),
+            .s_axi_awprot(s_axi_awprot),
+            .s_axi_awvalid(s_axi_awvalid),
+            .s_axi_awready(s_axi_awready),
+            .s_axi_wdata(s_axi_wdata),
+            .s_axi_wstrb(s_axi_wstrb),
+            .s_axi_wvalid(s_axi_wvalid),
+            .s_axi_wready(s_axi_wready),
+            .s_axi_bresp(s_axi_bresp),
+            .s_axi_bvalid(s_axi_bvalid),
+            .s_axi_bready(s_axi_bready),
+            .s_axi_araddr(s_axi_araddr),
+            .s_axi_arprot(s_axi_arprot),
+            .s_axi_arvalid(s_axi_arvalid),
+            .s_axi_arready(s_axi_arready),
+            .s_axi_rdata(s_axi_rdata),
+            .s_axi_rresp(s_axi_rresp),
+            .s_axi_rvalid(s_axi_rvalid),
+            .s_axi_rready(s_axi_rready),
+            .irq(),
+            .m_axi_araddr(m_axi_araddr[0]),
+            .m_axi_arlen(m_axi_arlen[0]),
+            .m_axi_arsize(m_axi_arsize[0]),
+            .m_axi_arburst(m_axi_arburst[0]),
+            .m_axi_arid(m_axi_arid[0]),
+            .m_axi_arcache(m_axi_arcache[0]),
+            .m_axi_arprot(m_axi_arprot[0]),
+            .m_axi_arlock(m_axi_arlock[0]),
+            .m_axi_arqos(m_axi_arqos[0]),
+            .m_axi_arvalid(m_axi_arvalid[0]),
+            .m_axi_arready(m_axi_arready[0]),
+            .m_axi_rdata(m_axi_rdata[0]),
+            .m_axi_rresp(m_axi_rresp[0]),
+            .m_axi_rid(m_axi_rid[0]),
+            .m_axi_rlast(m_axi_rlast[0]),
+            .m_axi_rvalid(m_axi_rvalid[0]),
+            .m_axi_rready(m_axi_rready[0]),
+            .m_axi_awaddr(),
+            .m_axi_awlen(),
+            .m_axi_awsize(),
+            .m_axi_awburst(),
+            .m_axi_awid(),
+            .m_axi_awcache(),
+            .m_axi_awprot(),
+            .m_axi_awlock(),
+            .m_axi_awqos(),
+            .m_axi_awvalid(write_awvalid[0]),
+            .m_axi_awready('0),
+            .m_axi_wdata(),
+            .m_axi_wstrb(),
+            .m_axi_wlast(),
+            .m_axi_wvalid(write_wvalid[0]),
+            .m_axi_wready('0),
+            .m_axi_bresp('0),
+            .m_axi_bid('0),
+            .m_axi_bvalid('0),
+            .m_axi_bready(),
+            .mvm_axi_araddr(m_axi_araddr[1]),
+            .mvm_axi_arlen(m_axi_arlen[1]),
+            .mvm_axi_arsize(m_axi_arsize[1]),
+            .mvm_axi_arburst(m_axi_arburst[1]),
+            .mvm_axi_arid(m_axi_arid[1]),
+            .mvm_axi_arcache(m_axi_arcache[1]),
+            .mvm_axi_arprot(m_axi_arprot[1]),
+            .mvm_axi_arlock(m_axi_arlock[1]),
+            .mvm_axi_arqos(m_axi_arqos[1]),
+            .mvm_axi_arvalid(m_axi_arvalid[1]),
+            .mvm_axi_arready(m_axi_arready[1]),
+            .mvm_axi_rdata(m_axi_rdata[1]),
+            .mvm_axi_rresp(m_axi_rresp[1]),
+            .mvm_axi_rid(m_axi_rid[1]),
+            .mvm_axi_rlast(m_axi_rlast[1]),
+            .mvm_axi_rvalid(m_axi_rvalid[1]),
+            .mvm_axi_rready(m_axi_rready[1]),
+            .mvm_axi_awaddr(),
+            .mvm_axi_awlen(),
+            .mvm_axi_awsize(),
+            .mvm_axi_awburst(),
+            .mvm_axi_awid(),
+            .mvm_axi_awcache(),
+            .mvm_axi_awprot(),
+            .mvm_axi_awlock(),
+            .mvm_axi_awqos(),
+            .mvm_axi_awvalid(write_awvalid[1]),
+            .mvm_axi_awready('0),
+            .mvm_axi_wdata(),
+            .mvm_axi_wstrb(),
+            .mvm_axi_wlast(),
+            .mvm_axi_wvalid(write_wvalid[1]),
+            .mvm_axi_wready('0),
+            .mvm_axi_bresp('0),
+            .mvm_axi_bid('0),
+            .mvm_axi_bvalid('0),
+            .mvm_axi_bready(),
+            .vec_axi_araddr(m_axi_araddr[2]),
+            .vec_axi_arlen(m_axi_arlen[2]),
+            .vec_axi_arsize(m_axi_arsize[2]),
+            .vec_axi_arburst(m_axi_arburst[2]),
+            .vec_axi_arid(m_axi_arid[2]),
+            .vec_axi_arcache(m_axi_arcache[2]),
+            .vec_axi_arprot(m_axi_arprot[2]),
+            .vec_axi_arlock(m_axi_arlock[2]),
+            .vec_axi_arqos(m_axi_arqos[2]),
+            .vec_axi_arvalid(m_axi_arvalid[2]),
+            .vec_axi_arready(m_axi_arready[2]),
+            .vec_axi_rdata(m_axi_rdata[2]),
+            .vec_axi_rresp(m_axi_rresp[2]),
+            .vec_axi_rid(m_axi_rid[2]),
+            .vec_axi_rlast(m_axi_rlast[2]),
+            .vec_axi_rvalid(m_axi_rvalid[2]),
+            .vec_axi_rready(m_axi_rready[2]),
+            .vec_axi_awaddr(),
+            .vec_axi_awlen(),
+            .vec_axi_awsize(),
+            .vec_axi_awburst(),
+            .vec_axi_awid(),
+            .vec_axi_awcache(),
+            .vec_axi_awprot(),
+            .vec_axi_awlock(),
+            .vec_axi_awqos(),
+            .vec_axi_awvalid(write_awvalid[2]),
+            .vec_axi_awready('0),
+            .vec_axi_wdata(),
+            .vec_axi_wstrb(),
+            .vec_axi_wlast(),
+            .vec_axi_wvalid(write_wvalid[2]),
+            .vec_axi_wready('0),
+            .vec_axi_bresp('0),
+            .vec_axi_bid('0),
+            .vec_axi_bvalid('0),
+            .vec_axi_bready(),
+            .attn_axi_araddr(m_axi_araddr[3]),
+            .attn_axi_arlen(m_axi_arlen[3]),
+            .attn_axi_arsize(m_axi_arsize[3]),
+            .attn_axi_arburst(m_axi_arburst[3]),
+            .attn_axi_arid(m_axi_arid[3]),
+            .attn_axi_arcache(m_axi_arcache[3]),
+            .attn_axi_arprot(m_axi_arprot[3]),
+            .attn_axi_arlock(m_axi_arlock[3]),
+            .attn_axi_arqos(m_axi_arqos[3]),
+            .attn_axi_arvalid(m_axi_arvalid[3]),
+            .attn_axi_arready(m_axi_arready[3]),
+            .attn_axi_rdata(m_axi_rdata[3]),
+            .attn_axi_rresp(m_axi_rresp[3]),
+            .attn_axi_rid(m_axi_rid[3]),
+            .attn_axi_rlast(m_axi_rlast[3]),
+            .attn_axi_rvalid(m_axi_rvalid[3]),
+            .attn_axi_rready(m_axi_rready[3]),
+            .attn_axi_awaddr(),
+            .attn_axi_awlen(),
+            .attn_axi_awsize(),
+            .attn_axi_awburst(),
+            .attn_axi_awid(),
+            .attn_axi_awcache(),
+            .attn_axi_awprot(),
+            .attn_axi_awlock(),
+            .attn_axi_awqos(),
+            .attn_axi_awvalid(write_awvalid[3]),
+            .attn_axi_awready('0),
+            .attn_axi_wdata(),
+            .attn_axi_wstrb(),
+            .attn_axi_wlast(),
+            .attn_axi_wvalid(write_wvalid[3]),
+            .attn_axi_wready('0),
+            .attn_axi_bresp('0),
+            .attn_axi_bid('0),
+            .attn_axi_bvalid('0),
+            .attn_axi_bready()
+        );
+        always @(posedge clk) if(resetn && (|write_awvalid || |write_wvalid))
+            $fatal(1,"Read-only wrapper issued write traffic");
+    assign cmd_ready=dut.u_core.cmd_ready;
+    assign busy=dut.u_core.busy;
+    assign done=dut.u_core.done;
+    assign invalid_command=dut.u_core.invalid_command;
+    assign errors=dut.u_core.errors;
+    assign cycles=dut.u_core.cycles;
+    assign port_cycles=dut.u_core.port_cycles;
+    assign beats=dut.u_core.beats;
+    assign address_stalls=dut.u_core.address_stalls;
+    assign data_stalls=dut.u_core.data_stalls;
+    assign memory_wait=dut.u_core.memory_wait;
+    assign checksum=dut.u_core.checksum;
+    end else begin : direct
+        read_probe_control dut(.*);
     assign cmd_ready=dut.cmd_ready;
     assign busy=dut.busy;
     assign done=dut.done;
@@ -58,6 +247,7 @@ module read_probe_control_tb;
     assign data_stalls=dut.data_stalls;
     assign memory_wait=dut.memory_wait;
     assign checksum=dut.checksum;
+    end
     integer tick=0, ar_count[0:3], remaining[0:3];
     logic [39:0] address[0:3];
     logic inject_error=0;

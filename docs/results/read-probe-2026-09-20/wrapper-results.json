@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "commands": 20,
+  "sources": {
+    "rtl/bitnet_board_pkg.sv": "e7a59df7712bba71b20bc81afebac6330e28cfb0a0414832b8040827c887585d",
+    "rtl/axi_read_stream.sv": "e493bea58255a0e041446922452634283aee2205c2a322abbd940a29c1f2df7f",
+    "rtl/multiport_read_probe.sv": "c51502c3d9ed3a3039d2d73338b4262002efc13caea560b5c98d2da4423c5d04",
+    "rtl/read_probe_registers.sv": "d5e5135b1f89a23d1e5870fd3dbeb8f1e24f1fb0fc10422296854511878a6a64",
+    "rtl/read_probe_control.sv": "70b2eb7f3ad74ef3a35fcd4135c28b605277e833da53c0fac1a498ba971a9412",
+    "tests/read_probe_control_tb.sv": "fb1bab85ad410a1f59e710f8bcb563fed0772dc19460f8fd3db1431d660629f7",
+    "rtl/read_probe_wrapper.sv": "4b55987225a23d46b09259d9728a335a9f969a509d587bae53eebbd37c4eac7f",
+    "tools/sim_read_probe.py": "69eb912555b09a4998d057e7a5d999bf395ab90187097ac86f73c561697027f8"
+  },
+  "log_sha256": "8be4aa772eeb85b7d9ed80d129b51920e975047bcf34fcdf58d72c2a08feaf74",
+  "scope": "Flattened four-port board wrapper plus AXI-Lite and real readers against independent responders; writes prohibited; no physical measurement"
+}

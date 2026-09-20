@@ -61,3 +61,13 @@ burst boundaries and response-error draining; counters/checksums are read
 back over AXI-Lite. Busy descriptor writes and duplicate starts are rejected.
 Run `.venv/bin/python -m tools.sim_read_probe --control`. The source-bound
 receipt is archived. Board wrapper, physical timing and measurements remain.
+
+The flattened board wrapper passes all 20 integrated commands through the
+same four AXI interface names used by the accelerator. The test also asserts
+that no AXI write address or data is issued. Run `--wrapper` with the simulator.
+
+A separate project script preserves the accelerator HP-port/interconnect and
+100 MHz MMCM topology. Build via Vivado `scripts/build_read_probe.tcl` with
+`-tclargs synth`, then `-tclargs implement`. Source manifests prevent using
+changed inputs between phases; final setup/hold and clock checks gate artifacts.
+Physical build, firmware packaging, host runner and board measurements remain.
