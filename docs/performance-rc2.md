@@ -814,3 +814,17 @@ reduction. Both full public-layer validation and full project synthesis are
 now running. The preceding shared project synthesis terminated successfully
 with unchanged source hashes (`8142da8`), but its core LUT overflow remains
 a fit rejection; synthesis success alone is not device-fit acceptance.
+
+
+The matched weighted-V routing experiment completes (`d9d4d1e`): the rounding
+pipeline saves 1,606 LUTs per engine (7,250 to 5,644), costs 685 registers,
+and leaves BRAM/DSP unchanged. Both close isolated 125 MHz, but candidate
+setup margin is +0.232 ns versus baseline +0.276 ns, so no frequency gain is
+claimed. Its remaining critical path is FP32 addition alignment.
+
+`performance-shared-dsp-round` combines that area saving with compact/shared
+quantization, DSP-mapped four-port projections, two-query attention and the
+three-port head. Its initial physical target is 100 MHz; clock configuration
+checks pass and combined full-layer validation is running. Full fit/timing
+and board acceptance remain required. Higher frequency, tiled prefill and a
+measured practical DDR ceiling remain part of the full performance goal.
