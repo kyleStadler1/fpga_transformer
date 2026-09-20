@@ -743,3 +743,12 @@ and the candidate is not deployable unless the final setup/hold gate passes.
 The second grouped-attention 512-token board repeat reports 1.103858 tok/s
 and 236.298389 seconds TTFT, consistent with the first. The 1024 cases remain
 in progress; no full-profile acceptance claim is made yet.
+
+
+The shared four-port candidate now passes full public-layer validation
+(`e2d7df9`): 20 commands, 126 checked stages, 434,560 exact BF16 intermediates,
+including ownership, IRQ, fault and recovery checks. Identical-fixture layer
+comparison saves 8,352 activation read beats (133,632 bytes) per full layer
+with cycle changes within 0.1% in the stalled-memory simulation. Full-design
+synthesis has started with one worker; source/package/timing and board gates
+remain outstanding.
