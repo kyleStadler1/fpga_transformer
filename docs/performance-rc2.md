@@ -572,3 +572,9 @@ An isolated 125 MHz baseline/candidate route is running. The old FMA already
 passes 125 MHz in isolation, so only a full-accelerator build and matched
 physical measurements can establish a useful improvement. This pipeline is
 not deployed and is not part of the ongoing combined-candidate synthesis.
+
+The isolated FMA 125 MHz comparison now completes: baseline setup/hold
++0.307/+0.105 ns, pipelined candidate +1.339/+0.055 ns. Added cost is 30
+LUTs and 158 registers; both use two DSPs. This makes the pipeline a
+reasonable candidate for the prepared full 125 MHz clock experiment,
+subject to full-design timing and end-to-end latency/throughput validation.
