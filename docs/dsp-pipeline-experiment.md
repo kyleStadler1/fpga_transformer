@@ -27,3 +27,11 @@ Additional reset coverage passes: 16 reset ages exercise partial and filled
 elastic pipelines with poisoned packet metadata and blocked output. Each
 reset must discard every queued result; a fresh exact packet must then pass
 without stale sum/error state. The updated source-bound dot receipt is archived.
+
+Isolated synthesis completes with 28,699 LUTs, 13,600 fabric registers,
+100 BRAM tiles and 800 DSPs. This is 296 more DSPs than the previous
+unpipelined projection block; added to the combined core estimate it would
+exceed the 1,248-DSP device budget. Do not proceed to full-chip implementation
+with this mapping. The separate performance-dsp-adders branch keeps sign
+selection in LUTs and limits forced DSP mapping to registered addition levels.
+The current isolated route is retained to measure the pipeline timing.
