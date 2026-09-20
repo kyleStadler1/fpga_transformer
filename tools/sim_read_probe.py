@@ -30,7 +30,7 @@ def main():
     if args.control:
         sources=["rtl/bitnet_board_pkg.sv","rtl/axi_read_stream.sv","rtl/multiport_read_probe.sv",
                  "rtl/read_probe_registers.sv","rtl/read_probe_control.sv","tests/read_probe_control_tb.sv"]
-    if args.wrapper: sources.append("rtl/read_probe_wrapper.sv")
+    if args.wrapper: sources.append("rtl/read_probe_wrapper.v")
     top="read_probe_control_tb" if args.control else "read_probe_registers_tb" if args.registers else "multiport_read_probe_tb"
     hashes = {name: digest(ROOT/name) for name in sources + ["tools/sim_read_probe.py"]}
     binaries = Path(os.environ.get("VIVADO_BIN", "/tools/Xilinx/2025.2/Vivado/bin"))

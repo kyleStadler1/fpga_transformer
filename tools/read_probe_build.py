@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build/read-probe"
 MANIFEST=OUT/"inputs.json"
 NAMES=["rtl/bitnet_board_pkg.sv","rtl/axi_read_stream.sv","rtl/multiport_read_probe.sv",
-       "rtl/read_probe_registers.sv","rtl/read_probe_control.sv","rtl/read_probe_wrapper.sv",
+       "rtl/read_probe_registers.sv","rtl/read_probe_control.sv","rtl/read_probe_wrapper.v",
        "scripts/create_read_probe_project.tcl","scripts/build_read_probe.tcl","scripts/synth_limits.tcl",
        "boards/kv260/probe_board_config.tcl","boards/kv260/probe_clock.xdc","tools/read_probe_build.py"]
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()

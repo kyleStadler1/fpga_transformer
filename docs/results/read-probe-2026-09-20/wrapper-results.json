@@ -8,9 +8,9 @@
     "rtl/read_probe_registers.sv": "d5e5135b1f89a23d1e5870fd3dbeb8f1e24f1fb0fc10422296854511878a6a64",
     "rtl/read_probe_control.sv": "70b2eb7f3ad74ef3a35fcd4135c28b605277e833da53c0fac1a498ba971a9412",
     "tests/read_probe_control_tb.sv": "fb1bab85ad410a1f59e710f8bcb563fed0772dc19460f8fd3db1431d660629f7",
-    "rtl/read_probe_wrapper.sv": "4b55987225a23d46b09259d9728a335a9f969a509d587bae53eebbd37c4eac7f",
-    "tools/sim_read_probe.py": "69eb912555b09a4998d057e7a5d999bf395ab90187097ac86f73c561697027f8"
+    "rtl/read_probe_wrapper.v": "5a61b8b9a7fc0a38fd619997e63c56de089967f9554bd27534428eabdc68266a",
+    "tools/sim_read_probe.py": "737f694006bc783c5d34ba52950dc0c30771ca5d4df97a44fcb532dd33f276ea"
   },
-  "log_sha256": "8be4aa772eeb85b7d9ed80d129b51920e975047bcf34fcdf58d72c2a08feaf74",
+  "log_sha256": "055650c9033912bba6d8ae79c3014101b62e8e661105b67af649897cc97a13a5",
   "scope": "Flattened four-port board wrapper plus AXI-Lite and real readers against independent responders; writes prohibited; no physical measurement"
 }

@@ -71,3 +71,9 @@ A separate project script preserves the accelerator HP-port/interconnect and
 `-tclargs synth`, then `-tclargs implement`. Source manifests prevent using
 changed inputs between phases; final setup/hold and clock checks gate artifacts.
 Physical build, firmware packaging, host runner and board measurements remain.
+
+Initial project generation rejected the SystemVerilog top wrapper: Vivado
+module-reference tops require Verilog. The thin flattened wrapper is now
+`read_probe_wrapper.v`; all 20 integrated tests still pass. The failed build
+is preserved under `build/read-probe-sv-reference-rejected`; a fresh build
+will use the corrected file type and a new input manifest.

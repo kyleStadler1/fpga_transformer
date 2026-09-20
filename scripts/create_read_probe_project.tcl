@@ -13,7 +13,7 @@ if {[file exists [file join $output project]]} {error "Probe project already exi
 create_project -force read_probe [file join $output project] -part xck26-sfvc784-2LV-c
 # Vivado exports PYTHONHOME for its bundled Python; the project's NumPy check
 # must run with the project interpreter and its own runtime libraries.
-foreach source {bitnet_board_pkg.sv axi_read_stream.sv multiport_read_probe.sv read_probe_registers.sv read_probe_control.sv read_probe_wrapper.sv} {
+foreach source {bitnet_board_pkg.sv axi_read_stream.sv multiport_read_probe.sv read_probe_registers.sv read_probe_control.sv read_probe_wrapper.v} {
     add_files [file join $root rtl $source]
 }
 set clock_xdc [file join $root boards kv260 probe_clock.xdc]
