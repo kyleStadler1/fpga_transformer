@@ -27,3 +27,25 @@ This candidate is not deployed. Full implementation waits for the running
 three-port build and standalone four-port synthesis; mapped arithmetic and
 full routed timing/correctness are mandatory before board activation. Do not
 infer a chatbot speedup from RTL tests or standalone resource estimates.
+
+## Staged implementation
+
+The build driver accepts `-tclargs synth` to create the same Vivado project and
+run synthesis with one worker. It leaves no completed build receipt. Once the
+other implementation job has finished, `-tclargs implement` verifies every
+recorded source hash, requires completed synthesis and an implementation run
+that has not started, then runs the original setup/hold and package gates.
+The default `all` mode retains the complete fresh-build behavior. Four host
+tests pass, including rejection of changed inputs between stages and refusal
+to treat a synthesis-only result as accepted firmware.
+
+Run from this checkout, with `-tclargs` last:
+
+```bash
+/tools/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source scripts/build_control.tcl -tclargs synth
+/tools/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source scripts/build_control.tcl -tclargs implement
+```
+
+Do not invoke either phase on an already-running project. An interrupted
+implementation requires inspection of the actual worker and its checkpoint;
+the `implement` phase deliberately refuses to reset or restart existing work.
