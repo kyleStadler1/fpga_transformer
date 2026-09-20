@@ -291,8 +291,8 @@ Receipt commit `aec4df1` records the source-matched result. Complete DMA
 regression passes 40 cases at each width, including five checkpoint cases.
 Four-port head synthesis uses 43,114 LUTs, 18,751 external registers, eight
 BRAM tiles and 632 DSPs, with +3.689 ns estimated setup slack. Commit
-`0d3897d` archives that result. Mapped arithmetic and routed/physical acceptance
-remain pending. Details and arithmetic bounds are documented in
+`0d3897d` archives that result. Mapped arithmetic passes all 645 cases
+(receipt commit `714cf4e`); routed/physical acceptance remains pending. Details and arithmetic bounds are documented in
 `docs/head-limbs-experiment.md` on that branch.
 
 
@@ -302,9 +302,9 @@ HP3 to attention after all children drain. Public control tests pass with
 separate read/write fault injection on every port, exact logits and ties,
 partition-write canaries, competing-command rejection, four-port active reset,
 and attention re-use afterward. See `docs/head-four-integration.md` on that
-branch. Full implementation waits for the already-running three-port build;
-the mapped column-netlist check is running independently. The board continues
-using accepted arithmetic candidate 6dd836c.
+branch. Four-port synthesis is running with the staged build driver; routed
+implementation follows it. Mapped column arithmetic passes. The board now
+runs the three-port candidate for acceptance, as recorded below.
 
 
 ## Grouped-query K reuse experiment
@@ -328,8 +328,8 @@ The original DSP-mapped head's synthesized functional netlist now passes all
 564 exact-dot fixtures (414 checkpoint rows), with unchanged 331-cycle full-row
 latency. Evidence is on `performance-head-dsp` at `b36ff7f`. DSP cascade model
 warnings remain relevant to implementation DRC; the functional pass does not
-establish routed setup/hold. The separate column accumulator's 645-case mapped
-regression continues.
+establish routed setup/hold. The separate column accumulator's mapped
+regression also passes all 645 cases, including full 315-bit sums at completion.
 
 Grouped weighted V now passes 35 two-query and 25 four-query commands, including
 CPU checkpoint output comparisons and 4096-token cases. It consumes exactly
@@ -337,16 +337,18 @@ one shared V stream per group; together with grouped QK this supplies both
 arithmetic endpoints for KV reuse. Commit `dfbeb40` contains this stage.
 Two-query QK synthesis uses 10,392 LUTs, 13,073 registers and eight DSPs,
 with +1.836 ns estimated setup slack at 100 MHz; receipt commit `347c4db`.
-These are isolated stage results. Softmax/probability buffering, complete
-attention integration, full fit/timing and physical validation are outstanding.
+These isolated stages are now connected and verified in the complete grouped
+attention engine below. Full fit/timing and physical validation are outstanding.
 
 
 Complete grouped attention is now verified on `performance-grouped-qk` at
 `14da417`: 38 two-query and 28 four-query cases pass exact per-query softmax
 probabilities and output vectors, including 4096 tokens and CPU checkpoint
 comparisons. The pipeline uses banked score/probability RAM and time-shares
-one softmax engine. Both K and V are consumed once per group. A complete
-two-query engine synthesis is running to check resource cost and RAM inference.
+one softmax engine. Both K and V are consumed once per group. Complete
+two-query synthesis uses 31,032 LUTs, 17,262 registers, 22 BRAM tiles and
+28 DSPs, with +1.404 ns estimated setup slack at 100 MHz. All requested RAM
+infers as block RAM. Receipt commit `0d947e5` binds the result to 14da417.
 AXI DMA, multihead/layer integration and physical performance remain unverified.
 
 Four-query QK alone uses 20,746 LUTs, while grouped V uses 14,578 LUTs at two
