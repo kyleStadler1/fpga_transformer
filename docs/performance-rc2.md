@@ -776,3 +776,12 @@ active; this candidate is not deployable regardless of its eventual exit.
 Additional pipelining is required. The isolated weighted-V experiment now
 has a matched routing script (`performance-round-pipeline`, `1afc0cc`), queued
 until the active builds free host memory; its full-layer test remains active.
+
+
+The 125 MHz build driver has now terminated with exit 1 at the setup/hold
+acceptance gate, confirming the rejection. The shared four-port control core
+has synthesized to 118,986 LUTs, 57,545 registers, 134 BRAM tiles and 537 DSPs.
+BRAM fits, but LUTs exceed the KV260's 117,120 before interconnect overhead;
+full project synthesis is still finishing. A separate DSP-mapped projection
+reduction experiment is the next resource-saving candidate. The matched
+isolated weighted-V routes are now running sequentially.

@@ -6,7 +6,8 @@
   "failing_setup_endpoints": 1802,
   "hold_slack_ns": 0.001,
   "deployed": false,
-  "scope": "Final post-route physical-optimization timing; build driver may still be generating downstream artifacts, which cannot make this timing-violating candidate acceptable",
+  "scope": "Completed build rejected by final setup/hold gate; no accepted firmware package",
   "report_sha256": "1c0818d47470606cfc2803f03660f8e9c2fb62d65d9fdf5308a63a1da3f7c207",
-  "build_inputs_sha256": "b9549a4467cfdc680cfffd2c47286f0d4d5767dfd59d512b419decbf9a879018"
+  "build_inputs_sha256": "b9549a4467cfdc680cfffd2c47286f0d4d5767dfd59d512b419decbf9a879018",
+  "build_exit_code": 1
 }
