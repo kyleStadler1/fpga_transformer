@@ -54,3 +54,24 @@ LUT savings may require changing the accumulator organization rather than
 adding mapping attributes. Any such change must retain exact 315-bit modular
 accumulation and the supported BF16 range, including cancellation and signed
 results; final BF16 rounding must remain unchanged.
+
+
+## Complete DMA regression and mapped functional check
+
+The DSP-annotated RTL now passes all 40 complete DMA commands at each of two,
+three, and four ports, including five checkpoint cases per width. Exact logits,
+argmax ties, traffic ownership, stalls and AXI faults pass. Receipts are in
+`results/head-dsp-2026-09-20/wide-dma-{2,3,4}.json`.
+
+`python -m tools.sim_lm_head_mapped` synthesizes the exact dot engine, writes a
+functional netlist, and replays the existing 564 exact arithmetic cases using
+AMD primitive models. It checks unchanged 331-cycle full-row latency and hashes
+all sources, vectors and generated artifacts. Only the initial testbench reset
+is extended to allow the primitive global reset to release. This run is still
+in progress; no mapped-netlist pass is claimed. DSP cascade model warnings
+require inspection alongside full implementation DRC and timing.
+
+A separate complete accelerator branch, `performance-head-three` at ffd201b,
+uses this arithmetic and three head ports with temporary HP2 ownership.
+Its public integration tests pass and full implementation is running. Neither
+candidate has been activated on the board.
