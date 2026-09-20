@@ -19,8 +19,19 @@
     "capabilities": "0x00007fff"
   },
   "model_reused": true,
-  "numerical_acceptance": "standalone head passed; full generation running",
-  "matched_performance": "pending",
+  "numerical_acceptance": "standalone head and full-model generation passed",
+  "matched_performance": {
+    "passed": true,
+    "contexts": [
+      8,
+      32,
+      128
+    ],
+    "repeats": 2,
+    "matched_baseline_histories": true,
+    "independent_cpu_audit": "running",
+    "long_context_profiles": "not measured for this head candidate"
+  },
   "initial_head_run": {
     "passed": false,
     "compared_logits": 1667328,
@@ -36,5 +47,11 @@
     "errors": 0,
     "mean_head_seconds": 0.15049439423076924,
     "scope": "Standalone full-vocabulary head fixtures, not complete chatbot throughput"
+  },
+  "generation_validation": {
+    "passed": true,
+    "scenarios": 5,
+    "hidden_errors": 0,
+    "scope": "Autonomous full-model fixed token fixtures, pause/resume and second prompt"
   }
 }

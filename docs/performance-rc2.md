@@ -6,8 +6,8 @@ Development branch: `performance-rc2`. Protected correctness/performance baselin
 `~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
 FPGA now runs the timing-passing three-port head candidate (`ffd201b` hardware,
 `fb90572` board source) from `~/bitnet-performance-head-three`. MMIO/IRQ/clock
-smoke, resident-model reuse and standalone head acceptance pass; full-model
-generation and matched performance acceptance are running. The prior accepted arithmetic candidate `6dd836c` remains preserved
+smoke, resident-model reuse, standalone head, full-model generation and
+matched short-context performance acceptance pass. The prior accepted arithmetic candidate `6dd836c` remains preserved
 in `~/bitnet-performance-abi2` with completed matched profiles at all five
 contexts. Its independent CPU token audits pass at all five contexts (27 short-context
 and 18 long-context choices).
@@ -412,7 +412,8 @@ head execution is 0.150494 seconds; this is standalone head time, not
 end-to-end chatbot throughput. The board acceptance chain has advanced to
 full-model generation and will then run matched short-context profiles.
 
-Grouped attention branch `performance-grouped-qk` at `1aee7b3` now includes
+Grouped attention branch `performance-grouped-qk` at `1aee7b3` (layer integration
+advances at `8650d29`) now includes
 AXI DMA and a parameterized multihead/cache controller. Two/four-head DMA
 passes 70/60 commands with exact output and one K/V read per group, including
 4096 tokens, stalls, faults, bounds, aliases and reset. The complete cache,
@@ -424,3 +425,31 @@ pending. Receipts are in results/grouped-qk-2026-09-20/.
 Four-port column-head placement/routing is still active. Preserve that frozen
 build while integrating grouped attention separately; select the head/group
 combination using full-design fit, timing and matched board measurements.
+
+## Three-port matched performance accepted
+
+Two repeats at each context match both the accepted arithmetic candidate and
+RC1 token histories, with valid timing/power/error records. Full autonomous
+generation also passes five fixed scenarios with zero hidden-state errors.
+
+| Context | Decode tok/s | Speedup vs arithmetic | Speedup vs RC1 | TTFT seconds |
+| --- | ---: | ---: | ---: | ---: |
+| 8 | 2.86744 | 1.21574x | 1.79290x | 1.62765 |
+| 32 | 2.56716 | 1.19315x | 1.70474x | 6.71140 |
+| 128 | 1.80906 | 1.13614x | 1.48203x | 36.82986 |
+
+Sampled SOM energy/token falls 13.4%, 11.7%, and 11.2% versus the arithmetic
+candidate; these are phase-power estimates, not wall-input energy. Independent
+CPU audit is running; new 512/1024 profiles are not yet measured. The head-only
+change saves about 75 ms from TTFT, leaving prefill essentially unchanged.
+The recalculated weight-only interface ceiling is reached by 76.6%, 68.6%,
+and 48.4% respectively; this excludes KV and other traffic and is not a
+measured sustainable DDR-only ceiling. Full receipts and comparisons are in
+results/head-three-routing-2026-09-20/.
+
+Four-port placement reports 107,201 LUTs, 54,891 registers, 107.5 BRAM tiles
+and 676 DSPs; routing/timing acceptance remains pending. The grouped branch
+now forwards grouping through layer control and passes 4,621/4,571/4,546
+controller commands at widths 1/2/4. Full numerical layer DMA tests are
+running. Public integration must preserve standalone one-head command
+behavior while reusing the grouped datapath under layer ownership.

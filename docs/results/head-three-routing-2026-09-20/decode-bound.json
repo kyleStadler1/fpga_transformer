@@ -1,0 +1,56 @@
+{
+  "projection_weight_bytes": 417546240,
+  "head_weight_bytes": 656670720,
+  "projection_ports": 2,
+  "head_ports": 3,
+  "rows": [
+    {
+      "context": 8,
+      "repeats": 2,
+      "measured_seconds_per_token": 0.34874345399999995,
+      "weight_stream_interface_min_seconds": 0.2672896,
+      "weight_only_interface_max_tokens_per_second": 3.741260415668997,
+      "fraction_of_weight_only_interface_ceiling": 0.766436180994022,
+      "last_head_seconds": 0.15049713,
+      "last_head_weight_interface_min_seconds": 0.1368064,
+      "last_head_weight_payload_bytes_per_second": 4363343812.664347,
+      "last_head_fraction_of_decode_time": 0.4315410898403623,
+      "head_time_above_weight_interface_min_seconds": 0.013690730000000012,
+      "non_head_time_above_projection_interface_min_seconds": 0.06776312399999998
+    },
+    {
+      "context": 32,
+      "repeats": 2,
+      "measured_seconds_per_token": 0.3895356175625,
+      "weight_stream_interface_min_seconds": 0.2672896,
+      "weight_only_interface_max_tokens_per_second": 3.741260415668997,
+      "fraction_of_weight_only_interface_ceiling": 0.6861749938924464,
+      "last_head_seconds": 0.15049331999999999,
+      "last_head_weight_interface_min_seconds": 0.1368064,
+      "last_head_weight_payload_bytes_per_second": 4363454272.433157,
+      "last_head_fraction_of_decode_time": 0.38634033249185673,
+      "head_time_above_weight_interface_min_seconds": 0.013686920000000005,
+      "non_head_time_above_projection_interface_min_seconds": 0.1085590975625
+    },
+    {
+      "context": 128,
+      "repeats": 2,
+      "measured_seconds_per_token": 0.5527718723125,
+      "weight_stream_interface_min_seconds": 0.2672896,
+      "weight_only_interface_max_tokens_per_second": 3.741260415668997,
+      "fraction_of_weight_only_interface_ceiling": 0.483544140781057,
+      "last_head_seconds": 0.15049996,
+      "last_head_weight_interface_min_seconds": 0.1368064,
+      "last_head_weight_payload_bytes_per_second": 4363261763.10914,
+      "last_head_fraction_of_decode_time": 0.2722641430089455,
+      "head_time_above_weight_interface_min_seconds": 0.013693560000000007,
+      "non_head_time_above_projection_interface_min_seconds": 0.2717887123125
+    }
+  ],
+  "sources": {
+    "build/head-three-context-profile.json": "8f8c444d7a9a4fb2e149a64606fadc320655998a7eb8a61dc861c32f74444d2c",
+    "/home/kyle/fpga_transformer/model/layout.json": "e16e81b0512ad2070866de7729f2b12d449271184b16e97e39addadb2d5977fa",
+    "/home/kyle/fpga_transformer/tools/decode_bandwidth_bound.py": "f269c3f0e9f2d48f02529d29c3a675460a3030bbc3d0775b473864f48dd0be2d"
+  },
+  "scope": "Weight-stream interface lower bound for sequential projections and LM head with this packing. Excludes norms, scales, embedding lookup, activations and KV reads/writes; not a complete DDR-only bound. Last head timing is a representative invocation, not the sum of instrumented head times. Residual time combines other traffic, computation, dependencies and host overhead; it is not solely compute. Observed head payload rate includes application stalls and does not establish sustainable DDR bandwidth. No TTFT bound or unmeasured wider-port speedup is claimed."
+}
