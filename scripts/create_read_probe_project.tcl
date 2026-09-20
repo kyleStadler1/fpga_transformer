@@ -64,7 +64,7 @@ connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins clkgen/clk_in1]
 connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_pins clkgen/resetn]
 set reset [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 reset]
 set control [create_bd_cell -type module -reference read_probe_wrapper control]
-set_property CONFIG.CLOCK_HZ $BITNET_PL_CLOCK_HZ $control
+set_property -dict [list CONFIG.CLOCK_HZ $BITNET_PL_CLOCK_HZ CONFIG.OUTSTANDING $BITNET_PROBE_OUTSTANDING CONFIG.BURST_BEATS $BITNET_PROBE_BURST_BEATS] $control
 set fabric [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 fabric]
 set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $fabric
 set memory_fabric [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 memory_fabric]

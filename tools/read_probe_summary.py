@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-def summarize(plan_path, directory):
+def summarize(plan_path, directory, burst_beats=16, outstanding=8):
     plan=json.loads(plan_path.read_text());session=json.loads((directory/'session.json').read_text())
     if not session['passed'] or not session['restored'] or session['plan_sha256']!=sha(plan_path):
         raise ValueError('Incomplete, unrestored or mismatched session')
@@ -24,7 +24,7 @@ def summarize(plan_path, directory):
         if case['primary_mask']!=spec['primary_mask']: raise ValueError('Wrong primary mask')
         hz=data['clock_hz'];observed=data['observed_clock_hz']
         if hz!=100000000 or not .98*hz<observed<1.02*hz: raise ValueError('Clock mismatch')
-        if data['outstanding']!=8 or data['burst_beats']!=16: raise ValueError('Different reader configuration')
+        if data['outstanding']!=outstanding or data['burst_beats']!=burst_beats: raise ValueError('Different reader configuration')
         records=data['records'];keys={(r['mask'],r['repeat']) for r in records}
         if len(keys)!=len(records) or keys!={(m,r) for m in range(1,16) for r in range(3)}:
             raise ValueError('Missing or duplicate trials')
@@ -63,14 +63,16 @@ def summarize(plan_path, directory):
             interface_fraction=bandwidth/(ports*16*100000000),
             minimum_case_bytes_per_second=min(r['bytes_per_second'] for r in rows),
             maximum_case_bytes_per_second=max(r['bytes_per_second'] for r in rows))
-    return dict(passed=True,scope='Measured contiguous projection-weight reads at 100 MHz, 16-beat bursts, eight outstanding; excludes LM head, KV and compute; not whole-model tok/s',
+    return dict(passed=True,scope=f'Measured contiguous projection-weight reads at 100 MHz, {burst_beats}-beat bursts, {outstanding} outstanding; excludes LM head, KV and compute; not whole-model tok/s',
         plan_sha256=sha(plan_path),session_sha256=sha(directory/'session.json'),
         cases=len(seen),trials=trials,groups=results)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('plan',type=Path);parser.add_argument('directory',type=Path)
+    parser.add_argument('--burst-beats',type=int,default=16)
+    parser.add_argument('--outstanding',type=int,default=8)
     parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    result=summarize(args.plan,args.directory)
+    result=summarize(args.plan,args.directory,args.burst_beats,args.outstanding)
     args.output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result['groups'],indent=2))
 if __name__=='__main__':main()

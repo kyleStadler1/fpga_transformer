@@ -1,6 +1,6 @@
 // Separate read-only DDR probe with the same four flattened AXI interfaces.
 `timescale 1ns / 1ps
-module read_probe_wrapper # (parameter integer CLOCK_HZ=100000000) (
+module read_probe_wrapper # (parameter integer CLOCK_HZ=100000000, OUTSTANDING=8, BURST_BEATS=64) (
     input wire clk,
     input wire resetn,
     input wire [15:0] s_axi_awaddr,
@@ -172,7 +172,7 @@ module read_probe_wrapper # (parameter integer CLOCK_HZ=100000000) (
     input wire attn_axi_bvalid,
     output wire attn_axi_bready
 );
-read_probe_flat #(.CLOCK_HZ(CLOCK_HZ)) u_flat(
+read_probe_flat #(.CLOCK_HZ(CLOCK_HZ),.OUTSTANDING(OUTSTANDING),.BURST_BEATS(BURST_BEATS)) u_flat(
     .clk(clk),
     .resetn(resetn),
     .s_axi_awaddr(s_axi_awaddr),

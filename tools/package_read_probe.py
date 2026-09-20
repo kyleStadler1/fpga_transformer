@@ -48,7 +48,7 @@ def main():
         match=re.search(r'^set '+name+r' (0x[0-9a-fA-F]+|[0-9]+)$',config,re.MULTILINE)
         if not match: raise ValueError(f'Missing probe setting {name}')
         return int(match[1],0)
-    cfg=dict(control_base=setting('BITNET_CONTROL_BASE'),control_bytes=setting('BITNET_CONTROL_BYTES'),clock_hz=setting('BITNET_PL_CLOCK_HZ'))
+    cfg=dict(control_base=setting('BITNET_CONTROL_BASE'),control_bytes=setting('BITNET_CONTROL_BYTES'),clock_hz=setting('BITNET_PL_CLOCK_HZ'),outstanding=setting('BITNET_PROBE_OUTSTANDING'),burst_beats=setting('BITNET_PROBE_BURST_BEATS'))
     build = ROOT / 'build/read-probe'
     try:
         receipt = verify_probe(ROOT)
@@ -59,16 +59,16 @@ def main():
         raise SystemExit('Probe build has not passed timing')
     if not re.search(r'^clk_pl_0\s+\{[^}]+\}\s+10\.000\s+100\.000\s*$', timing, re.MULTILINE):
         raise SystemExit('Probe timing report must constrain the physical PL clock to 100 MHz')
-    output = ROOT / 'build/firmware/bitnet-read-probe'
+    output = ROOT / 'build/firmware/bitnet-read-probe-b64'
     output.mkdir(parents=True, exist_ok=True)
-    bit = output / 'bitnet-read-probe.bit'
+    bit = output / 'bitnet-read-probe-b64.bit'
     shutil.copyfile(build / 'read-probe.bit', bit)
-    bif = output / 'bitnet-read-probe.bif'
-    bif.write_text('all:\n{\n    bitnet-read-probe.bit\n}\n')
+    bif = output / 'bitnet-read-probe-b64.bif'
+    bif.write_text('all:\n{\n    bitnet-read-probe-b64.bit\n}\n')
     subprocess.run([str(args.vivado_bin / 'bootgen'), '-arch', 'zynqmp', '-image', bif.name,
                     '-process_bitstream', 'bin', '-w', 'on'], cwd=output, check=True)
     base, size = cfg['control_base'], cfg['control_bytes']
-    dts = output / 'bitnet-read-probe.dts'
+    dts = output / 'bitnet-read-probe-b64.dts'
     dts.write_text(f'''/dts-v1/;
 /plugin/;
 / {{
@@ -77,7 +77,7 @@ def main():
         __overlay__ {{
             #address-cells = <2>;
             #size-cells = <2>;
-            firmware-name = "bitnet-read-probe.bit.bin";
+            firmware-name = "bitnet-read-probe-b64.bit.bin";
             resets = <&zynqmp_reset 116>, <&zynqmp_reset 117>,
                      <&zynqmp_reset 118>, <&zynqmp_reset 119>;
         }};
@@ -87,7 +87,7 @@ def main():
         __overlay__ {{
             #address-cells = <2>;
             #size-cells = <2>;
-            bitnet_control: bitnet-read-probe@{base:x} {{
+            bitnet_control: bitnet-read-probe-b64@{base:x} {{
                 compatible = "generic-uio";
                 linux,uio-name = "bitnet-control";
                 reg = <0x{base >> 32:x} 0x{base & 0xffffffff:x} 0x{size >> 32:x} 0x{size & 0xffffffff:x}>;
@@ -102,10 +102,10 @@ def main():
 }};
 ''')
     subprocess.run([str(args.vivado_bin / 'dtc'), '-@', '-I', 'dts', '-O', 'dtb',
-                    '-o', str(output / 'bitnet-read-probe.dtbo'), str(dts)], check=True)
+                    '-o', str(output / 'bitnet-read-probe-b64.dtbo'), str(dts)], check=True)
     (output / 'shell.json').write_text(json.dumps({'shell_type': 'XRT_FLAT', 'num_slots': '1'}, indent=2) + '\n')
-    files = ['bitnet-read-probe.bit.bin', 'bitnet-read-probe.dtbo', 'shell.json']
-    manifest = dict(application='bitnet-read-probe', board=cfg,
+    files = ['bitnet-read-probe-b64.bit.bin', 'bitnet-read-probe-b64.dtbo', 'shell.json']
+    manifest = dict(application='bitnet-read-probe-b64', board=cfg,
                     files={f: dict(bytes=(output / f).stat().st_size, sha256=sha(output / f)) for f in files},
                     sources=receipt['sources'],
                     packaging_sources={'tools/package_read_probe.py':sha(Path(__file__))},

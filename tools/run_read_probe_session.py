@@ -36,9 +36,9 @@ def main():
     old=json.loads((args.restore_package/'manifest.json').read_text())
     old_installed=Path('/lib/firmware/xilinx/bitnet-control')
     verify_package(old_installed,old)
-    firmware=ROOT/'build/firmware/bitnet-read-probe'
+    firmware=ROOT/'build/firmware/bitnet-read-probe-b64'
     new=json.loads((firmware/'manifest.json').read_text());verify_package(firmware,new)
-    installed=Path('/lib/firmware/xilinx/bitnet-read-probe')
+    installed=Path('/lib/firmware/xilinx/bitnet-read-probe-b64')
     if installed.exists(): verify_package(installed,new)
     else:
         installed.mkdir()
@@ -54,7 +54,7 @@ def main():
     try:
         changed=True
         checked(['xmutil','unloadapp'])
-        checked(['xmutil','loadapp','bitnet-read-probe'])
+        checked(['xmutil','loadapp','bitnet-read-probe-b64'])
         for case in plan['cases'][:1] if args.smoke else plan['cases']:
             name=case['name']
             if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-' for c in name):

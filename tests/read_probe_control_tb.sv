@@ -358,6 +358,7 @@ module read_probe_control_tb #(parameter WRAPPER=0);
         end
         repeat(3) @(negedge clk);resetn=1;
         rd(0,32'h44525031,0);
+        rd(28,WRAPPER ? 32'h00080040 : 32'h00080010,0);
         for(integer mask=1;mask<16;mask++) run(mask,0);
         run(0,1);
         cmd_addr[1]=DDR_LIMIT-16;run(15,1);
