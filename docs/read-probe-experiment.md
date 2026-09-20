@@ -107,3 +107,15 @@ Simulation compiles the top as Verilog, matching the actual build, and all
 failed project remains under `build/read-probe-array-boundary-rejected`.
 A small `scripts/synth_read_probe_wrapper.tcl` run checks this mixed-language
 synthesis boundary before another full project build; timing is not its scope.
+
+`tools.package_read_probe` prepares a distinct `bitnet-read-probe` xmutil
+package only after verifying all recorded sources and physical artifacts,
+input-manifest agreement, 100 MHz clock and setup/hold acceptance. It retains
+the existing UIO name so the host library can discover the aperture; DRP1
+identity prevents confusing the probe with accelerator firmware. Packaging
+records its own script hash as well as the physical build receipt.
+
+Six synthetic receipt tests pass (valid receipt, source/artifact tampering,
+missing artifact, negative timing and input mismatch). An actual package
+attempt correctly refuses the currently incomplete build. No firmware package
+or board bandwidth result has been produced yet.
