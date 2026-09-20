@@ -726,3 +726,20 @@ fit/timing remains unproven. This is resource evidence, not board throughput.
 The first grouped-attention 512-token physical repeat reports 1.103846 tok/s
 and 236.297663 seconds TTFT. The remaining repeats and 1024-token cases are
 still running; retain this as provisional evidence until the profile completes.
+
+
+The shared four-port physical candidate is prepared at `67042b3`: Vivado's
+wrapper selects `MVM_PORTS=4, SHARED_QUANT=1`, and its source list includes
+the broadcast/shared quantizer. It retains the inherited 125 MHz common
+clock, two-query attention and three-port head. Configuration checks pass;
+full-layer simulation remains active, and full-design synthesis must establish
+fit before any route/deployment attempt.
+
+The separate combined 125 MHz build has reached post-route optimization.
+Its pre-optimization route report has WNS -1.627 ns and WHS +0.011 ns;
+worst paths include weighted-V rounding/error aggregation, FP32 addition,
+QK rounding and head-control admission. This is not a final timing result,
+and the candidate is not deployable unless the final setup/hold gate passes.
+The second grouped-attention 512-token board repeat reports 1.103858 tok/s
+and 236.298389 seconds TTFT, consistent with the first. The 1024 cases remain
+in progress; no full-profile acceptance claim is made yet.
