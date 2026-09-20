@@ -860,3 +860,17 @@ LUTs against the shared-LUT core. These figures exclude interconnect/top
 and do not establish timing. The new candidate's generated 100 MHz MMCM
 simulation is also running; the CPU audit of completed long-context board
 measurements remains active.
+
+
+The completed grouped-attention profiles now have weight-stream interface
+comparisons for the actual two projection / three head ports at 100 MHz.
+Their weight-only ceiling is 3.741260 tok/s; measured fractions at contexts
+8/32/128/512/1024 are 77.5%/72.0%/55.9%/29.5%/18.1%. The representative head
+uses 44.9% of short-context decode time but 10.5% at context 1024. Time outside
+the head above the projection weight-only minimum grows from 0.059496 to
+1.190921 seconds/token; it includes KV/other traffic, computation, dependencies
+and host overhead, not just compute. Reports are `short-bandwidth-bound.json`
+and `long-bandwidth-bound.json` in the grouped-three result archive. This is
+not a measured sustainable DDR ceiling or a complete DDR-only bound, and it
+does not establish TTFT optimality. Wider projections address short-context
+bandwidth; attention and prefill work remain essential at longer contexts.
