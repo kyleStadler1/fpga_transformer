@@ -828,3 +828,11 @@ three-port head. Its initial physical target is 100 MHz; clock configuration
 checks pass and combined full-layer validation is running. Full fit/timing
 and board acceptance remain required. Higher frequency, tiled prefill and a
 measured practical DDR ceiling remain part of the full performance goal.
+
+
+The DSP projection variant completes full-layer validation (`ce8f8d1`): all
+20 commands / 126 stages / 434,560 BF16 intermediates pass. Per-command
+cycles, DDR counts, errors and stage counts exactly match the preceding
+shared-quantization simulation, confirming that the mapping hint changes
+synthesis rather than RTL behavior. Full synthesis and the combined candidate's
+own full-layer validation remain active.
