@@ -1,21 +1,11 @@
-# Performance development after RC1
+# Performance R&D — paused for RC2 release
 
-Active objective: [PERFORMANCE_GOAL.md](../PERFORMANCE_GOAL.md).
-Development branch: `performance-rc2`. Protected correctness/performance baseline:
-`rc1` / `weighted-v-four-lanes` at `eb18650`. The protected board baseline is
-`~/bitnet-v1-rc1`; startup experiments run in `~/bitnet-performance`. The live
-FPGA runs the combined three-port column-head/two-query attention candidate
-(`fc38b17` hardware source) from `~/bitnet-performance-grouped-three`. All 71
-hardware source hashes match; MMIO/IRQ, measured 100.003 MHz clock and model
-reuse pass. Numerical acceptance and matched performance tests are running.
-The four-port head candidate remains preserved in `~/bitnet-performance-head-four`:
-all five context profiles pass, with 27 independently checked short-context
-CPU token choices. Its long-context CPU audit is running.
-The accepted three-port DSP candidate remains preserved in
-`~/bitnet-performance-head-three`, with passing head/generation fixtures,
-matched contexts 8/32/128 and 27 independent CPU token checks. The earlier
-arithmetic candidate `6dd836c` remains in `~/bitnet-performance-abi2`, with
-completed profiles and CPU token checks at all five contexts.
+R&D is paused by user request on 2026-09-20. The product checkpoint is
+`release-rc2`, using the already validated grouped-attention hardware. See
+[release and future work](rc2-pause.md) and [handoff](../progress.md).
+The unfinished compact-head implementation was stopped during placement.
+The following sections retain chronological experiment history; earlier
+“running” statements are historical, not current job status.
 
 ## First change: fast resident-model startup
 
