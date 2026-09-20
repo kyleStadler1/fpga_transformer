@@ -908,3 +908,29 @@ The independent short-context audit passes all 27 token choices at contexts
 hashes were verified before archiving. This proves token-choice agreement
 for these workloads, not identical CPU logits. The combined shared-DSP
 100 MHz candidate has finished full synthesis; physical timing remains pending.
+
+## Four-port projection timing repair
+
+The unpipelined forced-DSP projection is rejected by source-verified isolated
+routing: WNS -20.767 ns, with 30 DSP ALUs in the worst combinational path.
+Its resource savings alone do not justify full-chip implementation.
+
+`performance-dsp-pipeline` registers every binary reduction level with elastic
+backpressure and packet metadata. Dot tests, 16 reset ages, 190 four-port DMA
+commands, and full public-layer validation pass (20 commands, 126 stages,
+434,560 exact BF16 values). Its isolated synthesis uses 28,699 LUTs, 100 BRAM
+and 800 DSPs; combined DSP demand would exceed the KV260 budget. Its isolated
+route is retained to test the timing effect, not as a deployable candidate.
+
+`performance-dsp-adders` keeps sign selection in LUTs and forces DSP mapping
+only for registered adders. Source-verified isolated synthesis uses 30,935
+LUTs, 19,068 fabric registers, 100 BRAM and 248 DSPs. All 190 DMA commands
+pass. Full-layer validation and isolated 100 MHz routing are still running.
+Full-chip LUT fit remains unproven; do not infer fit from isolated resources.
+
+These experiments preserve the combined candidate's shared activation
+quantizer, four projection ports, grouped attention and weighted-V rounding.
+The deployed grouped-attention chatbot remains unchanged. Next gates are
+final setup/hold timing, complete layer acceptance, full-chip synthesis/route,
+then matched board measurements. Sustainable aggregate DDR measurement and
+multi-token/layer-major prefill remain required parts of the overall goal.
