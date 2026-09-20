@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// Two independent memory ports; the partition controller owns both until drained.
+// Independent memory ports; the partition controller owns all until drained.
 module lm_head_parallel_dma #(parameter integer PORTS=2) (
     input logic clk, resetn,
     input logic cmd_valid,

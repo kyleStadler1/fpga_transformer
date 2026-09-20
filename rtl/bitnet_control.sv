@@ -732,7 +732,7 @@ module bitnet_control (
                               mvm_done && !parent_busy, ddr_done && !parent_busy, dot_out_valid, software_irq};
     wire vec_start = write_execute && awaddr == 16'h0300 && wstrb[0] && wdata[0];
     wire vec_ack = write_execute && awaddr == 16'h0338 && wstrb[0] && wdata[0];
-    // HP2 belongs to the head until all three children drain; otherwise vector DMA.
+    // HP2 belongs to the head until all head children drain; otherwise vector DMA.
     logic [39:0] ve_axi_araddr;
     assign vec_axi_araddr=hc_busy ? hc_axi_araddr[2] : ve_axi_araddr;
     logic [7:0] ve_axi_arlen;
