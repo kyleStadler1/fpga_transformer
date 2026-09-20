@@ -117,6 +117,7 @@ Replace token-major weight rereads with layer-major or tiled prefill. Reuse each
 - removing command, row, and controller bubbles;
 - reducing unnecessary DDR traffic;
 - alternative LM-head representation only as a separately validated model experiment.
+ - Also  try to push FPGA frequency - this should help a lot too
 
 Try combinations, not only isolated changes. A microbenchmark win matters only if it improves the complete chatbot.
 
