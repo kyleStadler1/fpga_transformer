@@ -26,3 +26,7 @@ Three copies would save roughly 1,416 LUTs before integration, less than
 the prior full-chip LUT excess; another reduction is likely required.
 Expanded dot tests pass 564 commands including 414 checkpoint cases;
 checkpoint-backed parallel DMA tests also pass. Isolated routing is running.
+
+Isolated 100 MHz routing passes: setup +1.445 ns and hold +0.064 ns.
+RTL hashes still match the checkpoint-backed dot simulation. This establishes
+standalone timing, not full-chip fit.
