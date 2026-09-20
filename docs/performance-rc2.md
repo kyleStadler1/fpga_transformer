@@ -613,8 +613,11 @@ branch in `b4db01f`. The full layer regression passes 20 commands with 126 check
 and DDR beat counts match the preceding combined design; cycle differences
 include FMA latency and changed alignment with randomized AXI stalls. This
 functional simulation uses a 100 MHz clock; the generated MMCM is checked
-separately. Staged synthesis is running. No full 125 MHz fit, timing or physical
-performance is established.
+separately. Staged synthesis passes (`49bfcf6`); source inputs were reverified. The
+control module alone uses 104,588 LUTs, 52,124 registers, 117.5 BRAM tiles and
+530 DSPs, excluding SmartConnect/top overhead. Implementation is queued
+after the active 100 MHz route. No full 125 MHz timing or physical performance
+is established.
 
 ## Wider projection preparation
 
@@ -631,3 +634,13 @@ HP2/HP3 ownership and full-layer integration are next; the current accelerator
 and physical candidates still use two-port projections. This is not yet a
 measured chatbot performance improvement. See that branch's
 `docs/matvec-four-experiment.md` and source-bound receipts.
+
+The optional four-port projection path is connected in `3720b3e`; HP2 and
+HP3 are borrowed until every projection child drains. Default two-port
+public-control tests pass, and full-layer four-port validation is running.
+Standalone conflict rejection in both directions passes in the separate
+`performance-projection-ownership` branch at `ebc2c51`; merge those test
+changes after the numerical run releases its source snapshot. A standalone
+four-port resource estimate is running from `432503f`, with a two-thread
+synthesis limit. The physical wrapper continues to select two ports pending
+full-layer acceptance and fit assessment.
