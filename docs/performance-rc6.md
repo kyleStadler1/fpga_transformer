@@ -49,9 +49,11 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 Accepted board remains RC5; no RC6 board-throughput claim yet.
 
-**Active synthesis: `performance-rc6-flow-control` at 250 MHz**, RTL `f56fba6`.
+**Full synthesis passed: `performance-rc6-flow-control` at 250 MHz**, RTL `f56fba6`.
 Core synthesis passes with 91,641 LUT, 72,863 FF, 136 BRAM and 624 DSP;
-surrounding IP/top synthesis is still running. The candidate combines two
+full IP/top synthesis also passed. Implementation has not started; an isolated
+`performance-rc6-axi-validate` trial moves AXI command validation behind
+captured fields to address the preceding final route's worst remaining path. The candidate combines two
 measured-path repairs with the issue-round design:
 - Validate captured attention descriptors in the existing preparation cycle;
   valid-command cadence is unchanged. Bounded GROUP_HEADS 1/2/4 tests pass.
