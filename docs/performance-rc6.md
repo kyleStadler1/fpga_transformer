@@ -47,37 +47,21 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 ## Current work
 
-Accepted board remains RC5. No RC6 board-throughput claim yet.
+Accepted board remains RC5; no RC6 board-throughput claim.
 
-**Active implementation: `performance-rc6-bf16-mul` at 250 MHz**, adding exact 8x8
-BF16-significand multiplies in weighted-V, QK dot and RMS squaring to the
-merged-head design. Arithmetic latency and FP32 rounding remain unchanged.
-85,792 partial-equivalence comparisons and bounded weighted-V, QK, grouped-QK
-and full-width vector tests pass. Weighted-V standalone synthesis removes the
-DSP cascade: -365 LUT, -131 FF, -8 DSP, and unplaced 4 ns slack improves from
--0.377 to +0.108 ns. Full synthesis passed; core resources are 95,982 LUT,
-72,425 FF, 136 BRAM and 624 DSP. Post-placement optimization gives -1.025 ns
-setup slack; final routed timing remains unverified. The measured worst paths
-now include AXI burst-size selection feeding address increments, head rounding,
-and control routing. Two bounded, isolated repairs are in progress: registered
-AXI burst preparation (`performance-rc6-axi-issue`) and exact grouped leading-bit/
-sticky rounding (`performance-rc6-round-groups`). Keep only verified repairs;
-do not change the running implementation inputs.
+The `performance-rc6-bf16-mul` 250 MHz implementation completed routing,
+post-route physical optimization, and bitstream generation, then failed its
+strict timing gate. The final `Physopt postRoute` summary is WNS -1.440 ns,
+WHS +0.010 ns, WPWS +0.500 ns; setup misses the -0.20 ns allowance by 1.240 ns.
+The candidate is not approved for deployment. No board run or performance gain
+is claimed. Its final timing, utilization, and input manifest are archived in
+`docs/results/rc6-bf16-mul-route-2026-10-07/`.
 
-The preceding `performance-rc6-head-merged` route was deliberately stopped
-after intermediate setup slack worsened to -1.799 ns. Its placed paths
-identified the repaired multiply and remaining control/reset/rounding paths.
-This is a stopped trial, not a completed timing report or board result.
-The earlier bank-valid 200 MHz candidate failed final setup at -0.306 ns and
-was not deployed. Separate-bank head storage is parked for excessive LUT use.
-
-PL and all four HP interfaces target 250 MHz (16 GB/s aggregate raw capacity).
-At this clock the setup allowance is **0.20 ns maximum**, with nonnegative
-hold/pulse slack and exact board validation. Keep live build inputs frozen.
-After acceptable final timing, run exact board fixtures, matched 8/32-input-token
-profiles and HP telemetry; choose subsequent work from measured stalls.
-Preserve RC5 rollback and all trial receipts. The 75% goal remains unachieved.
-
+Next candidate: `performance-rc6-issue-round`, combining AXI issue preparation
+and grouped rounding (`b5bee23` + `c808804`, cherry-picks `ba1c92f` and
+`40ac1e9`). Full synthesis has just started in
+`.cache/rc6-issue-round-worktree`. Preserve RC5 as the accepted rollback and
+keep the 75% useful-throughput goal unchanged.
 ## Measurement commands
 
 Use `tools.generation_profile --contexts 8 32 --decode-tokens 8 --repeats 2
