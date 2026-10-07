@@ -52,7 +52,11 @@ Accepted board remains RC5; no RC6 board-throughput claim yet.
 **Active full build: `performance-rc6-qk-query` at 250 MHz**, RTL `43adbe3`.
 Core synthesis passed: 91,678 LUT, 73,586 FF, 136 BRAM and 624 DSP.
 Full synthesis passed at 12:41 PDT; implementation is running.
-Build inputs are frozen. Routed timing and board acceptance remain pending.
+Build inputs are frozen. Pre-route setup is −0.858 ns, now led by KV-copy
+address arithmetic and vector BF16 multiplication/round preparation. Routing
+is active; final timing and board acceptance remain pending. A separate
+bounded trial narrows cache slot arithmetic and reuses the exact BF16
+multiplier for BF16-only vector/RoPE products.
 The candidate adds a local query-beat register to the grouped-DMA validation,
 exact RMS/RoPE add-stage splits, and epsilon-add split. Bounded exact QK,
 grouped and single-mode DMA tests pass through 32 input tokens. Query loading
