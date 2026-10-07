@@ -49,10 +49,18 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 Accepted board remains RC5; no RC6 board-throughput claim yet.
 
-**Active full build: `performance-rc6-address-bf16` at 250 MHz**, RTL `4573e56`.
-Core synthesis passed: 91,199 LUT, 73,067 FF, 136 BRAM and 612 DSPs.
-Full synthesis passed at 13:21 PDT; implementation is running.
-Routed timing and FPGA acceptance remain pending.
+**Terminal full build: `performance-rc6-address-bf16` at 250 MHz**, RTL `4573e56`.
+Full synthesis, route, post-route physical optimization and bitstream generation
+completed. The strict timing gate **failed**: final WNS −0.695 ns (12,378
+failing endpoints, TNS −2549.285 ns), against the −0.20 ns allowance; WHS
++0.008 ns and worst pulse-width slack +0.500 ns. The worst setup path is now
+layer/attention control: `sequence_control/FSM_sequential_state_reg[2]` to
+`layer/FSM_sequential_state_reg[0]/CE`, 4.539 ns data delay over 9 logic
+levels (1.528 ns logic, 3.011 ns route). Final utilization is 95,032 LUT,
+82,092 FF, 136 BRAM tiles and 612 DSP. Bitgen success does not clear the
+negative-setup result for export or deployment. No board acceptance or RC6
+throughput claim exists; see the [terminal route receipt](results/rc6-address-bf16-route-2026-10-07/receipt.md).
+
 Bounded exact cache, controller, vector and RoPE tests pass (at most 18 actual
 cache tokens; vector dimensions remain full size). Build inputs are frozen.
 The candidate narrows KV slot-address arithmetic and applies the proven exact
@@ -61,14 +69,20 @@ No rounding or arithmetic-order approximation is introduced.
 
 Standalone KV destination delay drops from 3.783 to 1.347 ns, removing two DSPs.
 Vector and RoPE save another ten DSPs, but their isolated total product delays
-are slightly worse despite shorter logic. Full-chip timing and board gains
-remain unverified; see the [repair receipt](results/rc6-address-bf16-2026-10-07/receipt.md).
+are slightly worse despite shorter logic. Full-chip timing still fails the
+strict gate, and board throughput gains remain unverified; see the [repair
+receipt](results/rc6-address-bf16-2026-10-07/receipt.md).
 
 The preceding query-capture build completed routing and bitstream generation,
 but failed final setup at **−0.988 ns**, hold +0.010 ns. This exceeds the
 −0.20 ns allowance and was not exported or deployed. Its post-place KV DSP
-path motivated this repair. Query capture and the earlier exact pipeline
-changes remain in the candidate; the accepted board remains RC5.
+path motivated this repair. The address-BF16 build improves final WNS by
+0.293 ns, but the limiting path has shifted to layer/attention control. The
+next candidate is `performance-rc6-ddr-pattern`, based on `ded5a6e`; its RTL
+commit is pending, while isolated correctness and cadence/OOC checks pass.
+Do not modify that candidate or deploy either failed-timing bitstream. Query
+capture and the earlier exact pipeline changes remain in the candidate; the
+accepted board remains RC5.
 
 PL and all four HP interfaces target 250 MHz (16 GB/s raw capacity). Require
 final setup no worse than -0.20 ns, nonnegative hold/pulse slack and exact
