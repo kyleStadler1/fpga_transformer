@@ -49,9 +49,10 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 Accepted board remains RC5; no RC6 board-throughput claim yet.
 
-**Active synthesis: `performance-rc6-attn-dma` at 250 MHz**, RTL `9536bbc`.
+**Synthesis complete: `performance-rc6-attn-dma` at 250 MHz**, RTL `9536bbc`.
 Core synthesis passed: 91,697 LUT, 73,274 FF, 136 BRAM, 624 DSP.
-Surrounding IP/top synthesis is pending; implementation has not started.
+Full synthesis passed at 12:28 PDT. Implementation is held for a bounded
+QK query-input register trial against the preceding final critical path.
 This combines the captured AXI validation repair with exact RMS/RoPE add
 ordering/alignment pipeline splits, captured grouped-attention DMA validation,
 and a one-cycle epsilon-add split. Bounded tests pass through 32 input tokens
@@ -61,7 +62,7 @@ RMS/RoPE pipeline latency costs are recorded in the linked receipts.
 The preceding AXI-validation build completed synthesis (core: 91,720 LUT,
 72,890 FF, 136 BRAM, 624 DSP) and reached post-route setup −0.829 ns, hold +0.003 ns and pulse
 +0.500 ns. Setup is outside the −0.20 ns allowance; it will not be deployed.
-Bit generation and the terminal build gate remain pending. No RC6 image is deployed.
+Bit generation completed and the strict build gate failed; no export or deployment. No RC6 image is deployed.
 
 Evidence: [DMA/epsilon](results/rc6-attn-dma-2026-10-07/receipt.md),
 [exact add splits](results/rc6-add-align-2026-10-07/receipt.md),
