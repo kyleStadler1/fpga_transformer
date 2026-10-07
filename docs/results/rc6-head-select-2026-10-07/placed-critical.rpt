@@ -1,0 +1,1222 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Oct  7 05:37:36 2026
+| Host              : kyle-ASUS-Zenbook-S-16-UM5606WA-UM5606WA running 64-bit Ubuntu 24.04.2 LTS
+| Command           : report_timing -max_paths 10 -nworst 1 -file build/placed_probe/critical.rpt
+| Design            : system_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Design State      : Fully Placed
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.133ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.169ns  (logic 1.576ns (25.547%)  route 4.593ns (74.453%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.054ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.937ns = ( 10.937 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.134ns (routing 0.805ns, distribution 1.329ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.171    11.660 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[7]
+                         net (fo=1, routed)           0.034    11.694    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[7]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.134    10.937    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]/C
+                         clock pessimism             -0.359    10.578    
+                         clock uncertainty           -0.062    10.516    
+    SLICE_X15Y148        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.044    10.560    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]
+  -------------------------------------------------------------------
+                         required time                         10.560    
+                         arrival time                         -11.694    
+  -------------------------------------------------------------------
+                         slack                                 -1.133    
+
+Slack (VIOLATED) :        -1.122ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][29]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.158ns  (logic 1.566ns (25.430%)  route 4.592ns (74.570%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.054ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.937ns = ( 10.937 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.134ns (routing 0.805ns, distribution 1.329ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.161    11.650 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[5]
+                         net (fo=1, routed)           0.033    11.683    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[5]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.134    10.937    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][29]/C
+                         clock pessimism             -0.359    10.578    
+                         clock uncertainty           -0.062    10.516    
+    SLICE_X15Y148        FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.044    10.560    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][29]
+  -------------------------------------------------------------------
+                         required time                         10.560    
+                         arrival time                         -11.683    
+  -------------------------------------------------------------------
+                         slack                                 -1.122    
+
+Slack (VIOLATED) :        -1.119ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][30]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.155ns  (logic 1.562ns (25.378%)  route 4.593ns (74.622%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.054ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.937ns = ( 10.937 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.134ns (routing 0.805ns, distribution 1.329ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.157    11.646 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[6]
+                         net (fo=1, routed)           0.034    11.680    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[6]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.134    10.937    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][30]/C
+                         clock pessimism             -0.359    10.578    
+                         clock uncertainty           -0.062    10.516    
+    SLICE_X15Y148        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.044    10.560    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][30]
+  -------------------------------------------------------------------
+                         required time                         10.560    
+                         arrival time                         -11.680    
+  -------------------------------------------------------------------
+                         slack                                 -1.119    
+
+Slack (VIOLATED) :        -1.079ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][27]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.112ns  (logic 1.519ns (24.853%)  route 4.593ns (75.147%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.934ns = ( 10.934 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.131ns (routing 0.805ns, distribution 1.326ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[3])
+                                                      0.114    11.603 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[3]
+                         net (fo=1, routed)           0.034    11.637    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[3]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.131    10.934    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][27]/C
+                         clock pessimism             -0.359    10.575    
+                         clock uncertainty           -0.062    10.513    
+    SLICE_X15Y148        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.044    10.557    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][27]
+  -------------------------------------------------------------------
+                         required time                         10.557    
+                         arrival time                         -11.637    
+  -------------------------------------------------------------------
+                         slack                                 -1.079    
+
+Slack (VIOLATED) :        -1.079ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][28]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.115ns  (logic 1.524ns (24.922%)  route 4.591ns (75.078%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.054ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.937ns = ( 10.937 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.134ns (routing 0.805ns, distribution 1.329ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.119    11.608 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[4]
+                         net (fo=1, routed)           0.032    11.640    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[4]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.134    10.937    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][28]/C
+                         clock pessimism             -0.359    10.578    
+                         clock uncertainty           -0.062    10.516    
+    SLICE_X15Y148        FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.044    10.560    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][28]
+  -------------------------------------------------------------------
+                         required time                         10.560    
+                         arrival time                         -11.640    
+  -------------------------------------------------------------------
+                         slack                                 -1.079    
+
+Slack (VIOLATED) :        -1.070ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][25]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.103ns  (logic 1.511ns (24.758%)  route 4.592ns (75.242%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.934ns = ( 10.934 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.131ns (routing 0.805ns, distribution 1.326ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.106    11.595 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[1]
+                         net (fo=1, routed)           0.033    11.628    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[1]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.131    10.934    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][25]/C
+                         clock pessimism             -0.359    10.575    
+                         clock uncertainty           -0.062    10.513    
+    SLICE_X15Y148        FDRE (Setup_BFF_SLICEL_C_D)
+                                                      0.044    10.557    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][25]
+  -------------------------------------------------------------------
+                         required time                         10.557    
+                         arrival time                         -11.628    
+  -------------------------------------------------------------------
+                         slack                                 -1.070    
+
+Slack (VIOLATED) :        -1.058ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][26]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.091ns  (logic 1.498ns (24.594%)  route 4.593ns (75.406%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.934ns = ( 10.934 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.131ns (routing 0.805ns, distribution 1.326ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
+                                                      0.093    11.582 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[2]
+                         net (fo=1, routed)           0.034    11.616    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[2]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.131    10.934    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][26]/C
+                         clock pessimism             -0.359    10.575    
+                         clock uncertainty           -0.062    10.513    
+    SLICE_X15Y148        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.044    10.557    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][26]
+  -------------------------------------------------------------------
+                         required time                         10.557    
+                         arrival time                         -11.616    
+  -------------------------------------------------------------------
+                         slack                                 -1.058    
+
+Slack (VIOLATED) :        -1.041ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][24]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.074ns  (logic 1.483ns (24.416%)  route 4.591ns (75.585%))
+  Logic Levels:           17  (CARRY8=4 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.051ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.934ns = ( 10.934 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.131ns (routing 0.805ns, distribution 1.326ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.459 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.489    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1_n_0
+    SLICE_X15Y148        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.078    11.567 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][24]_i_1/O[0]
+                         net (fo=1, routed)           0.032    11.599    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][31]_1[0]
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.131    10.934    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y148        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][24]/C
+                         clock pessimism             -0.359    10.575    
+                         clock uncertainty           -0.062    10.513    
+    SLICE_X15Y148        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.044    10.557    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][24]
+  -------------------------------------------------------------------
+                         required time                         10.557    
+                         arrival time                         -11.599    
+  -------------------------------------------------------------------
+                         slack                                 -1.041    
+
+Slack (VIOLATED) :        -1.037ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][23]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.074ns  (logic 1.511ns (24.877%)  route 4.563ns (75.124%))
+  Logic Levels:           16  (CARRY8=3 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.055ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.938ns = ( 10.938 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.135ns (routing 0.805ns, distribution 1.330ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.171    11.565 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/O[7]
+                         net (fo=1, routed)           0.034    11.599    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][23]_0[7]
+    SLICE_X15Y147        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.135    10.938    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y147        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][23]/C
+                         clock pessimism             -0.359    10.579    
+                         clock uncertainty           -0.062    10.517    
+    SLICE_X15Y147        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.044    10.561    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][23]
+  -------------------------------------------------------------------
+                         required time                         10.561    
+                         arrival time                         -11.599    
+  -------------------------------------------------------------------
+                         slack                                 -1.037    
+
+Slack (VIOLATED) :        -1.026ns  (required time - arrival time)
+  Source:                 system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            system_i/control/inst/u_core/bandwidth/outstanding_reg[3][21]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_system_clkgen_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_system_clkgen_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_system_clkgen_0 rise@5.000ns - clk_out1_system_clkgen_0 rise@0.000ns)
+  Data Path Delay:        6.063ns  (logic 1.501ns (24.757%)  route 4.562ns (75.243%))
+  Logic Levels:           16  (CARRY8=3 LUT3=1 LUT4=3 LUT5=2 LUT6=7)
+  Clock Path Skew:        0.055ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.938ns = ( 10.938 - 5.000 ) 
+    Source Clock Delay      (SCD):    5.525ns
+    Clock Pessimism Removal (CPR):    -0.359ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 0.873ns, distribution 1.342ns)
+  Clock Net Delay (Destination): 2.135ns (routing 0.805ns, distribution 1.330ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.229     0.229    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.764     3.031    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.928 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.338     3.266    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.310 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.215     5.525    system_i/reset/U0/slowest_sync_clk
+    SLICE_X28Y158        FDRE                                         r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y158        FDRE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.115     5.640 r  system_i/reset/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=478, estimated)      0.277     5.917    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/lopt
+    SLICE_X27Y159        LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.083     6.000 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/normal_shift[9]_i_3__2/O
+                         net (fo=11, estimated)       0.242     6.242    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/result_fifo_count_reg[1]
+    SLICE_X26Y159        LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     6.323 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2/O
+                         net (fo=8, estimated)        0.123     6.446    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/product_q[15]_i_2__2_n_0
+    SLICE_X25Y159        LUT6 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.057     6.503 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2/O
+                         net (fo=10, estimated)       0.209     6.712    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/leading_q[magnitude][31]_i_2__2_n_0
+    SLICE_X24Y161        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     6.769 f  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/magnitude_q[magnitude][31]_i_3__2/O
+                         net (fo=3, estimated)        0.113     6.882    system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/extracted_valid_reg
+    SLICE_X24Y163        LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.149     7.031 r  system_i/control/inst/u_core/mvm/lane[3].dma/scaler/multiply/reduction[4].last_pipe[4]_i_2__2/O
+                         net (fo=30, estimated)       0.730     7.761    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/result_ready
+    SLICE_X22Y179        LUT6 (Prop_G6LUT_SLICEL_I2_O)
+                                                      0.057     7.818 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[4].last_pipe[4]_i_1__2/O
+                         net (fo=12, estimated)       0.142     7.960    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/p_5_in
+    SLICE_X22Y180        LUT5 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.057     8.017 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/dot/reduction[0].valid_pipe[0]_i_1__2/O
+                         net (fo=10, estimated)       0.420     8.437    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/ready_pipe_0
+    SLICE_X23Y180        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     8.495 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/out_valid_i_1__14/O
+                         net (fo=3, estimated)        0.181     8.676    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/decoder_ready
+    SLICE_X25Y180        LUT4 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.056     8.732 r  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/rom_bank[2].a_reg_i_3__2/O
+                         net (fo=35, estimated)       0.291     9.023    system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/busy_reg
+    SLICE_X25Y174        LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.057     9.080 f  system_i/control/inst/u_core/mvm/lane[3].dma/radix3_path.core/decoder/attn_axi_rready_INST_0_i_5/O
+                         net (fo=19, estimated)       0.235     9.315    system_i/control/inst/u_core/mvm/lane[3].dma/reader/outstanding_reg[0]_0
+    SLICE_X25Y180        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     9.371 r  system_i/control/inst/u_core/mvm/lane[3].dma/reader/attn_axi_rready_INST_0_i_2/O
+                         net (fo=1, estimated)        0.049     9.420    system_i/control/inst/u_core/mvm/controller/mv_axi_rready[3]_22
+    SLICE_X25Y180        LUT6 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.056     9.476 r  system_i/control/inst/u_core/mvm/controller/attn_axi_rready_INST_0/O
+                         net (fo=42, estimated)       0.685    10.161    system_i/control/inst/u_core/mvm/controller/busy_reg_6
+    SLICE_X23Y146        LUT6 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.058    10.219 r  system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14/O
+                         net (fo=1, estimated)        0.772    10.991    system_i/control/inst/u_core/mvm/controller/outstanding[3][0]_i_14_n_0
+    SLICE_X15Y145        CARRY8 (Prop_CARRY8_SLICEL_S[0]_CO[7])
+                                                      0.278    11.269 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2/CO[7]
+                         net (fo=1, estimated)        0.030    11.299    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][0]_i_2_n_0
+    SLICE_X15Y146        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065    11.364 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1/CO[7]
+                         net (fo=1, estimated)        0.030    11.394    system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][8]_i_1_n_0
+    SLICE_X15Y147        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.161    11.555 r  system_i/control/inst/u_core/mvm/controller/outstanding_reg[3][16]_i_1/O[5]
+                         net (fo=1, routed)           0.033    11.588    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][23]_0[5]
+    SLICE_X15Y147        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_system_clkgen_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  system_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, estimated)        0.181     5.181    system_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y86        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  system_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, estimated)        2.510     7.726    system_i/clkgen/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     8.465 r  system_i/clkgen/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, estimated)        0.299     8.764    system_i/clkgen/inst/clk_out1_system_clkgen_0
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     8.803 r  system_i/clkgen/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=108768, estimated)
+                                                      2.135    10.938    system_i/control/inst/u_core/bandwidth/clk
+    SLICE_X15Y147        FDRE                                         r  system_i/control/inst/u_core/bandwidth/outstanding_reg[3][21]/C
+                         clock pessimism             -0.359    10.579    
+                         clock uncertainty           -0.062    10.517    
+    SLICE_X15Y147        FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.044    10.561    system_i/control/inst/u_core/bandwidth/outstanding_reg[3][21]
+  -------------------------------------------------------------------
+                         required time                         10.561    
+                         arrival time                         -11.588    
+  -------------------------------------------------------------------
+                         slack                                 -1.026    
+
+
+
+

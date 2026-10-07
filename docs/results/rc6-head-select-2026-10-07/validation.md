@@ -78,3 +78,25 @@ The queued implementation started automatically after input hash verification.
 This is the combined four-port streaming head, RMS pipeline, banked accumulator,
 six-row QK and registered winner-selection candidate. Routed timing and board
 acceptance remain pending.
+
+## Placed timing diagnosis
+
+The archived fully placed checkpoint report (2026-10-07 05:37 PDT) shows the
+worst setup path from reset output `ACTIVE_LOW_PR_OUT_DFF[0]` to
+`bandwidth.outstanding[3][31]`: -1.133 ns slack, 17 logic levels, and 6.169 ns
+data-path delay. The `placed-critical.rpt`, `placed-summary.rpt`, and
+`placed-run.tcl` files are archived here with SHA-256 values
+`3dc645546e9e73bbaf695ac92883389c9450fbe7a3f8a520055f76934caff281`,
+`41e2bd3157caee2d3756e78fb2c923ce83b935bcacf395436e2e94cef565457f`, and
+`0f50dce29556bbd379c868dc5f4ef62b61fa693ebf7af23b0d396d3fcbc2512d`.
+The source binding is `rtl/axi_bandwidth_monitor.sv` SHA-256
+`b2ebd3ab159de9be0a5ae89f3a96c8e611ab71f071fce2503ed0f2ee598c9f11`; the
+input manifest SHA-256 is
+`0d014433c354d34bfca1fd9f8a84953a1003a3e830c4074f83747150b398acbc`.
+These are placed estimates from an intermediate checkpoint, not final routed
+timing.
+
+The next candidate combines the eight-bit passive monitor change `019a906`
+(reader outstanding limit configured to eight) with bank-valid storage change
+`679641e`. These alter monitoring/state representation and do not change
+arithmetic. This diagnosis does not establish a result for either change.
