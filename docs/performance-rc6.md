@@ -49,21 +49,27 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 Accepted board remains RC5; no RC6 board-throughput claim yet.
 
-**Active full build: `performance-rc6-qk-query` at 250 MHz**, RTL `43adbe3`.
-Core synthesis passed: 91,678 LUT, 73,586 FF, 136 BRAM and 624 DSP.
-Full synthesis passed at 12:41 PDT; implementation is running.
-Build inputs are frozen. Pre-route setup is −0.858 ns, now led by KV-copy
-address arithmetic and vector BF16 multiplication/round preparation. Routing
-is active; final timing and board acceptance remain pending. A separate
-bounded trial narrows cache slot arithmetic and reuses the exact BF16
-multiplier for BF16-only vector/RoPE products.
-The candidate adds a local query-beat register to the grouped-DMA validation,
-exact RMS/RoPE add-stage splits, and epsilon-add split. Bounded exact QK,
-grouped and single-mode DMA tests pass through 32 input tokens. Query loading
-retains one beat/cycle and overlaps the final query write with key loading.
-Its isolated query-enable path drops from 1.163 to 0.864 ns; standalone worst
-slack is essentially unchanged (+0.175 to +0.170 ns). Full routed benefit
-remains unverified.
+**Terminal full build: `performance-rc6-qk-query` at 250 MHz**, RTL `a7fcc04`.
+Full synthesis, route, post-route physical optimization and bitstream
+generation completed. The final strict timing gate **failed**: WNS −0.988 ns
+(16,048 failing endpoints, TNS −3634.946 ns), versus the permitted −0.20 ns;
+WHS +0.010 ns and worst pulse-width slack +0.500 ns. The worst setup path is
+inside vector BF16 round preparation (`second_prepared[shift][3]` to
+`second_prepared_reg[shift][8]`), 4.662 ns data delay with 14 logic levels
+(2.291 ns logic, 2.371 ns routing). The bitstream is evidence of completed
+bitgen only; the failed gate prohibits export/deployment. Final resources are
+95,460 LUT, 82,562 FF, 136 BRAM tiles and 624 DSP. No board acceptance or RC6
+throughput claim exists.
+
+The candidate adds a local query-beat register to grouped-DMA validation and
+exact RMS/RoPE/epsilon add-stage splits. Bounded exact QK, grouped and
+single-mode DMA tests pass through 32 input tokens. Query loading retains one
+beat/cycle and overlaps the final query write with key loading. Its isolated
+query-enable path drops from 1.163 to 0.864 ns; standalone worst slack is
+essentially unchanged (+0.175 to +0.170 ns). Full routed results are archived
+in [the terminal query-route receipt](results/rc6-qk-query-route-2026-10-07/receipt.md).
+The next candidate is `performance-rc6-address-bf16` in its isolated worktree;
+the RTL change is pending.
 
 The combined predecessor passed full synthesis (91,697 LUT, 73,274 FF,
 136 BRAM, 624 DSP). Its implementation was held for the query-register cut.
