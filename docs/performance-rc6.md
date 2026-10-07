@@ -6,7 +6,9 @@ installations and bitstreams. Main stays stable.
 ## Goal and evidence
 
 Reach **at least 75% of the user's 19 GB/s DDR reference: 14.25 GB/s**,
-with a substantial measured tok/s gain and correct output. Report whole-decode
+with a substantial measured tok/s gain and correct output. Target **200 MHz or
+higher** for PL and AXI; choose frequency and width together for measured tok/s.
+Report whole-decode
 useful weight bytes/time, observed HP read/write traffic, and active-port
 utilization separately. HP transfers are not physical DDR command counters;
 extra/redundant traffic must not be used to inflate the useful-throughput result.
