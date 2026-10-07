@@ -100,3 +100,9 @@ The next candidate combines the eight-bit passive monitor change `019a906`
 (reader outstanding limit configured to eight) with bank-valid storage change
 `679641e`. These alter monitoring/state representation and do not change
 arithmetic. This diagnosis does not establish a result for either change.
+
+Implementation was deliberately stopped before final routing on 2026-10-07
+after the registered telemetry and compact head-valid fixes passed bounded
+tests. This avoids completing a superseded congested trial containing the
+diagnosed monitor input path. No final timing or board acceptance is claimed.
+Active combined build: `performance-rc6-bank-valid`.
