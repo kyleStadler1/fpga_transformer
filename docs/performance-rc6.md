@@ -49,25 +49,17 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 ## Current work
 
-Accepted board remains RC5. No RC6 board-throughput claim yet.
+Accepted board remains RC5; no RC6 board-throughput claim.
 
-**Active build: `performance-rc6-bank-valid`**, full synthesis and implementation
-in one run. It combines four-port streaming head, pipelined RMS, banked integer
-accumulation, six-row QK, registered winner selection, compact per-bin valid
-bits, and registered passive HP telemetry with an 8-bit burst tracker.
+The 200 MHz bank-valid candidate has a final post-route-physopt result of WNS
+-0.306 ns, WHS +0.009 ns, and WPWS +1.000 ns. Setup misses the explicit
+-0.25 ns allowance by 0.056 ns, and the strict timing gate exited with failure.
+This candidate is rejected for deployment. No board run or performance gain is
+claimed. The timing and placed-utilization evidence is archived in
+`docs/results/rc6-bank-valid-route-2026-10-07/`.
 
-Exact bounded tests pass. The valid-bit dot probe saves 577 LUTs and 1,290 FFs
-per head versus epoch tags, retaining 94 DSPs; standalone timing is only an
-estimate. Monitor/MMIO tests confirm the delayed samples preserve window counts;
-final counts and drain flags settle within two clocks after activity ends.
-
-Older RMS and head-select routing trials were deliberately stopped after
-critical-path evidence identified changes now included here. Their intermediate
-reports are retained; neither trial was deployed. Keep current build inputs
-frozen. After acceptable final timing: exact board fixtures, 8/32-input-token
-profiles and HP telemetry. Choose further clock/compute changes from measured
-bottlenecks; preserve RC5 rollback and the unchanged 75% goal.
-
+Next selected trial: `performance-rc6-head-merged` at 250 MHz. Preserve RC5 as
+the accepted rollback and keep the 75% useful-throughput goal unchanged.
 ## Measurement commands
 
 Use `tools.generation_profile --contexts 8 32 --decode-tokens 8 --repeats 2
