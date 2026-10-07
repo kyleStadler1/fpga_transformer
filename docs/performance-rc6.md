@@ -62,7 +62,11 @@ in `docs/results/rc6-rms-pipeline-2026-10-07/`. Implementation launched at
 A separate banked-head candidate passed bounded exact tests and saves 64 DSPs
 per dot engine in matched standalone synthesis, costing 1,577 LUTs and 4,798
 registers. Its full synthesis is running; keep it separate from the routing
-candidate. No RC6 board throughput or DDR-utilization gain is claimed yet.
+candidate. A separate `performance-rc6-qk-six` experiment interleaves six
+independent QK rows through the existing FP32 pipeline to remove four idle
+issue cycles out of six; exact arithmetic and short tail/backpressure tests
+are required before any build. No RC6 board throughput or DDR-utilization
+gain is claimed yet.
 
 ## Measurement commands
 
