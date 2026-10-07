@@ -53,7 +53,11 @@ Accepted board remains RC5; no RC6 board-throughput claim yet.
 Started 2026-10-07 at 11:40 PDT; synthesis then implementation run serially.
 Core synthesis passed: 91,720 LUT, 72,890 FF, 136 BRAM, 624 DSP.
 Full synthesis passed at 11:48 PDT; implementation is running.
-Routed timing and board acceptance remain pending.
+Routing is running. Post-physical-optimization setup is −0.603 ns;
+routed timing and board acceptance remain pending. The worst remaining
+path is grouped-attention DMA command validation (15 logic levels), so the
+next isolated candidate moves that check into its existing preparation cycle
+and retains the bounded, exact RMS/RoPE add-stage split.
 Captured AXI command validation removes the direct parent-command-to-busy
 path while preserving valid transfer cadence (512 beats: reader 514 / writer
 515 cycles). Bounded AXI and vector-DMA checks pass; isolated synthesis is
