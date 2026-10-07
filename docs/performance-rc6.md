@@ -47,28 +47,18 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 ## Current work
 
-Accepted board remains RC5. No RC6 board-throughput claim yet.
+Accepted board remains RC5; no RC6 board-throughput claim.
 
-**Active implementation: `performance-rc6-head-merged` at 250 MHz.** Full
-synthesis passed. Core: 96,798 LUT, 72,784 FF, 136 BRAM, 646 DSP. Versus the
-scale-only 250 MHz core: +1,205 LUT, -11,144 FF and -316 DSP. Merged ping-pong
-LUTRAM holds two head rows while seven shared tree adders finalize columns;
-input stays II=1. Exact short engine/DMA/continuous-stream tests pass.
-The candidate also includes four-port head ownership, pipelined RMS, six-row
-QK with exact single-DSP scaling, registered winner selection and HP telemetry.
+The merged-head 250 MHz implementation was deliberately stopped during Phase
+5.2 after an intermediate Phase 5.1 estimate of WNS -1.799 ns, TNS
+-22,028.141 ns, and WHS -0.065 ns. This is not final routed timing or a
+completed deployment decision. The placed-stage evidence and stop log are
+archived in `docs/results/rc6-head-merged-route-2026-10-07/`.
 
-PL and all four HP interfaces target 250 MHz (16 GB/s aggregate raw capacity).
-At this clock the setup allowance is **0.20 ns maximum**, with nonnegative
-hold/pulse slack and exact board validation. Keep build inputs frozen; after
-acceptable final timing, run exact board fixtures, matched 8/32-input-token
-profiles and HP telemetry. Select subsequent changes from measured stalls.
-
-The bank-valid 200 MHz candidate failed final timing at -0.306 ns setup,
-+0.009 ns hold and +1.000 ns pulse slack; it was not deployed. The separate-bank
-prototype `6275992` is parked for excessive LUT use. The scale-only 250 MHz
-candidate passed synthesis but was superseded before implementation. Preserve
-these receipts and the RC5 rollback; the unchanged 75% goal remains unachieved.
-
+Next selected candidate: `performance-rc6-bf16-mul`, with the exact BF16
+multiply repair validated and a new full synthesis running. No board run or
+performance gain is claimed. Preserve RC5 as the accepted rollback and keep
+the 75% useful-throughput goal unchanged.
 ## Measurement commands
 
 Use `tools.generation_profile --contexts 8 32 --decode-tokens 8 --repeats 2
