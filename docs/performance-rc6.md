@@ -78,11 +78,13 @@ but failed final setup at **−0.988 ns**, hold +0.010 ns. This exceeds the
 −0.20 ns allowance and was not exported or deployed. Its post-place KV DSP
 path motivated this repair. The address-BF16 build improves final WNS by
 0.293 ns, but the limiting path has shifted to layer/attention control. The
-next candidate is `performance-rc6-ddr-pattern`, based on `ded5a6e`; its RTL
-commit is pending, while isolated correctness and cadence/OOC checks pass.
-Do not modify that candidate or deploy either failed-timing bitstream. Query
-capture and the earlier exact pipeline changes remain in the candidate; the
-accepted board remains RC5.
+current next branch is `performance-rc6-weight-buffer` at `83e646b`; it contains
+DDR-pattern work (`b56f468`), the matvec weight FIFO (`f6bc166`), and divider
+cherry-pick `0597928`. The current worst layer path is being repaired on the
+separate `performance-rc6-layer-validate` branch by `rc6_divide_stage`, based
+on `88650f5`. Do not deploy either failed-timing bitstream. Query capture and
+the earlier exact pipeline changes remain in the candidate; the accepted
+board remains RC5.
 
 PL and all four HP interfaces target 250 MHz (16 GB/s raw capacity). Require
 final setup no worse than -0.20 ns, nonnegative hold/pulse slack and exact
