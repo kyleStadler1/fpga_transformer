@@ -47,29 +47,22 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 ## Current work
 
-Accepted board remains RC5. No RC6 board-throughput claim yet.
+Accepted board remains RC5; no RC6 board-throughput claim.
 
-**Active implementation: `performance-rc6-issue-round` at 250 MHz**, combining exact
-BF16 multiply specialization, registered AXI burst preparation and grouped
-LM-head rounding. The combined head-DMA test passes 37 commands. Standalone
-64-beat AXI transfers add one startup clock without measured steady-state loss;
-rounder OOC LUTs fall 2,461→1,283 per lane, with unchanged exact results and
-pipeline depth. Combined core synthesis passes with 91,820 LUT, 72,968 FF,
-136 BRAM and 624 DSP. Full synthesis passed; implementation remains live in
-Phase 5.1 global rerouting. The fresh post-place probe reports -0.871 ns WNS,
-not final routed timing. AXI issue/address and head-rounding families no longer
-appear in its top-30 worst paths. The current worst path is matvec result FIFO
-through scaler, dot and decoder ready logic into AXI RREADY (4.613 ns, 13 LUT
-levels, 79.4% estimated route); workspace-to-attention validation is next at
--0.870 ns. The probe receipt is archived in
-`docs/results/rc6-issue-round-2026-10-07/postphys-probe/`.
+The `performance-rc6-issue-round` implementation completed routing and bitstream
+generation, then failed the strict timing gate. Its final 250 MHz `Physopt
+postRoute` result is WNS -1.102 ns, WHS +0.001 ns, WPWS +0.500 ns; setup misses
+the -0.20 ns allowance by 0.902 ns. The worst path is attention state to reader
+busy control (4.780 ns data, 11 logic levels, 3.313 ns routing). This candidate
+is not approved for deployment. No board run or performance gain is claimed.
+The final reports and input manifest are archived in
+`docs/results/rc6-issue-round-route-2026-10-07/`.
 
-Two isolated follow-ups are active: root validated captured-attention
-validation fix `aeb4fb5` (not integrated), and a separate two-entry, 33-bit
-core-result FIFO is being implemented to break the matvec ready chain. Keep
-running implementation inputs frozen until those changes are selected and
-integrated. No board run or performance gain is claimed.
-
+Next candidate: `performance-rc6-flow-control`, RTL base `f56fba6`, combining
+the captured-attention validation fix and matvec result FIFO. Core synthesis
+passed at 91,641 LUTs, 72,863 FFs, 136 BRAM, and 624 DSPs; full synthesis is
+still running. Preserve RC5 as the accepted rollback and keep the 75% useful-
+throughput goal unchanged.
 The preceding BF16-only candidate completed routing and bitstream generation
 but failed final setup timing: WNS -1.440 ns, WHS +0.010 ns, WPWS +0.500 ns.
 It was not deployed. Preserve RC5; the 75% useful-throughput goal remains
