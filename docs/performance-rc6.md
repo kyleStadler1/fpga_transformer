@@ -44,7 +44,7 @@ Root owns architecture; Sol high handles chosen heavy RTL; Luna high handles
 scripts, verification and bounded evidence audits. No speculative worker sprawl.
 
 Keep the explicit setup allowance (0.25 ns at 200 MHz) and nonnegative
-hold/pulse-width requirements. Reassess the bound before raising frequency;
+hold/pulse-width requirements. Reassess the bound before raising frequency.
 Record the actual analyzed process/voltage/temperature corner; do not assume
 temperature alone explains negative slack or relax constraints to conceal it.
 Label an accepted exception **board-validated, not timing-closed**. Board correctness is not
@@ -52,17 +52,17 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 ## Current work
 
-Four-port head and passive command-window counters are committed in `6b38743`.
-Bounded ownership/arithmetic/monitor checks passed. The latest core-only
-`system_control_0` synthesis report records 95,495 LUTs, 77,593 registers,
-136 BRAM tiles and 1,220 DSPs; the report and complete source hash manifest
-are archived in `docs/results/rc6-rms-pipeline-2026-10-07/`. Full-chip synthesis
-was still running when this report was captured, so this is not full-device fit,
-routed timing or timing closure. Reuse arithmetic rather than adding more
-expensive lanes. An isolated streaming-head candidate also passed exact bounded
-engine/DMA checks and a continuous-row II=1 check. Check its resource fit next
-and route that stronger candidate if it fits; retain this synthesized core as
-fallback. No RC6 bitstream, board result or DDR-utilization improvement is claimed.
+The combined four-port streaming head, passive HP counters and pipelined RMS
+candidate passed full synthesis on 2026-10-07. Core utilization is 95,495 LUTs,
+77,593 registers, 136 BRAM tiles and 1,220 DSPs; receipts and input hashes are
+in `docs/results/rc6-rms-pipeline-2026-10-07/`. Implementation launched at
+04:31 PDT in `performance-rc6-rms-pipeline`; exact board checks and matched
+8/32-input-token profiles follow acceptable routed timing.
+
+A separate banked-head candidate passed bounded exact tests and saves 64 DSPs
+per dot engine in matched standalone synthesis, costing 1,577 LUTs and 4,798
+registers. Its full synthesis is running; keep it separate from the routing
+candidate. No RC6 board throughput or DDR-utilization gain is claimed yet.
 
 ## Measurement commands
 

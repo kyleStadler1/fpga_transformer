@@ -54,3 +54,8 @@ complete source hash manifest is `synthesis-inputs.json` (SHA-256
 At capture time, full-chip synthesis was still running. No implementation,
 timing, full-context, or board result is claimed. A fresh 200 MHz implementation
 must establish the actual full-device resource and routing cost.
+
+Follow-up: full synthesis exited successfully at 04:30:44 PDT on 2026-10-07
+(`build/rc6-rms-console.log`); `tools/control_build.py inputs` passed before
+implementation launched at 04:31:10. Implementation is pending; no routed
+timing or board result yet.
