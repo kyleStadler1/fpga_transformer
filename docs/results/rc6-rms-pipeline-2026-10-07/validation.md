@@ -57,5 +57,27 @@ must establish the actual full-device resource and routing cost.
 
 Follow-up: full synthesis exited successfully at 04:30:44 PDT on 2026-10-07
 (`build/rc6-rms-console.log`); `tools/control_build.py inputs` passed before
-implementation launched at 04:31:10. Implementation is pending; no routed
-timing or board result yet.
+implementation launched at 04:31:10. The live implementation is now routing;
+no routed final timing or board result is available in this receipt.
+
+## Placed timing diagnosis
+
+An intermediate placed checkpoint was inspected on 2026-10-07 with Vivado
+2025.2. The worst setup path is from `head_dma/controller/enabled_reg[0]` to
+`head_dma/controller/selected_token_reg[13]`: -1.204 ns slack, 15 logic levels,
+and 5.881 ns data-path delay. The reports and probe Tcl are archived as
+`placed-critical.rpt`, `placed-summary.rpt`, and `placed-run.tcl`. These are
+placed estimates from `system_wrapper_placed.dcp`, not final routed timing.
+
+Root selected the isolated `performance-rc6-head-select` fix: a balanced,
+registered pairwise argmax that preserves existing tie behavior. This is a
+chosen repair direction, not a measured implementation result. The source
+binding is `rtl/lm_head_stream_dot.sv` SHA-256
+`b08194521f72b40f4498a6f79b9ccccedf2b104a0a493f4c2e29efd9ee994adf`; the
+input manifest `synthesis-inputs.json` SHA-256 is
+`b7ce58a12e3d36fe4ad3847d1d2ed45b91a68dc405506e69fde95ed886ef1c7a`.
+Archived report hashes: `placed-critical.rpt`
+`42d5af8eee99e3fb51b3a992f99a07ab94ecb38b90c15cff2d696129821b029a`,
+`placed-summary.rpt` `5acf91bd835169ba481524d32bc0ec16fab404bbdb6aa4957e549a33d56d8de5`,
+and `placed-run.tcl`
+`0f50dce29556bbd379c868dc5f4ef62b61fa693ebf7af23b0d396d3fcbc2512d`.
