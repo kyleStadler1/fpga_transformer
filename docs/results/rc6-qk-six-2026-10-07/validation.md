@@ -70,3 +70,18 @@ Archived probe inputs/reports:
 - `core-qk-utilization.rpt`: `7cb565df9c6eae553ee0e3f0b4fb391685d6b4f1e11a969370e4b7ae7eb3f32e`
 - `core-qk-timing.rpt`: `1af8d3d0487104db4eb09892c22b00eabcbcef9812d75fe81783666bd6a2be57`
 - `core-qk-result.json`: `3cc283250db65ce8859339a886ae5d4e36901b83085813a9ed5d36fa7f65a624`
+
+## Core-only integrated synthesis receipt
+
+The current `system_control_0` core utilization report (Vivado 2025.2,
+`xck26-sfvc784-2LV-c`, 2026-10-07 04:56:27) records 98,749 LUTs, 89,186
+flip-flops, 136 BRAM tiles, and 964 DSPs. Compared with the banked-head core
+receipt (100,355 LUTs, 96,834 flip-flops, 136 BRAM tiles, 964 DSPs), this is
+-1,606 LUTs, -7,648 flip-flops, unchanged BRAM, and unchanged DSPs. This is
+the core report only; full-design synthesis jobs were still running at capture.
+No full-chip fit, routed timing, or board result is claimed.
+
+The archived report SHA-256 is
+`b440c1f5b6f3f7f65f5d31978c15e220c4de00239cb9a1983a39b92f94e11bc9`; its
+build input manifest `synthesis-inputs.json` SHA-256 is
+`d5b332d2c49c7f9a907746ee9ee4e64a610d5772b9087a40db082a1394ddfe2c`.
