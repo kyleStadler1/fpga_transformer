@@ -20,15 +20,18 @@ is necessary even with perfect compute. At 250 MHz, their ceiling is 16 GB/s.
 ## Architecture sequence
 
 - Give LM head all four HP ports while it owns memory; retain exact arithmetic.
-  Add passive per-port traffic/backpressure counters over generation commands.
-- Remove head row-finalization bubbles with overlapped accumulation/finalization
-  if measured stalls justify it; buffer memory returns where this hides gaps.
+  This is present in the RC6 candidate, with passive per-port generation
+  counters; board throughput is still unmeasured.
+- The streaming LM head overlaps row accumulation with exact finalization and
+  accepts one weight beat per cycle in bounded simulation; routed timing failed
+  for the current combined candidate.
 - Localize high-fanout controls, pipeline critical paths, and raise frequency
   toward 250 MHz or higher as fit/timing allow. Evaluate width and FMAX together.
-- Pipeline RMS cascade additions across its existing 32 independent lanes
-  (currently serialized); preserve per-lane FP order and flush boundaries.
-- Pipeline serialized attention work; preserve FP operation order. Use measured
-  stage/port stalls to choose QK, softmax or weighted-V changes.
+- The candidate includes the II1 RMS body reducer and six-row QK interleave;
+  bounded simulations show lower reducer/QK cycles, but no board savings are
+  established. Preserve FP order and measure the remaining attention phases.
+- Use generation stage and HP telemetry to choose further attention, memory,
+  or control work.
 - Compare useful throughput and exact outputs against RC5 after each candidate.
   A faster intermediate candidate is progress, not completion of the 75% goal.
 
@@ -49,26 +52,21 @@ temperature qualification. Keep the working Vivado project and source hashes.
 
 Accepted board remains RC5; no RC6 board-throughput claim yet.
 
-**Active full build: `performance-rc6-axi-validate` at 250 MHz**, RTL `47d803d`.
-Started 2026-10-07 at 11:40 PDT; synthesis then implementation run serially.
-Core synthesis passed: 91,720 LUT, 72,890 FF, 136 BRAM, 624 DSP.
-Full synthesis passed at 11:48 PDT; implementation is running.
-Routing is running. Post-physical-optimization setup is −0.603 ns;
-routed timing and board acceptance remain pending. The worst remaining
-path is grouped-attention DMA command validation (15 logic levels), so the
-next isolated candidate moves that check into its existing preparation cycle
-and retains the bounded, exact RMS/RoPE add-stage split.
-Captured AXI command validation removes the direct parent-command-to-busy
-path while preserving valid transfer cadence (512 beats: reader 514 / writer
-515 cycles). Bounded AXI and vector-DMA checks pass; isolated synthesis is
-not proof of routed timing. [Repair evidence](results/rc6-axi-validate-2026-10-07/validation.md).
+**Terminal result: `performance-rc6-axi-validate` at 250 MHz failed the strict
+timing gate.** Route, post-route physical optimization, and bitgen completed,
+but the final build gate rejected WNS −0.829 ns (TNS −4223.842 ns); setup also
+misses the −0.20 ns RC6 allowance. WHS is +0.003 ns, THS 0, and worst pulse
+slack +0.500 ns. The bitstream was generated but not exported or deployed.
+Final utilization is 95,475 LUT, 81,808 FF, 136 BRAM, and 624 DSP. The worst
+path moved after post-route optimization to grouped-attention FSM state → QK
+head-0 query enable, with 87.8% route delay. [Final routed receipt and reports](results/rc6-axi-validate-route-2026-10-07/validation.md).
 
-This includes captured attention validation and a two-entry matvec result
-FIFO. Their combined predecessor completed full synthesis with core usage
-91,641 LUT, 72,863 FF, 136 BRAM and 624 DSP; implementation was held for
-this AXI repair. The preceding issue-round build finished routing at setup
-−1.102 ns, hold +0.001 ns, pulse +0.500 ns and was rejected. Its worst path
-crossed parent command logic and AXI validation. No RC6 image is deployed.
+Captured AXI command validation preserved valid 512-beat cadence (reader 514 /
+writer 515 cycles); bounded AXI and vector-DMA checks passed. No RC6 image is
+deployed. The next candidate is `performance-rc6-attn-dma`, RTL `9536bbc`; its
+worktree and synthesis are managed separately. Keep this candidate's strict
+timing failure recorded even if a future export path permits a negative-setup
+image.
 
 PL and all four HP interfaces target 250 MHz (16 GB/s raw capacity). Require
 final setup no worse than -0.20 ns, nonnegative hold/pulse slack and exact
