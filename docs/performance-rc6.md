@@ -62,9 +62,11 @@ measured-path repairs with the issue-round design:
   including full-buffer stalls, distinct row ordering and drain-on-completion.
 
 The preceding issue-round candidate passed synthesis (core: 91,820 LUT,
-72,968 FF, 136 BRAM, 624 DSP) and is finishing routing. Its post-placement
+72,968 FF, 136 BRAM, 624 DSP), completed routing/bitstream generation,
+and failed final setup at -1.102 ns (hold +0.001 ns, pulse +0.500 ns). Its post-placement
 worst paths are matvec backpressure (-0.871 ns) and attention validation
-(-0.870 ns); routed estimates remain outside acceptance. The BF16-only
+(-0.870 ns). The final worst path is attention command selection through
+AXI reader overflow validation to busy, targeted by the pending trial. The BF16-only
 predecessor failed final setup at -1.440 ns. Neither has been deployed.
 
 PL and all four HP interfaces target 250 MHz (16 GB/s raw capacity). Require
