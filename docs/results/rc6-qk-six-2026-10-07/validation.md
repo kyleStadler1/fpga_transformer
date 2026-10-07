@@ -85,3 +85,9 @@ The archived report SHA-256 is
 `b440c1f5b6f3f7f65f5d31978c15e220c4de00239cb9a1983a39b92f94e11bc9`; its
 build input manifest `synthesis-inputs.json` SHA-256 is
 `d5b332d2c49c7f9a907746ee9ee4e64a610d5772b9087a40db082a1394ddfe2c`.
+
+Full synthesis completed successfully at 05:05:17 PDT on 2026-10-07
+(`build/rc6-qk-six-console.log`, process exit 0); build input hashes still match.
+The queued `performance-rc6-head-select` full synthesis then started. It adds
+the verified winner-selection pipeline before the next implementation trial.
+No QK-six board or routed timing acceptance is claimed.
