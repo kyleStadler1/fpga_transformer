@@ -79,3 +79,19 @@ source SHA-256 is `a9019b6cd3a4d73dc44cd423a3082442b4f29d6ec27db348b2feaa9b1884f
 A separate full banked-design synthesis was still running when these reports
 were captured. No integrated resource-fit, route, board, or full-vocabulary
 result is claimed.
+
+## Core-only integrated synthesis receipt
+
+The current `system_control_0` synthesized-core utilization report (Vivado
+2025.2, `xck26-sfvc784-2LV-c`, 2026-10-07 04:38:58) records 100,355 LUTs,
+96,834 flip-flops, 136 BRAM tiles, and 964 DSPs. Against the RC6 RMS core
+receipt (95,495 LUTs, 77,593 flip-flops, 136 BRAM tiles, 1,220 DSPs), the
+change is +4,860 LUTs, +19,241 flip-flops, no BRAM change, and -256 DSPs.
+This is the integrated core report only; full-design IP synthesis jobs were
+still running at capture time. It does not establish full-chip fit, route,
+timing closure, or board behavior.
+
+The report is archived as `core-utilization-synth.rpt` (SHA-256
+`96588444141c6f52ed1a2877ae11b0d59cec8f91fc39e83b2ba6142fb96a06a1`); the
+build source hash manifest is `synthesis-inputs.json` (SHA-256
+`e7b52067bc2cae55161052d3169db7dfe5e52af7c19bc3168b0f50830a8c8027`).
