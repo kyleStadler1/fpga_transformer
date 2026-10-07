@@ -42,5 +42,15 @@ SHA-256 hashes for the verified candidate and tests:
 | Quick trace `vectors.txt` | `0c79cff43a174352f10feafeadc69057288a65c69a36428aad29d5203805ae31` |
 | Model trace `model_vectors.npz` | `f506208fd64062a1c688db4994f92814081124ed45ebb2d6362a21f504041b3e` |
 
-No synthesis, timing, full-context run, or board action was performed. A fresh
-200 MHz implementation must establish the actual resource and routing cost.
+The Vivado 2025.2 core IP synthesis report (`system_control_0`, device
+`xck26-sfvc784-2LV-c`) records 95,495 LUTs, 77,593 flip-flops, 136 BRAM tiles,
+and 1,220 DSPs. This is a core-only synthesized utilization report. It is not
+the full block design, routed implementation, timing closure, or board result.
+The report is archived as `core-utilization-synth.rpt` (SHA-256
+`a77476e45beb5ab492dbc9ae930e6fcbc37b86fc693aa83904aae25f673f335d`); the
+complete source hash manifest is `synthesis-inputs.json` (SHA-256
+`b7ce58a12e3d36fe4ad3847d1d2ed45b91a68dc405506e69fde95ed886ef1c7a`).
+
+At capture time, full-chip synthesis was still running. No implementation,
+timing, full-context, or board result is claimed. A fresh 200 MHz implementation
+must establish the actual full-device resource and routing cost.

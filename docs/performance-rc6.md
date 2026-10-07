@@ -6,7 +6,10 @@ installations and bitstreams. Main stays stable.
 ## Goal and evidence
 
 Reach **at least 75% of the user's 19 GB/s DDR reference: 14.25 GB/s**,
-with a substantial measured tok/s gain and correct output. Report whole-decode
+with a substantial measured tok/s gain and correct output at **200 MHz or higher**.
+Treat 200 MHz as the floor, not a ceiling; prioritize measured tok/s and lean
+development over eliminating a tiny negative setup margin within the allowance below.
+Report whole-decode
 useful weight bytes/time, observed HP read/write traffic, and active-port
 utilization separately. HP transfers are not physical DDR command counters;
 extra/redundant traffic must not be used to inflate the useful-throughput result.
@@ -42,20 +45,24 @@ scripts, verification and bounded evidence audits. No speculative worker sprawl.
 
 Keep the explicit setup allowance (0.25 ns at 200 MHz) and nonnegative
 hold/pulse-width requirements. Reassess the bound before raising frequency;
-never call a negative-setup build timing-closed. Board correctness is not
+Record the actual analyzed process/voltage/temperature corner; do not assume
+temperature alone explains negative slack or relax constraints to conceal it.
+Label an accepted exception **board-validated, not timing-closed**. Board correctness is not
 temperature qualification. Keep the working Vivado project and source hashes.
 
 ## Current work
 
 Four-port head and passive command-window counters are committed in `6b38743`.
-Bounded ownership/arithmetic/monitor checks and full synthesis passed
-(`build/rc6-head4-console.log`). Core synthesis fits at 94,884 LUTs,
-76,911 registers, 136 BRAM tiles and 1,220 DSPs; full-chip implementation
-is still pending. Reuse arithmetic rather than adding more expensive lanes.
-An isolated streaming-head candidate also passed exact bounded engine/DMA
-checks and a continuous-row II=1 check. Check its resource fit next and route
-that stronger candidate if it fits; retain this synthesized design as fallback.
-No RC6 bitstream, board result or DDR-utilization improvement is claimed yet.
+Bounded ownership/arithmetic/monitor checks passed. The latest core-only
+`system_control_0` synthesis report records 95,495 LUTs, 77,593 registers,
+136 BRAM tiles and 1,220 DSPs; the report and complete source hash manifest
+are archived in `docs/results/rc6-rms-pipeline-2026-10-07/`. Full-chip synthesis
+was still running when this report was captured, so this is not full-device fit,
+routed timing or timing closure. Reuse arithmetic rather than adding more
+expensive lanes. An isolated streaming-head candidate also passed exact bounded
+engine/DMA checks and a continuous-row II=1 check. Check its resource fit next
+and route that stronger candidate if it fits; retain this synthesized core as
+fallback. No RC6 bitstream, board result or DDR-utilization improvement is claimed.
 
 ## Measurement commands
 
