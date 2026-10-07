@@ -81,3 +81,13 @@ Archived report hashes: `placed-critical.rpt`
 `placed-summary.rpt` `5acf91bd835169ba481524d32bc0ec16fab404bbdb6aa4957e549a33d56d8de5`,
 and `placed-run.tcl`
 `0f50dce29556bbd379c868dc5f4ef62b61fa693ebf7af23b0d396d3fcbc2512d`.
+
+## Implementation trial stopped
+
+The first completed global routing iteration reached zero overlaps but reported
+WNS -1.516 ns, TNS -5891.723 ns and WHS -0.067 ns. These are intermediate
+routing values, not final post-route timing. The trial was deliberately stopped
+at this point: it is far outside the 0.25 ns setup allowance and lacks the
+already-tested banked-head, six-row QK and registered winner-selection changes.
+No bitstream was deployed or accepted. The corrected combined candidate on
+`performance-rc6-head-select` remains the next implementation trial.
