@@ -95,3 +95,8 @@ The report is archived as `core-utilization-synth.rpt` (SHA-256
 `96588444141c6f52ed1a2877ae11b0d59cec8f91fc39e83b2ba6142fb96a06a1`); the
 build source hash manifest is `synthesis-inputs.json` (SHA-256
 `e7b52067bc2cae55161052d3169db7dfe5e52af7c19bc3168b0f50830a8c8027`).
+
+Full synthesis subsequently completed successfully at 04:47 PDT on 2026-10-07
+(`build/rc6-banked-console.log`, process exit 0). Retain this checkpoint as
+a fallback; the six-row-QK combined candidate is the next synthesis trial.
+No banked-head implementation or board acceptance is claimed.
