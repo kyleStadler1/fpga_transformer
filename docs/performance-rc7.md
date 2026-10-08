@@ -82,10 +82,9 @@ input delays after route: register-to-register setup is −0.307 ns, even/odd
 accumulator RAM setup is −0.277/−0.307 ns, and overall WHS is −0.130 ns. All
 43,256 routable nets were routed; this is still an OOC timing failure, not a
 full-design result. See the [head 300 MHz receipt](results/rc7-head-300-2026-10-08/README.md).
-No matvec 300 MHz probe or clock-domain crossing work is proceeding. The
-architecture choice remains open because several independent path groups are
-limiting: head accumulator RAM writes, controller split/pending logic, and
-existing broad datapaths. Revisit a faster weight-streaming domain only after
+No matvec 300 MHz probe or clock-domain crossing work is proceeding. Park the
+clock repair: accumulator RAM writes, controller split/pending logic and
+finalizer paths need independent changes. Revisit a faster domain only after
 selecting a specific bottleneck with evidence. Any future split would require
 complete head/matvec engines, physical-port ownership, synchronized resets,
 atomic descriptor/result transfer, and ownership release after AXI responses
@@ -109,3 +108,18 @@ totals or stale software descriptors. Generic overlap cannot hide
 dependencies between layers or between LM-head selection and the next token;
 Q/K/V and gate/up concurrency also competes for the same four weight ports.
 One attempt and one focused repair per idea; no long tests or timing rabbit holes.
+
+## Active next experiment: interleaved exact exponentials
+
+Branch `performance-rc7-exp-pipeline` starts from `0140fba`, preserving the
+board-tested exp2 candidate. Pipeline one existing exact FMA to accept an
+operation each cycle; share it across 16 independent exponential contexts.
+Keep each score's operation sequence, rounding and ordered softmax retirement.
+Leave other FMA clients unchanged. This attacks serial attention computation;
+it does not by itself close the whole-decode bandwidth gap.
+
+Before a full build: exact short/edge/stall checks, production dense32 grouped
+cycles **below 12,469** (exp2: 15,586), no material short-row regression, and
+245 MHz OOC timing with at most **+2k LUTs and zero extra BRAM** versus exp2.
+Expected savings of roughly 1–2 / 5–7 ms at contexts 8 / 32 are hypotheses;
+retain only measured improvements. One attempt plus one focused repair.
