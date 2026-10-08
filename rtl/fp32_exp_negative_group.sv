@@ -23,6 +23,11 @@ module fp32_exp_negative_group (
     logic error [0:15];
     logic [3:0] next_slot,issue_slot,fma_slot;
     logic issue_valid,fma_ready,fma_valid;
+    logic selected_valid,selected_ready;
+    logic [3:0] selected_slot;
+    logic operands_valid,operands_ready;
+    logic [3:0] operands_tag;
+    logic [31:0] operands_a,operands_b,operands_c;
     logic [31:0] operand_a,operand_b,operand_c,fma_value;
     logic [7:0] scale_exponent;
     logic [8:0] scale_count;
@@ -48,6 +53,10 @@ module fp32_exp_negative_group (
             end
         end
     end
+    // Reserve a selected context immediately. The selection and operand
+    // stages each hold valid, tag and data together if their consumer stalls.
+    assign operands_ready=!operands_valid || fma_ready;
+    assign selected_ready=!selected_valid || operands_ready;
     assign in_ready=resetn && state[in_slot]==EMPTY;
     assign out_valid=resetn && state[out_slot]==EMIT;
     assign out_value=result[out_slot];
@@ -55,32 +64,35 @@ module fp32_exp_negative_group (
 
     always_comb begin
         operand_a=0; operand_b=0; operand_c=0;
-        scale_count={1'b0,power[issue_slot]}+(operation[issue_slot]==11 ? 9'd1 : 9'd0);
+        scale_count={1'b0,power[selected_slot]}+(operation[selected_slot]==11 ? 9'd1 : 9'd0);
         scale_exponent=8'd127-8'(scale_count>>1);
-        case (operation[issue_slot])
-            0: begin operand_a=input_q[issue_slot]; operand_b=32'h3fb8aa3b; end
-            1: begin operand_a=q_float[issue_slot]; operand_b=32'hbf317200; operand_c=input_q[issue_slot]; end
-            2: begin operand_a=q_float[issue_slot]; operand_b=32'hb5bfbe8e; operand_c=residual[issue_slot]; end
-            3: begin operand_a=32'h39502bda; operand_b=residual[issue_slot]; operand_c=32'h3ab696c9; end
-            4: begin operand_a=polynomial[issue_slot]; operand_b=residual[issue_slot]; operand_c=32'h3c0888a6; end
-            5: begin operand_a=polynomial[issue_slot]; operand_b=residual[issue_slot]; operand_c=32'h3d2aaa7a; end
-            6: begin operand_a=polynomial[issue_slot]; operand_b=residual[issue_slot]; operand_c=32'h3e2aaaab; end
-            7: begin operand_a=polynomial[issue_slot]; operand_b=residual[issue_slot]; operand_c=32'h3f000000; end
-            8: begin operand_a=residual[issue_slot]; operand_b=residual[issue_slot]; end
-            9: begin operand_a=square[issue_slot]; operand_b=polynomial[issue_slot]; operand_c=residual[issue_slot]; end
-            10: begin operand_a=32'h3f800000; operand_b=polynomial[issue_slot]; operand_c=32'h3f800000; end
-            11,12: begin operand_a=polynomial[issue_slot]; operand_b={1'b0,scale_exponent,23'd0}; end
+        case (operation[selected_slot])
+            0: begin operand_a=input_q[selected_slot]; operand_b=32'h3fb8aa3b; end
+            1: begin operand_a=q_float[selected_slot]; operand_b=32'hbf317200; operand_c=input_q[selected_slot]; end
+            2: begin operand_a=q_float[selected_slot]; operand_b=32'hb5bfbe8e; operand_c=residual[selected_slot]; end
+            3: begin operand_a=32'h39502bda; operand_b=residual[selected_slot]; operand_c=32'h3ab696c9; end
+            4: begin operand_a=polynomial[selected_slot]; operand_b=residual[selected_slot]; operand_c=32'h3c0888a6; end
+            5: begin operand_a=polynomial[selected_slot]; operand_b=residual[selected_slot]; operand_c=32'h3d2aaa7a; end
+            6: begin operand_a=polynomial[selected_slot]; operand_b=residual[selected_slot]; operand_c=32'h3e2aaaab; end
+            7: begin operand_a=polynomial[selected_slot]; operand_b=residual[selected_slot]; operand_c=32'h3f000000; end
+            8: begin operand_a=residual[selected_slot]; operand_b=residual[selected_slot]; end
+            9: begin operand_a=square[selected_slot]; operand_b=polynomial[selected_slot]; operand_c=residual[selected_slot]; end
+            10: begin operand_a=32'h3f800000; operand_b=polynomial[selected_slot]; operand_c=32'h3f800000; end
+            11,12: begin operand_a=polynomial[selected_slot]; operand_b={1'b0,scale_exponent,23'd0}; end
             default: begin end
         endcase
     end
     fp32_fma_pipeline #(.TAG_WIDTH(4)) fused (
-        .clk(clk),.resetn(resetn),.in_valid(issue_valid),.in_ready(fma_ready),
-        .in_a(operand_a),.in_b(operand_b),.in_c(operand_c),.in_tag(issue_slot),
+        .clk(clk),.resetn(resetn),.in_valid(operands_valid),.in_ready(fma_ready),
+        .in_a(operands_a),.in_b(operands_b),.in_c(operands_c),.in_tag(operands_tag),
         .out_valid(fma_valid),.out_ready(1'b1),.out_value(fma_value),.out_tag(fma_slot)
     );
     always_ff @(posedge clk) begin
         if (!resetn) begin
             next_slot<=0;
+            selected_valid<=0; selected_slot<=0;
+            operands_valid<=0; operands_tag<=0;
+            operands_a<=0; operands_b<=0; operands_c<=0;
             for (integer i=0;i<16;i++) begin
                 state[i]<=EMPTY; operation[i]<=0;
                 input_q[i]<=0; q_float[i]<=0; residual[i]<=0;
@@ -105,9 +117,22 @@ module fp32_exp_negative_group (
                     result[in_slot]<=0; state[in_slot]<=EMIT;
                 end else state[in_slot]<=READY;
             end
-            if (issue_valid && fma_ready) begin
-                state[issue_slot]<=WAIT_FMA;
-                next_slot<=issue_slot+1'b1;
+            if (selected_ready) begin
+                selected_valid<=issue_valid;
+                if (issue_valid) begin
+                    selected_slot<=issue_slot;
+                    state[issue_slot]<=WAIT_FMA;
+                    next_slot<=issue_slot+1'b1;
+                end
+            end
+            if (operands_ready) begin
+                operands_valid<=selected_valid;
+                if (selected_valid) begin
+                    operands_a<=operand_a;
+                    operands_b<=operand_b;
+                    operands_c<=operand_c;
+                    operands_tag<=selected_slot;
+                end
             end
             if (fma_valid) begin
                 operation[fma_slot]<=operation[fma_slot]+1'b1;
