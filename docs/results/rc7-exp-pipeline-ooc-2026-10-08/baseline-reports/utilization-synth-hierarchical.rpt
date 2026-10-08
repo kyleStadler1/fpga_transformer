@@ -1,0 +1,36 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Oct  8 00:31:06 2026
+| Host         : kyle-ASUS-Zenbook-S-16-UM5606WA-UM5606WA running 64-bit Ubuntu 24.04.2 LTS
+| Command      : report_utilization -hierarchical -file /home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/build/softmax-pipeline-probe/baseline/utilization-synth-hierarchical.rpt
+| Design       : softmax_row_engine
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------+---------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|              Instance             |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------------------------+---------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| softmax_row_engine                |               (top) |       5724 |       5724 |       0 |    0 | 4534 |      6 |      0 |    0 |          6 |
+|   (softmax_row_engine)            |               (top) |       1405 |       1405 |       0 |    0 | 1352 |      2 |      0 |    0 |          2 |
+|   divider                         |         fp32_divide |        565 |        565 |       0 |    0 |  310 |      0 |      0 |    0 |          0 |
+|   exponentials[0].exponential     |   fp32_exp_negative |       1910 |       1910 |       0 |    0 | 1436 |      0 |      0 |    0 |          2 |
+|     (exponentials[0].exponential) |   fp32_exp_negative |        157 |        157 |       0 |    0 |  189 |      0 |      0 |    0 |          0 |
+|     fused                         |          fp32_fma_1 |       1753 |       1753 |       0 |    0 | 1247 |      0 |      0 |    0 |          2 |
+|   exponentials[1].exponential     | fp32_exp_negative_0 |       1842 |       1842 |       0 |    0 | 1436 |      0 |      0 |    0 |          2 |
+|     (exponentials[1].exponential) | fp32_exp_negative_0 |         85 |         85 |       0 |    0 |  189 |      0 |      0 |    0 |          0 |
+|     fused                         |            fp32_fma |       1757 |       1757 |       0 |    0 | 1247 |      0 |      0 |    0 |          2 |
++-----------------------------------+---------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+

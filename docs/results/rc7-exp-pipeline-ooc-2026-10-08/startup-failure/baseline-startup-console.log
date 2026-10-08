@@ -1,0 +1,32 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Oct  8 00:28:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/probe_softmax_pipeline.tcl
+# if {$argc != 1} {error "Expected one variant: baseline or candidate"}
+# set variant [lindex $argv 0]
+# if {$variant ni {baseline candidate}} {error "Variant must be baseline or candidate"}
+# set root [file normalize [file join [file dirname [info script]] ..]]
+# set output [file join $root build softmax-pipeline-probe $variant]
+# if {[file exists $output]} {error "Refusing to overwrite existing output: $output"}
+# file mkdir $output
+# set source_dir [file join $output sources]
+# file mkdir $source_dir
+# cd $output
+# set top softmax_row_engine
+# set baseline_ref ""
+# if {$variant eq "baseline"} {
+#     # Immutable RC7 exp2 baseline; copy source files before reading them.
+#     set baseline_ref 0140fbaa00706d0bf6862fab72eeb25304460890
+#     set source_names {bitnet_float_pkg.sv bitnet_fp32_pkg.sv fp32_fma.sv fp32_exp_negative.sv fp32_divide.sv softmax_row_engine.sv}
+# } else {
+#     set source_names {bitnet_float_pkg.sv bitnet_fp32_pkg.sv fp32_fma_pipeline.sv fp32_exp_negative_group.sv fp32_divide.sv softmax_row_engine.sv}
+# }
+# set script_path [file normalize [info script]]
+sha256sum: /home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/build/softmax-pipeline-probe/baseline/scripts/probe_softmax_pipeline.tcl: No such file or directory
+INFO: [Common 17-206] Exiting Vivado at Thu Oct  8 00:28:24 2026...

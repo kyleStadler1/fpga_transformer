@@ -1,0 +1,32 @@
+{
+  "variant": "candidate",
+  "top": "softmax_row_engine",
+  "baseline_ref": null,
+  "part": "xck26-sfvc784-2LV-c",
+  "clock_period_ns": 4.081632653,
+  "clock_loaded_before_synthesis": true,
+  "boundary_delay_assumption_ns": 0.0,
+  "boundary_assumption": "All non-clock inputs and outputs use provisional 0 ns min/max delays",
+  "threads": 2,
+  "comparison_targets": "Compare candidate against baseline: no BRAM growth, at most +2000 LUT, nonnegative internal register setup and hold; raw results only, no automatic acceptance",
+  "synthesis_elapsed_seconds": 87,
+  "utilization_routed": {"lut": 6006, "registers": 5867, "bram36": 6, "bram18": 0, "bram36_equivalent": 6.0, "dsp": 4},
+  "timing_summary": {"setup_wns_ns": -2.125, "setup_tns_ns": -597.156, "setup_failing_endpoints": 1447, "hold_whs_ns": -0.129, "hold_ths_ns": -35.986, "hold_failing_endpoints": 6048, "pulse_width_wps_ns": 1.279, "pulse_width_tps_ns": 0.000, "pulse_width_failing_endpoints": 0},
+  "internal_register_path_slack_ns": {"setup": -2.125, "hold": 0.055},
+  "timing_coverage": {"input_ports_without_delay": 0, "output_ports_without_delay": 0, "unconstrained_internal_endpoints": 0},
+  "route_status": {"routable_nets": 10275, "fully_routed_nets": 10275, "routing_errors": 0},
+  "reports": ["utilization-synth.rpt", "utilization-synth-hierarchical.rpt", "timing-summary-synth.rpt", "utilization-routed.rpt", "utilization-routed-hierarchical.rpt", "timing-summary-routed.rpt", "timing-coverage-routed.rpt", "internal-reg-to-reg-setup.rpt", "internal-reg-to-reg-hold.rpt", "route-status.rpt", "drc-routed.rpt"],
+  "routed_checkpoint": "softmax_pipeline_routed.dcp",
+  "routed_checkpoint_sha256": "8af8b19fbc574dd3aecc71757a153295240f90b8eb29f93c9534e547e4bf585d",
+  "script_sha256": "874450adbaa9a9ba2eef1859ca23b22d4cad3b02429aac757b65a116bf8b58cd",
+  "constraints_sha256": "1c5903e2dc3e5cdb6785e470f7c65f599780a158974e1cbfeacad978d48a2162",
+  "source_sha256": {
+    "sources/bitnet_float_pkg.sv": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+    "sources/bitnet_fp32_pkg.sv": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+    "sources/fp32_fma_pipeline.sv": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+    "sources/fp32_exp_negative_group.sv": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+    "sources/fp32_divide.sv": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+    "sources/softmax_row_engine.sv": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c"
+  },
+  "claim_limit": "Out-of-context timing/resource comparison only; not full-design timing closure or board acceptance"
+}

@@ -1,0 +1,7 @@
++====================+===================+==========================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                                      |
++====================+===================+==========================================================+
+| softmax_clk        | softmax_clk       | exponentials/fused/split_product_reg[partial][special]/D |
+| softmax_clk        | softmax_clk       | exponentials/fused/split_product_reg[partial][sign]/D    |
+| softmax_clk        | softmax_clk       | exponentials/fused/detected_reg[result][sign]/D          |
++--------------------+-------------------+----------------------------------------------------------+
