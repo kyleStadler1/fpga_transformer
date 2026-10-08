@@ -1,0 +1,28 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_float_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_board_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/fp32_divide.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_divide
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/fp32_sqrt.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_sqrt
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/fp32_cascade_sum.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_cascade_sum
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bf16_vector_core.sv" into library work
+INFO: [VRFC 10-311] analyzing module bf16_vector_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/axi_read_stream.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_read_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/axi_write_stream.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_write_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_rope_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/rope_coefficients.sv" into library work
+INFO: [VRFC 10-311] analyzing module rope_coefficients
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bf16_rope_pair.sv" into library work
+INFO: [VRFC 10-311] analyzing module bf16_rope_pair
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/rope_head_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module rope_head_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/vector_dma.sv" into library work
+INFO: [VRFC 10-311] analyzing module vector_dma
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/tests/axi_test_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_test_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/tests/vector_dma_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module vector_dma_tb

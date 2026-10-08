@@ -151,3 +151,16 @@ endpoints. This is an OOC pass only. Full `system_control_0` synthesis finished
 with 95,018 LUT, 77,862 FF, 136 BRAM tiles and 612 DSP (+135 / +1,444 / 0 / −2
 versus exp2); the integrated run has continued into opt/place. Routed timing and
 board validation remain pending. See the [repair OOC receipt](results/rc7-exp-pipeline-ooc-repair-2026-10-08/README.md) and [core synthesis receipt](results/rc7-exp-pipeline-full-synthesis-2026-10-08/README.md).
+
+
+## Queued experiment: two-element vector output
+
+The [bounded vector phase profile](results/rc7-vector-phase-profile-2026-10-08/README.md)
+passes exact synthetic checks. Weighting by 30 layers plus final normalization
+gives 8.509 ms/output at nominal 245 MHz; this is simulation, not board timing.
+A second element-output lane could save about 2.058 ms while preserving exact
+per-element arithmetic and leaving normalization's square/reduction pass intact.
+After the live pipeline build and board comparison, consider one bounded trial:
+no additional BRAM, approximately +2–4k LUT / ≤3k FF / ≤4 DSP, at least 400,000
+weighted cycles saved (1.63 ms), exact stall/reset checks and acceptable 245 MHz
+physical timing. This local improvement alone cannot meet the bandwidth goal.

@@ -1,0 +1,37 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Oct  8 01:00:27 2026
+# Process ID         : 1945388
+# Current directory  : /home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/build/vector_dma_sim
+# Command line       : xsim -mode tcl -source {xsim.dir/vector_dma_sim/xsim_script.tcl}
+# Log file           : /home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/build/vector_dma_sim/xsim.log
+# Journal file       : /home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/build/vector_dma_sim/xsim.jou
+# Running On         : kyle-ASUS-Zenbook-S-16-UM5606WA-UM5606WA
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.2 LTS
+# Processor Detail   : AMD Ryzen AI 9 365 w/ Radeon 880M
+# CPU Frequency      : 3094.027 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 20
+# Host memory        : 16349 MB
+# Swap memory        : 17179 MB
+# Total Virtual      : 33529 MB
+# Available Virtual  : 23490 MB
+#-----------------------------------------------------------
+source xsim.dir/vector_dma_sim/xsim_script.tcl
+# xsim {vector_dma_sim} -testplusarg CASES=5 -testplusarg PROFILE -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PROFILE op=4 len=2560 total=7766 read_wait=486 a_take=320 b_take=320 issue=2560 out_take=320 a_stall=3240 b_stall=3362 downstream_stall=276 square_serial=3468 core_state_cycles={IDLE:6,LOAD:3792,SETTLE:692,MEAN:35,EPS_ALIGN:1,EPS_ROUND:1,ROOT:32,INVERSE:35,PRIME:1,PREFILL:1,RUN:3153,FLUSH:17,EPS_PREPARE:1,EPS_ADD:1,EPS_SHIFT:1} reducer_cycles={BODY_INPUT:2915,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:160,FLUSH_ROUND:160,MERGE_ALIGN:32,MERGE_ROUND:32,COMBINE_ALIGN:24,COMBINE_ROUND:24,SUM_ALIGN:8,SUM_ROUND:8,ADD:224,ALIGN:224,PREPARE_ROUND:224,FINISH_ADD:224,SHIFT_ROUND:224}
+PROFILE op=4 len=6912 total=19862 read_wait=1343 a_take=864 b_take=864 issue=6912 out_take=864 a_stall=9359 b_stall=7395 downstream_stall=740 square_serial=9881 core_state_cycles={IDLE:10,LOAD:10748,SETTLE:468,MEAN:35,EPS_ALIGN:1,EPS_ROUND:1,ROOT:32,INVERSE:35,PRIME:1,PREFILL:1,RUN:8515,FLUSH:15,EPS_PREPARE:1,EPS_ADD:1,EPS_SHIFT:1} reducer_cycles={BODY_INPUT:7855,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:416,FLUSH_ROUND:416,MERGE_ALIGN:32,MERGE_ROUND:32,COMBINE_ALIGN:24,COMBINE_ROUND:24,SUM_ALIGN:8,SUM_ROUND:8,ADD:480,ALIGN:480,PREPARE_ROUND:480,FINISH_ADD:480,SHIFT_ROUND:480}
+PROFILE op=3 len=6912 total=8922 read_wait=396 a_take=864 b_take=0 issue=6912 out_take=864 a_stall=0 b_stall=0 downstream_stall=724 square_serial=0 core_state_cycles={IDLE:8,LOAD:1265,SETTLE:0,MEAN:0,EPS_ALIGN:0,EPS_ROUND:0,ROOT:0,INVERSE:0,PRIME:1,PREFILL:1,RUN:7636,FLUSH:15,EPS_PREPARE:0,EPS_ADD:0,EPS_SHIFT:0} reducer_cycles={BODY_INPUT:0,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:0,FLUSH_ROUND:0,MERGE_ALIGN:0,MERGE_ROUND:0,COMBINE_ALIGN:0,COMBINE_ROUND:0,SUM_ALIGN:0,SUM_ROUND:0,ADD:0,ALIGN:0,PREPARE_ROUND:0,FINISH_ADD:0,SHIFT_ROUND:0}
+PROFILE op=2 len=6912 total=9802 read_wait=1165 a_take=864 b_take=864 issue=6912 out_take=864 a_stall=0 b_stall=6875 downstream_stall=741 square_serial=0 core_state_cycles={IDLE:6,LOAD:1264,SETTLE:0,MEAN:0,EPS_ALIGN:0,EPS_ROUND:0,ROOT:0,INVERSE:0,PRIME:1,PREFILL:1,RUN:8518,FLUSH:16,EPS_PREPARE:0,EPS_ADD:0,EPS_SHIFT:0} reducer_cycles={BODY_INPUT:0,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:0,FLUSH_ROUND:0,MERGE_ALIGN:0,MERGE_ROUND:0,COMBINE_ALIGN:0,COMBINE_ROUND:0,SUM_ALIGN:0,SUM_ROUND:0,ADD:0,ALIGN:0,PREPARE_ROUND:0,FINISH_ADD:0,SHIFT_ROUND:0}
+PROFILE op=1 len=2560 total=3673 read_wait=437 a_take=320 b_take=320 issue=2560 out_take=320 a_stall=0 b_stall=2564 downstream_stall=286 square_serial=0 core_state_cycles={IDLE:6,LOAD:485,SETTLE:0,MEAN:0,EPS_ALIGN:0,EPS_ROUND:0,ROOT:0,INVERSE:0,PRIME:1,PREFILL:1,RUN:3169,FLUSH:15,EPS_PREPARE:0,EPS_ADD:0,EPS_SHIFT:0} reducer_cycles={BODY_INPUT:0,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:0,FLUSH_ROUND:0,MERGE_ALIGN:0,MERGE_ROUND:0,COMBINE_ALIGN:0,COMBINE_ROUND:0,SUM_ALIGN:0,SUM_ROUND:0,ADD:0,ALIGN:0,PREPARE_ROUND:0,FINISH_ADD:0,SHIFT_ROUND:0}
+PASS: 25 vector DMA commands, reference results, canaries, bounds, faults and reset
+$finish called at time : 595451 ns : File "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/tests/vector_dma_tb.sv" Line 265
+exit
+INFO: xsimkernel Simulation Memory Usage: 272608 KB (Peak: 337884 KB), Simulation CPU Usage: 1320 ms
+INFO: [Common 17-206] Exiting xsim at Thu Oct  8 01:00:29 2026...

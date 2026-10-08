@@ -1,0 +1,82 @@
+{"cases": 5, "elements": 25856, "phase_profile": true}
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_float_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_board_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/fp32_divide.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_divide
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/fp32_sqrt.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_sqrt
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/fp32_cascade_sum.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_cascade_sum
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bf16_vector_core.sv" into library work
+INFO: [VRFC 10-311] analyzing module bf16_vector_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/axi_read_stream.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_read_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/axi_write_stream.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_write_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bitnet_rope_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/rope_coefficients.sv" into library work
+INFO: [VRFC 10-311] analyzing module rope_coefficients
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/bf16_rope_pair.sv" into library work
+INFO: [VRFC 10-311] analyzing module bf16_rope_pair
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/rope_head_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module rope_head_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/rtl/vector_dma.sv" into library work
+INFO: [VRFC 10-311] analyzing module vector_dma
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/tests/axi_test_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module axi_test_memory
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/tests/vector_dma_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module vector_dma_tb
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab vector_dma_tb -s vector_dma_sim 
+Multi-threading is on. Using 18 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.bitnet_board_pkg
+Compiling package work.bitnet_fp32_pkg
+Compiling package work.bitnet_float_pkg
+Compiling package work.bitnet_rope_pkg
+Compiling module work.fp32_cascade_sum
+Compiling module work.fp32_divide
+Compiling module work.fp32_sqrt
+Compiling module work.bf16_vector_core_default
+Compiling module work.rope_coefficients
+Compiling module work.bf16_rope_pair
+Compiling module work.rope_head_engine
+Compiling module work.axi_read_stream_default
+Compiling module work.axi_write_stream_default
+Compiling module work.vector_dma
+Compiling module work.axi_test_memory_default
+Compiling module work.vector_dma_tb
+Built simulation snapshot vector_dma_sim
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Oct  8 01:00:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/vector_dma_sim/xsim_script.tcl
+# xsim {vector_dma_sim} -testplusarg CASES=5 -testplusarg PROFILE -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PROFILE op=4 len=2560 total=7766 read_wait=486 a_take=320 b_take=320 issue=2560 out_take=320 a_stall=3240 b_stall=3362 downstream_stall=276 square_serial=3468 core_state_cycles={IDLE:6,LOAD:3792,SETTLE:692,MEAN:35,EPS_ALIGN:1,EPS_ROUND:1,ROOT:32,INVERSE:35,PRIME:1,PREFILL:1,RUN:3153,FLUSH:17,EPS_PREPARE:1,EPS_ADD:1,EPS_SHIFT:1} reducer_cycles={BODY_INPUT:2915,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:160,FLUSH_ROUND:160,MERGE_ALIGN:32,MERGE_ROUND:32,COMBINE_ALIGN:24,COMBINE_ROUND:24,SUM_ALIGN:8,SUM_ROUND:8,ADD:224,ALIGN:224,PREPARE_ROUND:224,FINISH_ADD:224,SHIFT_ROUND:224}
+PROFILE op=4 len=6912 total=19862 read_wait=1343 a_take=864 b_take=864 issue=6912 out_take=864 a_stall=9359 b_stall=7395 downstream_stall=740 square_serial=9881 core_state_cycles={IDLE:10,LOAD:10748,SETTLE:468,MEAN:35,EPS_ALIGN:1,EPS_ROUND:1,ROOT:32,INVERSE:35,PRIME:1,PREFILL:1,RUN:8515,FLUSH:15,EPS_PREPARE:1,EPS_ADD:1,EPS_SHIFT:1} reducer_cycles={BODY_INPUT:7855,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:416,FLUSH_ROUND:416,MERGE_ALIGN:32,MERGE_ROUND:32,COMBINE_ALIGN:24,COMBINE_ROUND:24,SUM_ALIGN:8,SUM_ROUND:8,ADD:480,ALIGN:480,PREPARE_ROUND:480,FINISH_ADD:480,SHIFT_ROUND:480}
+PROFILE op=3 len=6912 total=8922 read_wait=396 a_take=864 b_take=0 issue=6912 out_take=864 a_stall=0 b_stall=0 downstream_stall=724 square_serial=0 core_state_cycles={IDLE:8,LOAD:1265,SETTLE:0,MEAN:0,EPS_ALIGN:0,EPS_ROUND:0,ROOT:0,INVERSE:0,PRIME:1,PREFILL:1,RUN:7636,FLUSH:15,EPS_PREPARE:0,EPS_ADD:0,EPS_SHIFT:0} reducer_cycles={BODY_INPUT:0,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:0,FLUSH_ROUND:0,MERGE_ALIGN:0,MERGE_ROUND:0,COMBINE_ALIGN:0,COMBINE_ROUND:0,SUM_ALIGN:0,SUM_ROUND:0,ADD:0,ALIGN:0,PREPARE_ROUND:0,FINISH_ADD:0,SHIFT_ROUND:0}
+PROFILE op=2 len=6912 total=9802 read_wait=1165 a_take=864 b_take=864 issue=6912 out_take=864 a_stall=0 b_stall=6875 downstream_stall=741 square_serial=0 core_state_cycles={IDLE:6,LOAD:1264,SETTLE:0,MEAN:0,EPS_ALIGN:0,EPS_ROUND:0,ROOT:0,INVERSE:0,PRIME:1,PREFILL:1,RUN:8518,FLUSH:16,EPS_PREPARE:0,EPS_ADD:0,EPS_SHIFT:0} reducer_cycles={BODY_INPUT:0,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:0,FLUSH_ROUND:0,MERGE_ALIGN:0,MERGE_ROUND:0,COMBINE_ALIGN:0,COMBINE_ROUND:0,SUM_ALIGN:0,SUM_ROUND:0,ADD:0,ALIGN:0,PREPARE_ROUND:0,FINISH_ADD:0,SHIFT_ROUND:0}
+PROFILE op=1 len=2560 total=3673 read_wait=437 a_take=320 b_take=320 issue=2560 out_take=320 a_stall=0 b_stall=2564 downstream_stall=286 square_serial=0 core_state_cycles={IDLE:6,LOAD:485,SETTLE:0,MEAN:0,EPS_ALIGN:0,EPS_ROUND:0,ROOT:0,INVERSE:0,PRIME:1,PREFILL:1,RUN:3169,FLUSH:15,EPS_PREPARE:0,EPS_ADD:0,EPS_SHIFT:0} reducer_cycles={BODY_INPUT:0,INPUT_VALUE:0,INPUT_ROUND:0,FLUSH_ALIGN:0,FLUSH_ROUND:0,MERGE_ALIGN:0,MERGE_ROUND:0,COMBINE_ALIGN:0,COMBINE_ROUND:0,SUM_ALIGN:0,SUM_ROUND:0,ADD:0,ALIGN:0,PREPARE_ROUND:0,FINISH_ADD:0,SHIFT_ROUND:0}
+PASS: 25 vector DMA commands, reference results, canaries, bounds, faults and reset
+$finish called at time : 595451 ns : File "/home/kyle/fpga_transformer/.cache/rc7-exp-pipeline-worktree/tests/vector_dma_tb.sv" Line 265
+exit
+INFO: xsimkernel Simulation Memory Usage: 272608 KB (Peak: 337884 KB), Simulation CPU Usage: 1320 ms
+INFO: [Common 17-206] Exiting xsim at Thu Oct  8 01:00:29 2026...
