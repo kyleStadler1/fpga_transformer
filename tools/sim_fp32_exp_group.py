@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 
 from tools.exp_approximation import approximate
@@ -51,11 +52,22 @@ def main():
             raise SystemExit(f'{command[0]} failed')
         if command[0]=='xsim' and 'PASS: 16 overlapping exponential contexts' not in result.stdout:
             raise SystemExit('Simulation did not complete')
+    tag_counts=[dict(slot=int(slot),accepted=int(count))
+                for slot,count in re.findall(r'FMA_TAG_COUNT slot=(\d+) accepted=(\d+)',log)]
+    if len(tag_counts)!=16:
+        raise SystemExit(f'Expected 16 tagged FMA operation counts, received {len(tag_counts)}')
+    for record,observed in zip(vectors[16:],tag_counts):
+        slot,value,error,result=record
+        regular=(value>>31)==1 and (value&0x7fffffff)!=0 and (value&0x7fffffff)<0x42d00000
+        expected=13 if regular else 0
+        if observed['slot']!=slot or observed['accepted']!=expected:
+            raise SystemExit(f'Context {slot} accepted {observed["accepted"]} FMA ops; expected {expected}')
     if any(digest(ROOT/p)!=value for p,value in hashes.items()):
         raise SystemExit('Source changed during simulation')
     record=dict(passed=True,inputs=len(vectors),contexts=16,max_input_tokens=32,
                 records=[dict(slot=slot,input=f'{value:08x}',error=error,output=f'{result:08x}')
                          for slot,value,error,result in vectors],sources=hashes,
+                accepted_fma_operations=tag_counts,
                 fixture_sha256=digest(out/'vectors.hex'),log_sha256=digest(out/'simulation.log'),
                 scope='Sixteen concurrently occupied contexts sharing the pipelined FMA; reset abort, refill, exact host SLEEF results, held output under backpressure. At most 32 values; no long simulation or physical implementation.')
     (out/'results.json').write_text(json.dumps(record,indent=2)+'\n')

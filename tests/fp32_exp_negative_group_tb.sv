@@ -9,6 +9,15 @@ module fp32_exp_negative_group_tb;
     logic [68:0] vectors[0:31];
     integer count,accepted=0,received=0,cycles=0;
     logic [31:0] rng=32'h5a17c0de;
+    integer fma_accepted[0:15];
+
+    always @(posedge clk) begin
+        if (!resetn) begin
+            for (integer slot=0;slot<16;slot++) fma_accepted[slot]<=0;
+        end else if (dut.operands_valid && dut.fma_ready) begin
+            fma_accepted[dut.operands_tag]<=fma_accepted[dut.operands_tag]+1;
+        end
+    end
 
     task automatic reset_core;
         @(negedge clk); #1; resetn=0; in_valid=0; out_ready=0;
@@ -91,6 +100,13 @@ module fp32_exp_negative_group_tb;
         for (integer slot=0;slot<16;slot++) begin
             out_slot=4'(slot); #1;
             if (out_valid) $fatal(1,"Context slot%0d did not release",slot);
+            if (vectors[16+slot][64] && vectors[16+slot][63:33]!=31'd0 &&
+                vectors[16+slot][63:33]<31'h42d00000) begin
+                if (fma_accepted[slot]!=13)
+                    $fatal(1,"Context slot%0d issued %0d FMA operations, expected 13",slot,fma_accepted[slot]);
+            end else if (fma_accepted[slot]!=0)
+                $fatal(1,"Bypass slot%0d issued %0d FMA operations",slot,fma_accepted[slot]);
+            $display("FMA_TAG_COUNT slot=%0d accepted=%0d",slot,fma_accepted[slot]);
         end
         $display("PASS: 16 overlapping exponential contexts, 32 total inputs, exact results, output stalls and active reset");
         $finish;

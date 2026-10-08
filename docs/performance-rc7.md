@@ -134,3 +134,10 @@ Bounded exactness checks passed: all 16 exponential contexts overlapped, the
 dense32 grouped fixture completed in 10,975 cycles versus exp2's 15,586. These
 are simulation results; they establish no board gain or physical timing. See the
 [pipeline verification archive](results/rc7-exp-pipeline-checks-2026-10-08/README.md).
+
+After the registered reservation/operand repair, bounded reruns still pass:
+all 16 context tags issued the expected FMA count (13 for each regular exp, zero
+for bypass/error inputs), exact short/stage/grouped probabilities match, and
+HEADS=2 dense32 takes 11,020 cycles, below 12,469. This is a simulation result,
+not board gain or physical timing evidence. See the [repair verification
+archive](results/rc7-exp-pipeline-repair-checks-2026-10-08/README.md).
