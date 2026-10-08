@@ -34,7 +34,7 @@ projection and 53 parallel head commands pass the bounded checks.
 [Receipts](results/rc7-burst256-checks-2026-10-07/README.md). The full build
 finished 2026-10-07 at 21:30:22 PDT: setup −0.319 ns, hold +0.005 ns,
 pulse +0.541 ns, zero unconstrained internal endpoints. It exceeds the
-−0.20 ns allowance and was not exported or deployed. Preserve this trial;
+−0.20 ns allowance and was not exported or deployed. Preserve this trial.
 One separate incremental implementation repair started at 21:43 PDT using
 the verified RC6 post-route checkpoint: `impl_rc7_incremental`, launched by
 `scripts/repair_burst256_incremental.tcl`. Do not reset either run or widen
@@ -62,9 +62,11 @@ are pushed on `performance-rc7-exp4` (`bcfc108`).
 
 ## Decision after these trials
 
-Measure existing per-port counters around an isolated full-vocabulary head
-command before widening its arithmetic: the current stream already accepts
-one beat per cycle. Aggregate decode counters cannot locate head-only waits.
+Sample existing per-port counters inside a generation command's head-busy
+interval before widening arithmetic: the stream already accepts one beat per
+cycle. Standalone head commands do not activate these monitors; their per-port
+values would be stale. Interior samples estimate sustained head delivery,
+not complete stage traffic. Aggregate decode counters cannot locate head waits.
 Four 128-bit ports at 245 MHz offer 15.68 GB/s raw; even ideal weight delivery
 leaves only 6.875 ms/output for other work at the goal. If bursts do not help
 and head backpressure is negligible, investigate a faster weight-streaming
