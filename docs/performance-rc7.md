@@ -141,3 +141,12 @@ for bypass/error inputs), exact short/stage/grouped probabilities match, and
 HEADS=2 dense32 takes 11,020 cycles, below 12,469. This is a simulation result,
 not board gain or physical timing evidence. See the [repair verification
 archive](results/rc7-exp-pipeline-repair-checks-2026-10-08/README.md).
+
+The focused repair has passed its OOC timing gate. At 245 MHz,
+OOC repair uses 5,854 LUT (+155), 5,967 registers (+1,416), 6 BRAM36 (no
+growth), and 4 DSP (−2) versus the RC7 exp2 baseline. Internal setup/hold
+slack is +0.071/+0.055 ns; the overall WHS of −0.130 ns includes boundary
+paths under provisional zero-delay I/O assumptions. All 10,228 nets routed and
+timing coverage has no unconstrained endpoints. This is an OOC pass only. The
+full integrated build is running; full-design timing and any board validation
+remain pending. See the [repair OOC receipt](results/rc7-exp-pipeline-ooc-repair-2026-10-08/README.md).
