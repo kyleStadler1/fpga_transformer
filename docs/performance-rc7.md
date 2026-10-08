@@ -35,26 +35,38 @@ projection and 53 parallel head commands pass the bounded checks.
 finished 2026-10-07 at 21:30:22 PDT: setup −0.319 ns, hold +0.005 ns,
 pulse +0.541 ns, zero unconstrained internal endpoints. It exceeds the
 −0.20 ns allowance and was not exported or deployed. Preserve this trial;
-one separate incremental implementation repair may reuse the verified RC6
-post-route checkpoint. Do not reset `impl_1` or widen the timing allowance.
+One separate incremental implementation repair started at 21:43 PDT using
+the verified RC6 post-route checkpoint: `impl_rc7_incremental`, launched by
+`scripts/repair_burst256_incremental.tcl`. Do not reset either run or widen
+the timing allowance. Its result is pending; no new board gain is established.
 
 A separate `performance-rc7-exp4` branch implements batches of four exact
 exponentials inside softmax, reusing the subtract/sum datapath and existing
 memories. Retire results in token order to preserve every rounding and sum.
-Estimated additional cost is 5–8k LUTs, six DSPs and no BRAM; these are not
-synthesis results. Short tests use at most 32 scores. Do not combine trials
+Short tests use at most 32 scores. Do not combine trials
 until their individual checks pass; serialize full builds on this host.
 
-The separate exp4 RTL is committed as `51ede08` (branch docs HEAD `682574b`).
+The separate exp4 RTL is committed as `51ede08` (evidence HEAD `bcfc108`).
 All 27 short rows match the baseline exactly; grouped attention passes at
 two and four heads. Varied 32-score latency falls from 5,917 to 2,122 cycles
 (2.79×); equal32 rises from 1,050 to 1,082 cycles. These are component
 simulations, not chatbot gains. See that branch's
-`docs/results/rc7-exp4-checks-2026-10-07/README.md`. Queue resource/timing
-validation after the burst build; do not run competing synthesis jobs.
+`docs/results/rc7-exp4-checks-2026-10-07/README.md`. Queue its full build
+after the burst repair; do not run competing synthesis jobs.
 
 Standalone exp4 synthesis completed: +5,357 LUTs, +4,367 registers, +6 DSPs,
 no additional BRAM versus the scalar baseline. Unplaced register-to-register
 slack is +0.426 ns at 245 MHz; this does not establish full-design timing.
 The exact arithmetic, grouped-attention comparison and synthesis receipts
 are pushed on `performance-rc7-exp4` (`bcfc108`).
+
+## Decision after these trials
+
+Measure existing per-port counters around an isolated full-vocabulary head
+command before widening its arithmetic: the current stream already accepts
+one beat per cycle. Aggregate decode counters cannot locate head-only waits.
+Four 128-bit ports at 245 MHz offer 15.68 GB/s raw; even ideal weight delivery
+leaves only 6.875 ms/output for other work at the goal. If bursts do not help
+and head backpressure is negligible, investigate a faster weight-streaming
+clock domain. Two QK arithmetic lanes are a smaller fallback (~0.94 / 2.82 ms
+potential savings at contexts 8 / 32), not sufficient to reach the goal alone.
