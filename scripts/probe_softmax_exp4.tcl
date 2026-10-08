@@ -25,6 +25,8 @@ if {$variant eq "baseline"} {
     set top softmax_row_engine_baseline
     set baseline_ref 52e7748
 } else {
+    lappend sources [file join $root rtl fp32_fma_pipeline.sv] \
+        [file join $root rtl fp32_exp_negative_group.sv]
     set row_source [file join $root rtl softmax_row_engine.sv]
     set top softmax_row_engine
     set baseline_ref ""

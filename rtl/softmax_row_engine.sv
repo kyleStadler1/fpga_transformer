@@ -18,7 +18,7 @@ module softmax_row_engine (
 );
     import bitnet_fp32_pkg::*;
     import bitnet_float_pkg::fp32_to_bf16;
-    localparam integer EXP_ENGINES=2;
+    localparam integer EXP_ENGINES=16;
     typedef enum logic [4:0] {IDLE,LOAD,READ_SCORE,SUB_PART,SUB_ROUND,EXP_REQ,EXP_WAIT,EXP_RETIRE,
         SUM_PART,SUM_ROUND,TREE_PART,TREE_ADD,TREE_ROUND,DIV_REQ,DIV_WAIT,MUL_READ,MUL_PART,MUL_ROUND,EMIT,ADD_PART,PREPARE_ROUND,FINISH_PREPARE_ROUND,PACK_RESULT,FINISH_ADD,SHIFT_ROUND,MUL_OPERANDS,ALIGN_ADD,MUL_SUM} state_t;
     state_t state,round_state;
@@ -29,8 +29,8 @@ module softmax_row_engine (
     logic [31:0] lanes[0:15];
     logic [12:0] length,index;
     logic [12:0] batch_start;
-    logic [1:0] dispatch_slot,retire_slot;
-    logic [2:0] batch_count;
+    logic [3:0] dispatch_slot,retire_slot;
+    logic [4:0] batch_count;
     logic [3:0] retire_lane;
     logic [31:0] retired_value;
     logic [3:0] tree_index,half;
@@ -46,25 +46,14 @@ module softmax_row_engine (
     logic [31:0] probability_fp32;
     wire [31:0] rounded=fp32_pack_round(shifted_round);
     logic exp_ready,exp_valid,exp_error,divide_ready,divide_valid;
-    logic [EXP_ENGINES-1:0] exp_ready_lane,exp_valid_lane,exp_error_lane;
-    logic [31:0] exp_value_lane[0:EXP_ENGINES-1];
     logic [31:0] exp_value,divide_value;
-    // A batch has at most two scores. Each engine holds its completed result
-    // until that score's turn to enter the original ordered sum path.
-    for (genvar engine=0;engine<EXP_ENGINES;engine++) begin : exponentials
-        fp32_exp_negative exponential (
-            .clk(clk),.resetn(resetn),
-            .in_valid(state==EXP_REQ && dispatch_slot==2'(engine)),
-            .in_ready(exp_ready_lane[engine]),.in_value(shifted),
-            .out_valid(exp_valid_lane[engine]),
-            .out_ready(state==EXP_WAIT && retire_slot==2'(engine)),
-            .out_value(exp_value_lane[engine]),.out_error(exp_error_lane[engine])
-        );
-    end
-    assign exp_ready=exp_ready_lane[dispatch_slot];
-    assign exp_valid=exp_valid_lane[retire_slot];
-    assign exp_error=exp_error_lane[retire_slot];
-    assign exp_value=exp_value_lane[retire_slot];
+    fp32_exp_negative_group exponentials (
+        .clk(clk),.resetn(resetn),
+        .in_valid(state==EXP_REQ),.in_ready(exp_ready),
+        .in_slot(dispatch_slot),.in_value(shifted),
+        .out_valid(exp_valid),.out_ready(state==EXP_WAIT),
+        .out_slot(retire_slot),.out_value(exp_value),.out_error(exp_error)
+    );
     fp32_divide divider (
         .clk(clk),.resetn(resetn),.in_valid(state==DIV_REQ),.in_ready(divide_ready),
         .in_a(32'h3f800000),.in_b(denominator),.out_valid(divide_valid),.out_value(divide_value)
@@ -123,7 +112,7 @@ module softmax_row_engine (
                 SUB_ROUND: begin shifted<=rounded; state<=EXP_REQ; end
                 EXP_REQ: if (exp_ready) begin
                     if (dispatch_slot==EXP_ENGINES-1 || index==length-1) begin
-                        batch_count<={1'b0,dispatch_slot}+3'd1;
+                        batch_count<={1'b0,dispatch_slot}+5'd1;
                         retire_slot<=0; index<=batch_start; state<=EXP_WAIT;
                     end else begin
                         dispatch_slot<=dispatch_slot+1'b1;
@@ -144,7 +133,7 @@ module softmax_row_engine (
                 SUM_ROUND: begin
                     lanes[retire_lane]<=rounded;
                     if (index==length-1) begin tree_index<=0; half<=8; state<=TREE_PART; end
-                    else if ({1'b0,retire_slot}+3'd1<batch_count) begin
+                    else if ({1'b0,retire_slot}+5'd1<batch_count) begin
                         retire_slot<=retire_slot+1'b1;
                         index<=index+1'b1; state<=EXP_WAIT;
                     end else begin

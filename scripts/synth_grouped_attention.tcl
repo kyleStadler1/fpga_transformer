@@ -5,7 +5,7 @@ set root [file normalize [file join [file dirname [info script]] ..]]
 set output [file join $root build grouped-attention-synth-$heads]
 file mkdir $output
 set_param general.maxThreads 2
-foreach name {bitnet_float_pkg.sv bitnet_fp32_pkg.sv fp32_fma.sv fp32_exp_negative.sv fp32_divide.sv softmax_row_engine.sv attention_qk_engine.sv attention_group_qk.sv attention_weighted_v.sv attention_group_v.sv attention_group_head.sv} {
+foreach name {bitnet_float_pkg.sv bitnet_fp32_pkg.sv fp32_fma.sv fp32_exp_negative.sv fp32_fma_pipeline.sv fp32_exp_negative_group.sv fp32_divide.sv softmax_row_engine.sv attention_qk_engine.sv attention_group_qk.sv attention_weighted_v.sv attention_group_v.sv attention_group_head.sv} {
     read_verilog -sv [file join $root rtl $name]
 }
 synth_design -top attention_group_head -part xck26-sfvc784-2LV-c -mode out_of_context -generic HEADS=$heads
