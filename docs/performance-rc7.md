@@ -32,8 +32,11 @@ Use bounded subagent tasks; no long-context tests or long simulations.
 `performance-rc7-burst256`, RTL `b4b4e03`: 30 AXI, 58 shared four-port
 projection and 53 parallel head commands pass the bounded checks.
 [Receipts](results/rc7-burst256-checks-2026-10-07/README.md). The full build
-started 2026-10-07 at 20:47 PDT; timing and physical throughput are pending.
-Live sources are frozen; root owns the build.
+finished 2026-10-07 at 21:30:22 PDT: setup −0.319 ns, hold +0.005 ns,
+pulse +0.541 ns, zero unconstrained internal endpoints. It exceeds the
+−0.20 ns allowance and was not exported or deployed. Preserve this trial;
+one separate incremental implementation repair may reuse the verified RC6
+post-route checkpoint. Do not reset `impl_1` or widen the timing allowance.
 
 A separate `performance-rc7-exp4` branch implements batches of four exact
 exponentials inside softmax, reusing the subtract/sum datapath and existing
@@ -49,3 +52,9 @@ two and four heads. Varied 32-score latency falls from 5,917 to 2,122 cycles
 simulations, not chatbot gains. See that branch's
 `docs/results/rc7-exp4-checks-2026-10-07/README.md`. Queue resource/timing
 validation after the burst build; do not run competing synthesis jobs.
+
+Standalone exp4 synthesis completed: +5,357 LUTs, +4,367 registers, +6 DSPs,
+no additional BRAM versus the scalar baseline. Unplaced register-to-register
+slack is +0.426 ns at 245 MHz; this does not establish full-design timing.
+The exact arithmetic, grouped-attention comparison and synthesis receipts
+are pushed on `performance-rc7-exp4` (`bcfc108`).

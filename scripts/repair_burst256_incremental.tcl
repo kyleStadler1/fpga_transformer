@@ -91,6 +91,7 @@ if {$flow eq "" || $strategy eq "" || $constrset eq ""} {
 
 # Create a new implementation run on the existing completed synthesis run.
 # impl_1 and current_run are deliberately left unchanged.
+file mkdir $repair_output
 set candidate [create_run $run_name -flow $flow -parent_run $synth -constrset $constrset]
 if {[get_property NAME [current_run -implementation]] ne $active_impl_name} { error "create_run changed current_run unexpectedly" }
 set_property STRATEGY $strategy $candidate
@@ -120,7 +121,6 @@ puts $channel "  \"current_run_switched\": false,"
 puts $channel "  \"canonical_exports_written\": false"
 puts $channel "}"
 close $channel
-file mkdir $repair_output
 
 puts "Launching isolated incremental implementation run $run_name from synth_1"
 launch_runs $candidate -to_step write_bitstream -jobs 4
@@ -151,9 +151,8 @@ close $channel
 
 set postroute_dcp [file join $repair_output system_wrapper_postroute_physopt.dcp]
 if {[file isfile $postroute_dcp]} {
-    # Open the candidate checkpoint directly. This does not select a project
-    # run and keeps impl_1/current_run/canonical reports untouched.
-    open_checkpoint $postroute_dcp
+    # Open the completed candidate for reports without changing current_run.
+    open_run $candidate
     report_incremental_reuse -file [file join $repair_output incremental-reuse.rpt]
     report_timing_summary -report_unconstrained -file [file join $repair_output timing.rpt]
     report_timing -max_paths 20 -path_type full -file [file join $repair_output critical-paths.rpt]
