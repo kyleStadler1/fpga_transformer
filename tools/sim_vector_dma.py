@@ -86,6 +86,33 @@ def cases(reference, manifest, image, rng, quick=False):
     return entries
 
 
+def phase_profile_cases():
+    """Five finite synthetic vectors at the model layer widths, for phase timing only."""
+    rng=np.random.default_rng(757310)
+    def values(length, low, high):
+        return bf16_bits(rng.uniform(low,high,length).astype(np.float32))
+    entries=[]
+    def add(operation, a, b, expected):
+        entries.append((operation,len(a),EPSILON,False,np.asarray(a,dtype=np.uint16),
+                        np.zeros(len(a),dtype=np.uint16) if b is None else np.asarray(b,dtype=np.uint16),
+                        np.asarray(expected,dtype=np.uint16),0))
+    x2560=values(2560,-1.75,1.75)
+    w2560=values(2560,0.5,1.5)
+    x6912=values(6912,-1.75,1.75)
+    w6912=values(6912,0.5,1.5)
+    act=values(6912,-2.5,2.5)
+    up=values(6912,0.5,1.5)
+    left=values(2560,-1.25,1.25)
+    right=values(2560,-1.25,1.25)
+    add(OP_RMSNORM,x2560,w2560,rms_norm(x2560,w2560))
+    add(OP_RMSNORM,x6912,w6912,rms_norm(x6912,w6912))
+    add(OP_RELU2,act,None,elementwise(OP_RELU2,act))
+    relu=elementwise(OP_RELU2,act)
+    add(OP_MUL,relu,up,elementwise(OP_MUL,relu,up))
+    add(OP_ADD,left,right,elementwise(OP_ADD,left,right))
+    return entries
+
+
 def generate(output, reference, manifest, image, quick=False):
     rng=np.random.default_rng(3141)
     entries=cases(reference,manifest,image,rng,quick=quick)
@@ -109,6 +136,7 @@ def generate(output, reference, manifest, image, quick=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--quick',action='store_true',help='Run synthetic 8/128/6912-length and short-position RoPE cases only')
+    parser.add_argument('--phase-profile',action='store_true',help='Run five exact synthetic model-width DMA phase profiles; not model fixtures')
     parser.add_argument('--reference',type=Path,help='Layer reference trace (default in full mode)')
     parser.add_argument('--manifest',type=Path,default=ROOT/'build/model/manifest.json')
     parser.add_argument('--image',type=Path,default=ROOT/'build/model/model.bin')
@@ -116,15 +144,31 @@ def main():
     parser.add_argument('--vivado-bin',type=Path,
                         default=Path(os.environ.get('VIVADO_BIN','/tools/Xilinx/2025.2/Vivado/bin')))
     args=parser.parse_args()
+    if args.phase_profile and (args.quick or args.reference or args.no_reference):
+        parser.error('--phase-profile is standalone and does not accept reference/quick options')
     if args.quick and args.reference:
         parser.error('--reference is not supported with --quick; quick mode uses synthetic cases only')
     output=ROOT/'build/vector_dma_sim'
     reference=args.reference
-    if reference is None and not args.quick and not args.no_reference:
+    if reference is None and not args.quick and not args.no_reference and not args.phase_profile:
         reference=ROOT/'build/reference/layer0_norm'
     if args.no_reference:
         reference=None
-    metadata=generate(output,reference,args.manifest,args.image,args.quick)
+    if args.phase_profile:
+        entries=phase_profile_cases()
+        output.mkdir(parents=True,exist_ok=True)
+        lines=[]; payload={'a':[],'b':[],'y':[]}
+        for operation,length,epsilon,in_place,a,b,expected,position in entries:
+            lines.append(f'{operation} {length} {epsilon:08x} {int(in_place)} {position}')
+            for name,vector in (('a',a),('b',b),('y',expected)):
+                for beat in np.asarray(vector,dtype='<u2').reshape(-1,8):
+                    payload[name].append(f'{int.from_bytes(beat.tobytes(),"little"):032x}')
+        (output/'vector_dma_cases.txt').write_text('\n'.join(lines)+'\n')
+        for name in payload:
+            (output/f'vector_dma_{name}.hex').write_text('\n'.join(payload[name])+'\n')
+        metadata=dict(cases=len(entries),elements=sum(e[1] for e in entries),phase_profile=True)
+    else:
+        metadata=generate(output,reference,args.manifest,args.image,args.quick)
     print(json.dumps(metadata),flush=True)
     # bitnet_float_pkg carries the timescale directive the other packages inherit.
     sources=['rtl/bitnet_float_pkg.sv','rtl/bitnet_board_pkg.sv','rtl/bitnet_fp32_pkg.sv',
@@ -136,7 +180,8 @@ def main():
     for command in [
         ['xvlog','--sv',*[str(ROOT/source) for source in sources]],
         ['xelab','vector_dma_tb','-s','vector_dma_sim'],
-        ['xsim','vector_dma_sim','-runall','-testplusarg',f'CASES={metadata["cases"]}'],
+        ['xsim','vector_dma_sim','-runall','-testplusarg',f'CASES={metadata["cases"]}',
+         *( ['-testplusarg','PROFILE'] if args.phase_profile else [])],
     ]:
         result=subprocess.run([str(args.vivado_bin/command[0]),*command[1:]],cwd=output,
                               stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)

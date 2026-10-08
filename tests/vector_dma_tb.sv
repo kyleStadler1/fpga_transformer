@@ -54,6 +54,61 @@ module vector_dma_tb;
     logic [31:0] epsilon;
     logic [39:0] check_y;
     logic [127:0] beat;
+    integer profile=0, profile_active=0, phase_core[0:15], phase_reduce[0:16];
+    integer p_a_take, p_b_take, p_y_take, p_a_stall, p_b_stall, p_y_stall;
+    integer p_square_wait, p_issue;
+
+    always @(posedge clk) begin
+        if (resetn && profile_active) begin
+            case (dut.core.state)
+                dut.core.IDLE: phase_core[0]++;
+                dut.core.LOAD: phase_core[1]++;
+                dut.core.SETTLE: phase_core[2]++;
+                dut.core.MEAN: phase_core[3]++;
+                dut.core.EPS_ALIGN: phase_core[4]++;
+                dut.core.EPS_ROUND: phase_core[5]++;
+                dut.core.ROOT: phase_core[6]++;
+                dut.core.INVERSE: phase_core[7]++;
+                dut.core.PRIME: phase_core[8]++;
+                dut.core.PREFILL: phase_core[9]++;
+                dut.core.RUN: phase_core[10]++;
+                dut.core.FLUSH: phase_core[11]++;
+                dut.core.EPS_PREPARE: phase_core[12]++;
+                dut.core.EPS_ADD: phase_core[13]++;
+                dut.core.EPS_SHIFT: phase_core[14]++;
+                default: phase_core[15]++;
+            endcase
+            case (dut.core.reducer.state)
+                dut.core.reducer.IDLE: phase_reduce[0]++;
+                dut.core.reducer.BODY_INPUT: phase_reduce[1]++;
+                dut.core.reducer.INPUT_VALUE: phase_reduce[2]++;
+                dut.core.reducer.INPUT_ROUND: phase_reduce[3]++;
+                dut.core.reducer.FLUSH_ALIGN: phase_reduce[4]++;
+                dut.core.reducer.FLUSH_ROUND: phase_reduce[5]++;
+                dut.core.reducer.MERGE_ALIGN: phase_reduce[6]++;
+                dut.core.reducer.MERGE_ROUND: phase_reduce[7]++;
+                dut.core.reducer.COMBINE_ALIGN: phase_reduce[8]++;
+                dut.core.reducer.COMBINE_ROUND: phase_reduce[9]++;
+                dut.core.reducer.SUM_ALIGN: phase_reduce[10]++;
+                dut.core.reducer.SUM_ROUND: phase_reduce[11]++;
+                dut.core.reducer.ADD: phase_reduce[12]++;
+                dut.core.reducer.ALIGN: phase_reduce[13]++;
+                dut.core.reducer.PREPARE_ROUND: phase_reduce[14]++;
+                dut.core.reducer.FINISH_ADD: phase_reduce[15]++;
+                dut.core.reducer.SHIFT_ROUND: phase_reduce[16]++;
+                default: phase_reduce[0]++;
+            endcase
+            if (dut.core.a_valid && dut.core.a_ready) p_a_take++;
+            if (dut.core.b_valid && dut.core.b_ready) p_b_take++;
+            if (dut.core.out_valid && dut.core.out_ready) p_y_take++;
+            if (dut.core.a_valid && !dut.core.a_ready) p_a_stall++;
+            if (dut.core.b_valid && !dut.core.b_ready) p_b_stall++;
+            if (dut.core.out_valid && !dut.core.out_ready) p_y_stall++;
+            if (dut.core.state==dut.core.LOAD && dut.core.normalizing && dut.core.square_lane!=8)
+                p_square_wait++;
+            if (dut.core.issue_fire) p_issue++;
+        end
+    end
 
     always @(posedge clk) begin
         tick++;
@@ -69,6 +124,7 @@ module vector_dma_tb;
 
     task automatic finish(input [6:0] expected_error, input logic check_data);
         wait (done); @(negedge clk); #1;
+        if (profile) profile_active=0;
         if (errors!==expected_error || busy || mem.rc || mem.wc || mem.bc)
             $fatal(1,"DMA drain or error mismatch: op=%0d length=%0d position=%0d got %b expected %b",operation,length,position,errors,expected_error);
         if (!expected_error[0]) begin
@@ -98,6 +154,7 @@ module vector_dma_tb;
 
     initial begin
         if (!$value$plusargs("CASES=%d",cases)) $fatal(1,"Missing cases");
+        profile=$test$plusargs("PROFILE");
         file_cases=$fopen("vector_dma_cases.txt","r");
         file_a=$fopen("vector_dma_a.hex","r"); file_b=$fopen("vector_dma_b.hex","r");
         file_y=$fopen("vector_dma_y.hex","r");
@@ -117,10 +174,25 @@ module vector_dma_tb;
             end
             for (int i=-1;i<=count;i++)
                 if (i<0 || i==count) mem.memory[(((place ? A : Y)+i*16)>>4)&32767]='1;
-            defaults(); launch();
+            defaults();
+            if (profile) begin
+                for (int i=0;i<=15;i++) phase_core[i]=0;
+                for (int i=0;i<=16;i++) phase_reduce[i]=0;
+                p_a_take=0; p_b_take=0; p_y_take=0; p_a_stall=0; p_b_stall=0; p_y_stall=0;
+                p_square_wait=0; p_issue=0;
+                profile_active=1;
+            end
+            launch();
             // Changing the descriptor after acceptance cannot alter this command.
             cmd_op=0; cmd_length=0; cmd_epsilon=0; cmd_position=6000; cmd_a_addr=0; cmd_b_addr=0; cmd_y_addr=0;
             finish(0,1);
+            if (profile) begin
+                $display("PROFILE op=%0d len=%0d total=%0d read_wait=%0d a_take=%0d b_take=%0d issue=%0d out_take=%0d a_stall=%0d b_stall=%0d downstream_stall=%0d square_serial=%0d core_state_cycles={IDLE:%0d,LOAD:%0d,SETTLE:%0d,MEAN:%0d,EPS_ALIGN:%0d,EPS_ROUND:%0d,ROOT:%0d,INVERSE:%0d,PRIME:%0d,PREFILL:%0d,RUN:%0d,FLUSH:%0d,EPS_PREPARE:%0d,EPS_ADD:%0d,EPS_SHIFT:%0d} reducer_cycles={BODY_INPUT:%0d,INPUT_VALUE:%0d,INPUT_ROUND:%0d,FLUSH_ALIGN:%0d,FLUSH_ROUND:%0d,MERGE_ALIGN:%0d,MERGE_ROUND:%0d,COMBINE_ALIGN:%0d,COMBINE_ROUND:%0d,SUM_ALIGN:%0d,SUM_ROUND:%0d,ADD:%0d,ALIGN:%0d,PREPARE_ROUND:%0d,FINISH_ADD:%0d,SHIFT_ROUND:%0d}",
+                    operation,length,cycles,read_wait,p_a_take,p_b_take,p_issue,p_y_take,
+                    p_a_stall,p_b_stall,p_y_stall,p_square_wait,
+                    phase_core[0],phase_core[1],phase_core[2],phase_core[3],phase_core[4],phase_core[5],phase_core[6],phase_core[7],phase_core[8],phase_core[9],phase_core[10],phase_core[11],phase_core[12],phase_core[13],phase_core[14],
+                    phase_reduce[1],phase_reduce[2],phase_reduce[3],phase_reduce[4],phase_reduce[5],phase_reduce[6],phase_reduce[7],phase_reduce[8],phase_reduce[9],phase_reduce[10],phase_reduce[11],phase_reduce[12],phase_reduce[13],phase_reduce[14],phase_reduce[15],phase_reduce[16]);
+            end
         end
         // AXI read and write faults reach the status word.
         operation=1; length=128; epsilon=32'h3727c5ac; place=0;
