@@ -23,8 +23,9 @@ def main():
     baseline=output/'softmax_row_engine_baseline.sv'
     baseline.write_bytes(original.replace(b'module softmax_row_engine (',b'module softmax_row_engine_baseline (')
                         .replace(b'softmax_exponential_buffer',b'softmax_exponential_buffer_baseline'))
-    sources=['rtl/bitnet_float_pkg.sv','rtl/bitnet_fp32_pkg.sv','rtl/fp32_fma.sv','rtl/fp32_exp_negative.sv',
-             'rtl/fp32_divide.sv','rtl/softmax_row_engine.sv','tests/softmax_stage_tb.sv']
+    sources=['rtl/bitnet_float_pkg.sv','rtl/bitnet_fp32_pkg.sv','rtl/fp32_fma.sv','rtl/fp32_fma_pipeline.sv',
+             'rtl/fp32_exp_negative.sv','rtl/fp32_exp_negative_group.sv','rtl/fp32_divide.sv',
+             'rtl/softmax_row_engine.sv','tests/softmax_stage_tb.sv']
     hashes={p:digest(ROOT/p) for p in sources+['tools/sim_softmax_stage.py']}
     vivado_bin=Path(os.environ.get('VIVADO_BIN','/tools/Xilinx/2025.2/Vivado/bin')); log=''
     for command in [['xvlog','--sv',*[str(ROOT/p) for p in sources],str(baseline)],

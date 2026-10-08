@@ -29,7 +29,7 @@ def main():
             def heads(name):return trace['self_attn.'+name+'_proj.output'][0].reshape(5,-1,128).transpose(1,0,2)
             rq=rotate(heads('q'),trace['rope_cos'][0],trace['rope_sin'][0]);rk=rotate(heads('k'),trace['rope_cos'][0],trace['rope_sin'][0]);rv=heads('v').copy()
             rp=trace['attention_probabilities'][0].copy();ry=trace['self_attn.attn_sub_norm.input'][0].reshape(5,20,128).copy()
-    sources=['rtl/'+s+'.sv' for s in ['bitnet_float_pkg','bitnet_fp32_pkg','fp32_fma','fp32_exp_negative','fp32_divide','softmax_row_engine','attention_qk_engine','attention_group_qk','attention_weighted_v','attention_group_v','attention_group_head']]+['tests/attention_group_head_tb.sv']
+    sources=['rtl/'+s+'.sv' for s in ['bitnet_float_pkg','bitnet_fp32_pkg','fp32_fma','fp32_fma_pipeline','fp32_exp_negative','fp32_exp_negative_group','fp32_divide','softmax_row_engine','attention_qk_engine','attention_group_qk','attention_weighted_v','attention_group_v','attention_group_head']]+['tests/attention_group_head_tb.sv']
     tracked=sources+['tools/sim_grouped_attention.py','tools/qk_contract.py','tools/weighted_v_contract.py','tools/softmax_contract.py','tools/exp_approximation.py','tools/sleef_exp_contract.py','tools/numerical.py','tools/attention_reference.py']
     hashes={p:sha256(ROOT/p) for p in tracked}
     for group in (2,4):
@@ -82,6 +82,11 @@ def main():
         if any(sha256(ROOT/p)!=h for p,h in hashes.items()) or sha256(out/'vectors.txt')!=fixture_hash:raise ValueError('Source/fixture drift')
         profiles=[dict(zip(['case','heads','tokens','cycles','q_beats','k_beats','v_beats','probabilities','output_beats'],map(int,m))) for m in re.findall(r'PROFILE case=(\d+) heads=(\d+) tokens=(\d+) cycles=(\d+) q_beats=(\d+) k_beats=(\d+) v_beats=(\d+) probabilities=(\d+) output_beats=(\d+)',''.join(logs))]
         if len(profiles)!=len(cases):raise ValueError('Missing profiles')
+        if args.quick and group==2:
+            dense32=next((profile for record,profile in zip(meta,profiles)
+                          if record['tokens']==32 and record['kind']=='synthetic'),None)
+            if dense32 is None or dense32['cycles']>=12469:
+                raise ValueError(f'HEADS=2 synthetic32 target missed: {None if dense32 is None else dense32["cycles"]} cycles (limit <12469)')
         (out/'results.json').write_text(json.dumps(dict(passed=True,heads=group,commands=len(cases),records=meta,profiles=profiles,sources=hashes,fixture_sha256=fixture_hash,reference_sha256=None if args.quick else receipt['vectors_sha256'],scope='Bounded synthetic grouped attention with at most 32 tokens.' if args.quick else 'Complete grouped attention stream with exact per-query probabilities and BF16 vectors, and one K/V stream per group; no AXI DDR, routed timing, layer or physical chatbot acceptance.'),indent=2)+'\n')
 
 

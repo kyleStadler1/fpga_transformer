@@ -39,7 +39,8 @@ def main():
     for name,values,width in [('commands',commands,5),('inputs',inputs,4),('outputs',expected,4)]:
         (output/(name+'.hex')).write_text(''.join(f'{int(value):0{width}x}\n' for value in values))
     sources=['rtl/bitnet_float_pkg.sv','rtl/bitnet_fp32_pkg.sv','rtl/fp32_fma.sv',
-             'rtl/fp32_exp_negative.sv','rtl/fp32_divide.sv','rtl/softmax_row_engine.sv','tests/softmax_row_tb.sv']
+             'rtl/fp32_fma_pipeline.sv','rtl/fp32_exp_negative.sv','rtl/fp32_exp_negative_group.sv',
+             'rtl/fp32_divide.sv','rtl/softmax_row_engine.sv','tests/softmax_row_tb.sv']
     hashes={p:sha256(ROOT/p) for p in sources+['tools/sim_softmax_short.py','tools/softmax_contract.py',
                                             'tools/exp_approximation.py','tools/numerical.py']}
     vivado_bin=Path(os.environ.get('VIVADO_BIN','/tools/Xilinx/2025.2/Vivado/bin')); log=''
