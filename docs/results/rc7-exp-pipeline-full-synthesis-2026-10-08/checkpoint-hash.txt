@@ -1,0 +1,2 @@
+Synthesized checkpoint was not copied.
+SHA256 4628da6f3fc08cd6790ac85dcdb54e3e2baf83e20d08dd853331b5dc74f07bae build/control/project/bitnet_control.runs/system_control_0_synth_1/system_control_0.dcp
