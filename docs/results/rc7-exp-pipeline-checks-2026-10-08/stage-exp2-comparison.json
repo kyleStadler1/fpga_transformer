@@ -1,0 +1,287 @@
+{
+  "title": "Matched exact softmax stage run: RC6 baseline, exp2 archive, pipeline candidate",
+  "passed": true,
+  "rows": [
+    {
+      "row": 0,
+      "kind": "equal",
+      "tokens": 1,
+      "baseline_cycles": 182,
+      "exp2_cycles": 183,
+      "pipeline_cycles": 183,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 1,
+      "kind": "equal",
+      "tokens": 2,
+      "baseline_cycles": 210,
+      "exp2_cycles": 212,
+      "pipeline_cycles": 212,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 2,
+      "kind": "equal",
+      "tokens": 3,
+      "baseline_cycles": 238,
+      "exp2_cycles": 241,
+      "pipeline_cycles": 241,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 3,
+      "kind": "equal",
+      "tokens": 4,
+      "baseline_cycles": 266,
+      "exp2_cycles": 270,
+      "pipeline_cycles": 270,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 4,
+      "kind": "equal",
+      "tokens": 5,
+      "baseline_cycles": 294,
+      "exp2_cycles": 299,
+      "pipeline_cycles": 299,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 5,
+      "kind": "equal",
+      "tokens": 7,
+      "baseline_cycles": 350,
+      "exp2_cycles": 357,
+      "pipeline_cycles": 357,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 6,
+      "kind": "equal",
+      "tokens": 8,
+      "baseline_cycles": 378,
+      "exp2_cycles": 386,
+      "pipeline_cycles": 386,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 7,
+      "kind": "equal",
+      "tokens": 15,
+      "baseline_cycles": 574,
+      "exp2_cycles": 589,
+      "pipeline_cycles": 589,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 8,
+      "kind": "equal",
+      "tokens": 16,
+      "baseline_cycles": 602,
+      "exp2_cycles": 618,
+      "pipeline_cycles": 618,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 9,
+      "kind": "equal",
+      "tokens": 17,
+      "baseline_cycles": 630,
+      "exp2_cycles": 647,
+      "pipeline_cycles": 647,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 10,
+      "kind": "equal",
+      "tokens": 31,
+      "baseline_cycles": 1022,
+      "exp2_cycles": 1053,
+      "pipeline_cycles": 1053,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 11,
+      "kind": "equal",
+      "tokens": 32,
+      "baseline_cycles": 1050,
+      "exp2_cycles": 1082,
+      "pipeline_cycles": 1082,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 12,
+      "kind": "random",
+      "tokens": 3,
+      "baseline_cycles": 552,
+      "exp2_cycles": 546,
+      "pipeline_cycles": 367,
+      "exp2_to_pipeline_reduction_percent": 32.7839,
+      "errors": 0
+    },
+    {
+      "row": 13,
+      "kind": "random",
+      "tokens": 16,
+      "baseline_cycles": 2957,
+      "exp2_cycles": 1802,
+      "pipeline_cycles": 639,
+      "exp2_to_pipeline_reduction_percent": 64.5394,
+      "errors": 0
+    },
+    {
+      "row": 14,
+      "kind": "random",
+      "tokens": 17,
+      "baseline_cycles": 3142,
+      "exp2_cycles": 1988,
+      "pipeline_cycles": 809,
+      "exp2_to_pipeline_reduction_percent": 59.3058,
+      "errors": 0
+    },
+    {
+      "row": 15,
+      "kind": "random",
+      "tokens": 32,
+      "baseline_cycles": 5917,
+      "exp2_cycles": 3450,
+      "pipeline_cycles": 1124,
+      "exp2_to_pipeline_reduction_percent": 67.4203,
+      "errors": 0
+    },
+    {
+      "row": 16,
+      "kind": "mixed_exp_latency",
+      "tokens": 8,
+      "baseline_cycles": 1006,
+      "exp2_cycles": 976,
+      "pipeline_cycles": 467,
+      "exp2_to_pipeline_reduction_percent": 52.1516,
+      "errors": 0
+    },
+    {
+      "row": 17,
+      "kind": "extreme",
+      "tokens": 3,
+      "baseline_cycles": 238,
+      "exp2_cycles": 241,
+      "pipeline_cycles": 241,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 18,
+      "kind": "equal_minimum",
+      "tokens": 17,
+      "baseline_cycles": 630,
+      "exp2_cycles": 647,
+      "pipeline_cycles": 647,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 19,
+      "kind": "negative_zero",
+      "tokens": 17,
+      "baseline_cycles": 630,
+      "exp2_cycles": 647,
+      "pipeline_cycles": 647,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 0
+    },
+    {
+      "row": 20,
+      "kind": "subnormal",
+      "tokens": 17,
+      "baseline_cycles": 3142,
+      "exp2_cycles": 1831,
+      "pipeline_cycles": 670,
+      "exp2_to_pipeline_reduction_percent": 63.408,
+      "errors": 0
+    },
+    {
+      "row": 21,
+      "kind": "early_marker",
+      "tokens": 17,
+      "baseline_cycles": 3142,
+      "exp2_cycles": 1831,
+      "pipeline_cycles": 670,
+      "exp2_to_pipeline_reduction_percent": 63.408,
+      "errors": 2
+    },
+    {
+      "row": 22,
+      "kind": "missing_marker",
+      "tokens": 17,
+      "baseline_cycles": 3142,
+      "exp2_cycles": 1831,
+      "pipeline_cycles": 670,
+      "exp2_to_pipeline_reduction_percent": 63.408,
+      "errors": 2
+    },
+    {
+      "row": 23,
+      "kind": "nonfinite",
+      "tokens": 3,
+      "baseline_cycles": 4,
+      "exp2_cycles": 4,
+      "pipeline_cycles": 4,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 4
+    },
+    {
+      "row": 24,
+      "kind": "nonfinite",
+      "tokens": 3,
+      "baseline_cycles": 4,
+      "exp2_cycles": 4,
+      "pipeline_cycles": 4,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 4
+    },
+    {
+      "row": 25,
+      "kind": "nonfinite",
+      "tokens": 3,
+      "baseline_cycles": 4,
+      "exp2_cycles": 4,
+      "pipeline_cycles": 4,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 4
+    },
+    {
+      "row": 26,
+      "kind": "nonfinite",
+      "tokens": 3,
+      "baseline_cycles": 4,
+      "exp2_cycles": 4,
+      "pipeline_cycles": 4,
+      "exp2_to_pipeline_reduction_percent": 0.0,
+      "errors": 4
+    }
+  ],
+  "fixture_sha256": {
+    "commands.hex": "35b4d1b60ef71826ff2fb35768b9240e4333520654ced03113b72825bd59cd1f",
+    "inputs.hex": "0ea10e0dedcfe73449a0128a054b3de0a822905a9bbae2ddf64e5fd5887d580e",
+    "outputs.hex": "ef8b43c947dab042f102d0434b1d72434d855afba0192cb5371cf4d16654a111"
+  },
+  "baseline_ref": "52e7748",
+  "baseline_source_sha256": "5d3f89862e18bc8f9c7e771fb0352d5171ab200f15390a445371455afb132b65",
+  "exp2_receipt_sha256": "5b80b6f25dd33395ef1ca4dc93c0d3e4b9a6e8eec1fde6d0f58d2528ce2376aa",
+  "pipeline_receipt_sha256": "afb16530fa7a275c1a71c7af778ac6c9009f24f18802340603f9f67b585bcfa3",
+  "exp2_short_receipt_sha256": "b4529a956fe1c5220e9ff282e363791bb5e5e9a3ec009d08b5805e35252fd3a1",
+  "pipeline_short_receipt_sha256": "b21aa7675a466cd166c063f8ccc3d4e14f0f29509da246bf0ed8733030b9ed14"
+}

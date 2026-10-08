@@ -1,0 +1,212 @@
+{
+  "passed": true,
+  "inputs": 32,
+  "contexts": 16,
+  "max_input_tokens": 32,
+  "records": [
+    {
+      "slot": 0,
+      "input": "bf800000",
+      "error": 0,
+      "output": "3ebc5ab2"
+    },
+    {
+      "slot": 1,
+      "input": "c0000000",
+      "error": 0,
+      "output": "3e0a9555"
+    },
+    {
+      "slot": 2,
+      "input": "bf000000",
+      "error": 0,
+      "output": "3f1b4598"
+    },
+    {
+      "slot": 3,
+      "input": "c1200000",
+      "error": 0,
+      "output": "383e6bce"
+    },
+    {
+      "slot": 4,
+      "input": "c2a00000",
+      "error": 0,
+      "output": "05bfecba"
+    },
+    {
+      "slot": 5,
+      "input": "c0400000",
+      "error": 0,
+      "output": "3d4bed86"
+    },
+    {
+      "slot": 6,
+      "input": "c1a00000",
+      "error": 0,
+      "output": "310da433"
+    },
+    {
+      "slot": 7,
+      "input": "ba83126f",
+      "error": 0,
+      "output": "3f7fbe7f"
+    },
+    {
+      "slot": 8,
+      "input": "c2480000",
+      "error": 0,
+      "output": "1b692beb"
+    },
+    {
+      "slot": 9,
+      "input": "c0a00000",
+      "error": 0,
+      "output": "3bdcc9ff"
+    },
+    {
+      "slot": 10,
+      "input": "bf333333",
+      "error": 0,
+      "output": "3efe406e"
+    },
+    {
+      "slot": 11,
+      "input": "c2ae0000",
+      "error": 0,
+      "output": "00b33687"
+    },
+    {
+      "slot": 12,
+      "input": "c2c80000",
+      "error": 0,
+      "output": "0000001b"
+    },
+    {
+      "slot": 13,
+      "input": "c2ce0000",
+      "error": 0,
+      "output": "00000001"
+    },
+    {
+      "slot": 14,
+      "input": "c2d00000",
+      "error": 0,
+      "output": "00000000"
+    },
+    {
+      "slot": 15,
+      "input": "c2cfff7d",
+      "error": 0,
+      "output": "00000000"
+    },
+    {
+      "slot": 0,
+      "input": "00000000",
+      "error": 0,
+      "output": "3f800000"
+    },
+    {
+      "slot": 1,
+      "input": "bf800000",
+      "error": 0,
+      "output": "3ebc5ab2"
+    },
+    {
+      "slot": 2,
+      "input": "bdcccccd",
+      "error": 0,
+      "output": "3f67a36d"
+    },
+    {
+      "slot": 3,
+      "input": "c2d00000",
+      "error": 0,
+      "output": "00000000"
+    },
+    {
+      "slot": 4,
+      "input": "c2480000",
+      "error": 0,
+      "output": "1b692beb"
+    },
+    {
+      "slot": 5,
+      "input": "3f800000",
+      "error": 1,
+      "output": "7fc00000"
+    },
+    {
+      "slot": 6,
+      "input": "7f800000",
+      "error": 1,
+      "output": "7fc00000"
+    },
+    {
+      "slot": 7,
+      "input": "7fc00000",
+      "error": 1,
+      "output": "7fc00000"
+    },
+    {
+      "slot": 8,
+      "input": "ff800000",
+      "error": 0,
+      "output": "00000000"
+    },
+    {
+      "slot": 9,
+      "input": "c2ae0000",
+      "error": 0,
+      "output": "00b33687"
+    },
+    {
+      "slot": 10,
+      "input": "c2cffae1",
+      "error": 0,
+      "output": "00000000"
+    },
+    {
+      "slot": 11,
+      "input": "bf317218",
+      "error": 0,
+      "output": "3f000000"
+    },
+    {
+      "slot": 12,
+      "input": "c1200000",
+      "error": 0,
+      "output": "383e6bce"
+    },
+    {
+      "slot": 13,
+      "input": "c1a00000",
+      "error": 0,
+      "output": "310da433"
+    },
+    {
+      "slot": 14,
+      "input": "c0000000",
+      "error": 0,
+      "output": "3e0a9555"
+    },
+    {
+      "slot": 15,
+      "input": "bfc00000",
+      "error": 0,
+      "output": "3e647c3c"
+    }
+  ],
+  "sources": {
+    "rtl/bitnet_fp32_pkg.sv": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+    "rtl/fp32_fma_pipeline.sv": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+    "rtl/fp32_exp_negative_group.sv": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+    "tests/fp32_exp_negative_group_tb.sv": "8a8de66e857313e5a807758bb96de8c89e4b9427a9452580fabac69b9a0576d4",
+    "tools/sim_fp32_exp_group.py": "f5a27f97ec8872c3bc9c20360a004afa17730c25bd9b5c5998987141bc955c2d",
+    "tools/exp_approximation.py": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+    "tools/sleef_exp_contract.py": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b"
+  },
+  "fixture_sha256": "a735fcf1770f93b434f3a68a5d1ba644acf3ce015ba9378deafaab0d87234a49",
+  "log_sha256": "4774fece064976c53014d39df5a4667b92a874f3b9d2a15507d2b0587e3260aa",
+  "scope": "Sixteen concurrently occupied contexts sharing the pipelined FMA; reset abort, refill, exact host SLEEF results, held output under backpressure. At most 32 values; no long simulation or physical implementation."
+}

@@ -1,0 +1,1035 @@
+{
+  "passed": true,
+  "candidate_source_root": "pipeline worktree, current commit 3c044dafb1ff596f32e7ffe22f49f8e77c6e86b0; RTL candidate 8f54b86",
+  "exp2_source_root": "exp2 worktree at 0140fbaa00706d0bf6862fab72eeb25304460890",
+  "source_files_checked": 135,
+  "fixture_files_checked": 11,
+  "missing_source_paths": [],
+  "missing_fixture_paths": [],
+  "sources": [
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma_pipeline.sv",
+      "expected_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "actual_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative_group.sv",
+      "expected_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "actual_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/tests/fp32_exp_negative_group_tb.sv",
+      "expected_sha256": "8a8de66e857313e5a807758bb96de8c89e4b9427a9452580fabac69b9a0576d4",
+      "actual_sha256": "8a8de66e857313e5a807758bb96de8c89e4b9427a9452580fabac69b9a0576d4",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/tools/sim_fp32_exp_group.py",
+      "expected_sha256": "f5a27f97ec8872c3bc9c20360a004afa17730c25bd9b5c5998987141bc955c2d",
+      "actual_sha256": "f5a27f97ec8872c3bc9c20360a004afa17730c25bd9b5c5998987141bc955c2d",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-context",
+      "path": "rc7-exp-pipeline-worktree/tools/sleef_exp_contract.py",
+      "expected_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "actual_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma_pipeline.sv",
+      "expected_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "actual_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative_group.sv",
+      "expected_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "actual_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "actual_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/tests/softmax_row_tb.sv",
+      "expected_sha256": "72fb7226abb8ad1eca1f61ec70d1ee51b024aa7c25cc3029876b44fa04c816e5",
+      "actual_sha256": "72fb7226abb8ad1eca1f61ec70d1ee51b024aa7c25cc3029876b44fa04c816e5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/tools/sim_softmax_short.py",
+      "expected_sha256": "11a8f05b8eafcc9b2fea56e5c11c912befde21ddebec4041715bf5912fe562be",
+      "actual_sha256": "11a8f05b8eafcc9b2fea56e5c11c912befde21ddebec4041715bf5912fe562be",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/tools/softmax_contract.py",
+      "expected_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "actual_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-short",
+      "path": "rc7-exp-pipeline-worktree/tools/numerical.py",
+      "expected_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "actual_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma_pipeline.sv",
+      "expected_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "actual_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative_group.sv",
+      "expected_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "actual_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "actual_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/tests/softmax_stage_tb.sv",
+      "expected_sha256": "bb47e59818172c2df197179466c0a746237b5955a4930748e43536c3ee3deeb9",
+      "actual_sha256": "bb47e59818172c2df197179466c0a746237b5955a4930748e43536c3ee3deeb9",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "rc7-exp-pipeline-worktree/tools/sim_softmax_stage.py",
+      "expected_sha256": "830b74f0ac1a47d92c7778b523bbee5e7c1b841d323e9897161858841ea15203",
+      "actual_sha256": "830b74f0ac1a47d92c7778b523bbee5e7c1b841d323e9897161858841ea15203",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma_pipeline.sv",
+      "expected_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "actual_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative_group.sv",
+      "expected_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "actual_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "actual_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_qk_engine.sv",
+      "expected_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "actual_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_group_qk.sv",
+      "expected_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "actual_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_weighted_v.sv",
+      "expected_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "actual_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_group_v.sv",
+      "expected_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "actual_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_group_head.sv",
+      "expected_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "actual_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tests/attention_group_head_tb.sv",
+      "expected_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "actual_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/sim_grouped_attention.py",
+      "expected_sha256": "825fa08e7656170f523d229918b0808f64633465551c45b129f0f26022993de5",
+      "actual_sha256": "825fa08e7656170f523d229918b0808f64633465551c45b129f0f26022993de5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/qk_contract.py",
+      "expected_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "actual_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/weighted_v_contract.py",
+      "expected_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "actual_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/softmax_contract.py",
+      "expected_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "actual_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/sleef_exp_contract.py",
+      "expected_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "actual_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/numerical.py",
+      "expected_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "actual_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "rc7-exp-pipeline-worktree/tools/attention_reference.py",
+      "expected_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "actual_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_fma_pipeline.sv",
+      "expected_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "actual_sha256": "4d92740c80f095240b3361395e4ddb8c0eb97f6aa1ad899cc8825d39ca87dae8",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_exp_negative_group.sv",
+      "expected_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "actual_sha256": "97713a63cd9c5604f673d44c73a86788c2ac7a2f23baf3ccbb5a8383fdd1eaa5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "actual_sha256": "3ab7626224455915bc0abfff9d5c72bcf1b23e208ada925fa3a4b9205b1c4d0c",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_qk_engine.sv",
+      "expected_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "actual_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_group_qk.sv",
+      "expected_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "actual_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_weighted_v.sv",
+      "expected_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "actual_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_group_v.sv",
+      "expected_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "actual_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/rtl/attention_group_head.sv",
+      "expected_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "actual_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tests/attention_group_head_tb.sv",
+      "expected_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "actual_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/sim_grouped_attention.py",
+      "expected_sha256": "825fa08e7656170f523d229918b0808f64633465551c45b129f0f26022993de5",
+      "actual_sha256": "825fa08e7656170f523d229918b0808f64633465551c45b129f0f26022993de5",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/qk_contract.py",
+      "expected_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "actual_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/weighted_v_contract.py",
+      "expected_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "actual_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/softmax_contract.py",
+      "expected_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "actual_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/sleef_exp_contract.py",
+      "expected_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "actual_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/numerical.py",
+      "expected_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "actual_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "rc7-exp-pipeline-worktree/tools/attention_reference.py",
+      "expected_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "actual_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "actual_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/tests/softmax_row_tb.sv",
+      "expected_sha256": "72fb7226abb8ad1eca1f61ec70d1ee51b024aa7c25cc3029876b44fa04c816e5",
+      "actual_sha256": "72fb7226abb8ad1eca1f61ec70d1ee51b024aa7c25cc3029876b44fa04c816e5",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/tools/sim_softmax_short.py",
+      "expected_sha256": "63142091c44ab41ceeac82e13b690edbf96ed6170097eec2ddb3dc12adabf2e2",
+      "actual_sha256": "63142091c44ab41ceeac82e13b690edbf96ed6170097eec2ddb3dc12adabf2e2",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/tools/softmax_contract.py",
+      "expected_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "actual_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-short",
+      "path": "rc7-exp2-worktree/tools/numerical.py",
+      "expected_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "actual_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "actual_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/tests/softmax_stage_tb.sv",
+      "expected_sha256": "bb47e59818172c2df197179466c0a746237b5955a4930748e43536c3ee3deeb9",
+      "actual_sha256": "bb47e59818172c2df197179466c0a746237b5955a4930748e43536c3ee3deeb9",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "rc7-exp2-worktree/tools/sim_softmax_stage.py",
+      "expected_sha256": "3d76357922d8eae19174c08b8cef7e3995ff8bd6a5b3d29baaf406c08885e130",
+      "actual_sha256": "3d76357922d8eae19174c08b8cef7e3995ff8bd6a5b3d29baaf406c08885e130",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "actual_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/attention_qk_engine.sv",
+      "expected_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "actual_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/attention_group_qk.sv",
+      "expected_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "actual_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/attention_weighted_v.sv",
+      "expected_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "actual_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/attention_group_v.sv",
+      "expected_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "actual_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/rtl/attention_group_head.sv",
+      "expected_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "actual_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tests/attention_group_head_tb.sv",
+      "expected_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "actual_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/sim_grouped_attention.py",
+      "expected_sha256": "1549f0a597d7a6c0f09a00049565d74e02c55abb7f1e82fe8b94a52894f1ed71",
+      "actual_sha256": "1549f0a597d7a6c0f09a00049565d74e02c55abb7f1e82fe8b94a52894f1ed71",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/qk_contract.py",
+      "expected_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "actual_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/weighted_v_contract.py",
+      "expected_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "actual_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/softmax_contract.py",
+      "expected_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "actual_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/sleef_exp_contract.py",
+      "expected_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "actual_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/numerical.py",
+      "expected_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "actual_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "rc7-exp2-worktree/tools/attention_reference.py",
+      "expected_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "actual_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/bitnet_float_pkg.sv",
+      "expected_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "actual_sha256": "77060f1aefb899571245cb9b833c5641cec9dabf7894e3a1b12c172cc1db9279",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/bitnet_fp32_pkg.sv",
+      "expected_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "actual_sha256": "e1a93ce74f401810009ea17a252ced3b4ae84e67027562d4127d2519e188557d",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/fp32_fma.sv",
+      "expected_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "actual_sha256": "6b8ca64be58bb16a1f1f3f2360cefae083d6980d354e056dbf1a740998b82f82",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/fp32_exp_negative.sv",
+      "expected_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "actual_sha256": "dc7d26cad521ade222b7368cb8640db198d0088dd9f0bf4ba1204d2ae9d3ea16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/fp32_divide.sv",
+      "expected_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "actual_sha256": "7dfa2142aee233413ff64787f6efa65f1d41cdef03a63b8041160e3822839a16",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/softmax_row_engine.sv",
+      "expected_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "actual_sha256": "b5bb40c1398defc0e8564ee94f2b11c96c1c20bb590edbd27bce95ad0ec8ea00",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/attention_qk_engine.sv",
+      "expected_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "actual_sha256": "41e2428bb8f24fe4dd0c291792e80e239d79a7b823ae19eab9dee6cbe6abae36",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/attention_group_qk.sv",
+      "expected_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "actual_sha256": "95917a68d8ff15773ed8750f9e2b4ff7d1d5814c6dcb6e0869e89705bc31a330",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/attention_weighted_v.sv",
+      "expected_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "actual_sha256": "3d45108feb44f37ee95eddc4d7413b3c546019df91a33a725be7fe74c034def9",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/attention_group_v.sv",
+      "expected_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "actual_sha256": "a3550d9836a834dbad66c1a82bab6e6c3e6f03e585514513945e9d83fc7fed19",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/rtl/attention_group_head.sv",
+      "expected_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "actual_sha256": "799b40000a52f9c5c0c9198f2273d1d127fa707de8e25b630d24a2b5041a8610",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tests/attention_group_head_tb.sv",
+      "expected_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "actual_sha256": "547758088b1151100b01bb062f4a568e11aa5955260a0203d5daf9be2d733b85",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/sim_grouped_attention.py",
+      "expected_sha256": "1549f0a597d7a6c0f09a00049565d74e02c55abb7f1e82fe8b94a52894f1ed71",
+      "actual_sha256": "1549f0a597d7a6c0f09a00049565d74e02c55abb7f1e82fe8b94a52894f1ed71",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/qk_contract.py",
+      "expected_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "actual_sha256": "3a2c1a5085ca612b48826d04a1566552026a64436d3c27cefcdf4517f29cecf2",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/weighted_v_contract.py",
+      "expected_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "actual_sha256": "8b6307c3b558490f8802521ec1a9431d389eb3332d89e055621348d20a8bd6f6",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/softmax_contract.py",
+      "expected_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "actual_sha256": "4ac102aeb370ebff07f23876ef21cdb66f86a2cc755f1c46f524433a2d746d0e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/exp_approximation.py",
+      "expected_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "actual_sha256": "abf3aef488255578cc92e4848b7b0da9517cbce44693d2ab363d70df5245eac0",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/sleef_exp_contract.py",
+      "expected_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "actual_sha256": "fd43bbb5f704e8ffcbe93ffd05f66cd248cffb475fafbe1e6e574957d611cf0b",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/numerical.py",
+      "expected_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "actual_sha256": "258403ce6881811f11ee61046bcca411b79fee042ee24ab963d99240b764579e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "rc7-exp2-worktree/tools/attention_reference.py",
+      "expected_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "actual_sha256": "62007af1ac6b7da414fec1d99e1d37689a143a748c1159eb419b77a3e14f9b5e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-stage",
+      "path": "rc7-exp-pipeline-worktree/git:52e7748:rtl/softmax_row_engine.sv",
+      "expected_sha256": "5d3f89862e18bc8f9c7e771fb0352d5171ab200f15390a445371455afb132b65",
+      "actual_sha256": "5d3f89862e18bc8f9c7e771fb0352d5171ab200f15390a445371455afb132b65",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-stage",
+      "path": "rc7-exp2-worktree/git:52e7748:rtl/softmax_row_engine.sv",
+      "expected_sha256": "5d3f89862e18bc8f9c7e771fb0352d5171ab200f15390a445371455afb132b65",
+      "actual_sha256": "5d3f89862e18bc8f9c7e771fb0352d5171ab200f15390a445371455afb132b65",
+      "passed": true
+    }
+  ],
+  "fixtures": [
+    {
+      "receipt": "pipeline-context",
+      "path": "build/fp32_exp_group_sim/vectors.hex",
+      "expected_sha256": "a735fcf1770f93b434f3a68a5d1ba644acf3ce015ba9378deafaab0d87234a49",
+      "actual_sha256": "a735fcf1770f93b434f3a68a5d1ba644acf3ce015ba9378deafaab0d87234a49",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "build/softmax_stage_sim/commands.hex",
+      "expected_sha256": "35b4d1b60ef71826ff2fb35768b9240e4333520654ced03113b72825bd59cd1f",
+      "actual_sha256": "35b4d1b60ef71826ff2fb35768b9240e4333520654ced03113b72825bd59cd1f",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "build/softmax_stage_sim/inputs.hex",
+      "expected_sha256": "0ea10e0dedcfe73449a0128a054b3de0a822905a9bbae2ddf64e5fd5887d580e",
+      "actual_sha256": "0ea10e0dedcfe73449a0128a054b3de0a822905a9bbae2ddf64e5fd5887d580e",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-softmax-stage",
+      "path": "build/softmax_stage_sim/outputs.hex",
+      "expected_sha256": "ef8b43c947dab042f102d0434b1d72434d855afba0192cb5371cf4d16654a111",
+      "actual_sha256": "ef8b43c947dab042f102d0434b1d72434d855afba0192cb5371cf4d16654a111",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads2",
+      "path": "build/grouped-attention-2/vectors.txt",
+      "expected_sha256": "403e2d678f12a17de1b0926d30447fd0388166e5103a89d592e365d104b5000f",
+      "actual_sha256": "403e2d678f12a17de1b0926d30447fd0388166e5103a89d592e365d104b5000f",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads2",
+      "path": "build/grouped-attention-2/vectors.txt",
+      "expected_sha256": "403e2d678f12a17de1b0926d30447fd0388166e5103a89d592e365d104b5000f",
+      "actual_sha256": "403e2d678f12a17de1b0926d30447fd0388166e5103a89d592e365d104b5000f",
+      "passed": true
+    },
+    {
+      "receipt": "pipeline-grouped-heads4",
+      "path": "build/grouped-attention-4/vectors.txt",
+      "expected_sha256": "40f28723c53c2a927234342b6557593a514d15b9ac0298cd56eb1ebba5a71f33",
+      "actual_sha256": "40f28723c53c2a927234342b6557593a514d15b9ac0298cd56eb1ebba5a71f33",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-grouped-heads4",
+      "path": "build/grouped-attention-4/vectors.txt",
+      "expected_sha256": "40f28723c53c2a927234342b6557593a514d15b9ac0298cd56eb1ebba5a71f33",
+      "actual_sha256": "40f28723c53c2a927234342b6557593a514d15b9ac0298cd56eb1ebba5a71f33",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "build/softmax_stage_sim/commands.hex",
+      "expected_sha256": "35b4d1b60ef71826ff2fb35768b9240e4333520654ced03113b72825bd59cd1f",
+      "actual_sha256": "35b4d1b60ef71826ff2fb35768b9240e4333520654ced03113b72825bd59cd1f",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "build/softmax_stage_sim/inputs.hex",
+      "expected_sha256": "0ea10e0dedcfe73449a0128a054b3de0a822905a9bbae2ddf64e5fd5887d580e",
+      "actual_sha256": "0ea10e0dedcfe73449a0128a054b3de0a822905a9bbae2ddf64e5fd5887d580e",
+      "passed": true
+    },
+    {
+      "receipt": "exp2-softmax-stage",
+      "path": "build/softmax_stage_sim/outputs.hex",
+      "expected_sha256": "ef8b43c947dab042f102d0434b1d72434d855afba0192cb5371cf4d16654a111",
+      "actual_sha256": "ef8b43c947dab042f102d0434b1d72434d855afba0192cb5371cf4d16654a111",
+      "passed": true
+    }
+  ]
+}

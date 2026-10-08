@@ -123,3 +123,9 @@ cycles **below 12,469** (exp2: 15,586), no material short-row regression, and
 245 MHz OOC timing with at most **+2k LUTs and zero extra BRAM** versus exp2.
 Expected savings of roughly 1–2 / 5–7 ms at contexts 8 / 32 are hypotheses;
 retain only measured improvements. One attempt plus one focused repair.
+
+Bounded exactness checks passed: all 16 exponential contexts overlapped, the
+27-row softmax and stage checks matched RC6/host probabilities, and the HEADS=2
+dense32 grouped fixture completed in 10,975 cycles versus exp2's 15,586. These
+are simulation results; they establish no board gain or physical timing. See the
+[pipeline verification archive](results/rc7-exp-pipeline-checks-2026-10-08/README.md).
