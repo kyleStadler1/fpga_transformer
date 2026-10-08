@@ -1,23 +1,37 @@
 # FPGA transformer handoff
 
-Updated 2026-10-07. Stable `main` remains **RC4 at 200 MHz**. A separate
+Updated 2026-10-08. Stable `main` remains **RC4 at 200 MHz**. A separate
 **RC5 burst64 performance candidate** was selected on `performance-rc5`; its
 short board checks and offline launcher acceptance passed. The full
 transformer and generation scheduler run in PL; PS handles setup, tokenization
 and text I/O. Model: `microsoft/bitnet-b1.58-2B-4T`, ABI-2 radix-3 projections.
 
-## Current development baseline: RC6 at 245 MHz
+## Current development image: RC7 exp2 at 245 MHz
 
-Exact generation, pause/resume, second prompt, three hidden-state captures and
-full model readback before/after profiling pass. Matched decode: **9.286 tok/s
-at context 8**, **8.013 tok/s at context 32** (+40.46% / +44.90% versus RC5).
-Useful whole-decode weight throughput: **9.976 / 8.609 GB/s**; the **14.25 GB/s
-goal is not reached**. Setup −0.125 ns, hold +0.006 ns: short board-validated,
-not timing-closed. RC6 fresh-install/product acceptance remains to be done.
-See [board evidence](docs/results/rc6-245-board-2026-10-07/README.md) and
-[next work](docs/performance-rc6.md). Active tree: `.cache/rc6-245-worktree`,
-branch `performance-rc6-245`; matching Vivado project:
-`build/control/project/bitnet_control.xpr` within that tree. RC5 remains rollback.
+Exact short generation, pause/resume, second prompt, three hidden-state captures
+and full model integrity pass. Clean matched decode: **9.479 tok/s at context 8**
+and **8.472 tok/s at context 32**, +2.06% / +5.61% versus the same-condition RC6
+recheck. Useful whole-decode weight throughput is **10.183 / 9.102 GB/s**,
+**53.6% / 47.9%** of the 19 GB/s reference. The **14.25 GB/s / 13.265 tok/s
+goal remains unmet**. Setup −0.161 ns, hold +0.001 ns, pulse +0.541 ns:
+short board-validated under the allowance, not timing-closed.
+
+The current board image matches `.cache/rc7-exp2-worktree`, branch
+`performance-rc7-exp2`; its Vivado project is
+`build/control/project/bitnet_control.xpr` within that tree.
+[Board evidence](docs/results/rc7-exp2-board-2026-10-08/README.md).
+RC5 is the packaged product rollback; RC6 remains a measured comparison image.
+RC7 product packaging/fresh-install acceptance is still pending.
+
+An exact interleaved softmax pipeline is building in
+`.cache/rc7-exp-pipeline-worktree`, branch `performance-rc7-exp-pipeline`.
+Short arithmetic checks and standalone timing passed; full core synthesis
+passed with +135 LUT, +1,444 FF, unchanged BRAM and −2 DSP versus exp2.
+Placement is ongoing: no routed timing or board speed claim yet. Next: finish
+routing, enforce the documented timing/route gates, then short exact FPGA checks
+and matched 8/32-context profiling. A subsequent two-element vector-output lane
+has about 2 ms/token theoretical saving under the measured synthetic schedule;
+commission it after the pipeline result. [Active plan](docs/performance-rc7.md).
 
 ## Working product
 
