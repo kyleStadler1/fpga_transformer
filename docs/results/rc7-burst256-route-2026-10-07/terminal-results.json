@@ -1,0 +1,44 @@
+{
+  "result": "route completed; timing gate failed",
+  "outer_build_exit_code": 1,
+  "outer_build_terminal_time_local": "2026-10-07 21:30:22 PDT",
+  "part": "xck26-sfvc784-2LV-c",
+  "vivado": "2025.2 build 6299465",
+  "clock_period_ns": 4.081632653,
+  "setup_wns_ns": -0.319,
+  "setup_tns_ns": -467.840,
+  "setup_failing_endpoints": 4770,
+  "setup_total_endpoints": 341232,
+  "hold_whs_ns": 0.005,
+  "hold_failing_endpoints": 0,
+  "pulse_width_wpws_ns": 0.541,
+  "unconstrained_endpoints": 0,
+  "worst_path": {
+    "startpoint": "system_i/control/inst/u_core/vec/core/length_reg[0]/C",
+    "endpoint": "system_i/control/inst/u_core/vec/core/cache_reg_bram_3/REGCEB",
+    "data_path_delay_ns": 3.973,
+    "logic_delay_ns": 1.165,
+    "route_delay_ns": 2.808,
+    "logic_levels": "CARRY8=2 LUT4=2 LUT5=1 LUT6=2"
+  },
+  "resources": {
+    "clb_luts": 96770,
+    "clb_registers": 83868,
+    "block_ram_tiles": 136,
+    "dsps": 612
+  },
+  "rc6_board_reference": {
+    "setup_wns_ns": -0.125,
+    "hold_whs_ns": 0.006,
+    "pulse_width_wpws_ns": 0.541,
+    "setup_delta_ns": -0.194,
+    "hold_delta_ns": -0.001,
+    "pulse_delta_ns": 0.0
+  },
+  "frozen_build_inputs_sha256": "903a83db6a12b6efe45bda8fa59fb87b27a8213320f69b42aef7c83c6488ecb1",
+  "rc6_incremental_reference_dcp_sha256": "d0a8fa18c7fcecc8ddcd8752429ed47d90d4271c0d9f66106424daac954bd765",
+  "rc7_synth_parent_dcp_sha256": "b8f1d411ead9a599f83d4b15ed68835708e8c265d41db4eea5e5ebc73e2f73fb",
+  "rc7_impl_1_optimized_dcp_sha256": "867a646b553874209a06e96f778478f0171d1b3b0d7370c42e6673424bbdb985",
+  "board_export_created": false,
+  "bitstream_or_xsa_archived": false
+}
