@@ -26,3 +26,18 @@ per output and is parked while the larger bottlenecks are addressed.
 
 Keep development lean: one attempt and one focused repair, then keep or park.
 Use bounded subagent tasks; no long-context tests or long simulations.
+
+## Trial status
+
+`performance-rc7-burst256`, RTL `b4b4e03`: 30 AXI, 58 shared four-port
+projection and 53 parallel head commands pass the bounded checks.
+[Receipts](results/rc7-burst256-checks-2026-10-07/README.md). The full build
+started 2026-10-07 at 20:47 PDT; timing and physical throughput are pending.
+Live sources are frozen; root owns the build.
+
+A separate `performance-rc7-exp4` branch implements batches of four exact
+exponentials inside softmax, reusing the subtract/sum datapath and existing
+memories. Retire results in token order to preserve every rounding and sum.
+Estimated additional cost is 5–8k LUTs, six DSPs and no BRAM; these are not
+synthesis results. Short tests use at most 32 scores. Do not combine trials
+until their individual checks pass; serialize full builds on this host.

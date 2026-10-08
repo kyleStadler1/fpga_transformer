@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "tested_commit": "b4b4e03",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m tools.sim_axi --burst-beats 256 --outstanding 8",
+      "passed": true,
+      "simulated_commands": 30,
+      "peak_reads_outstanding": 8,
+      "peak_writes_outstanding": 8,
+      "scope": "Queued AXI read/write stream at 256-beat maximum and 8 outstanding. Includes page splitting, 4096-beat transfers, payload/last/error checks, drain, concurrency and reset."
+    },
+    {
+      "command": ".venv/bin/python -m tools.sim_radix3_matvec --parallel-dma --ports 4 --shared-quant --quick",
+      "passed": true,
+      "simulated_commands": 58,
+      "fixture_cases": 7,
+      "fixture_rows": 59,
+      "scope": "Parallel projection DMA with one integrated activation DDR reader and shared BF16 quantizer; independent AXI memory models, exact reference outputs, faults and drain; no board integration",
+      "quick_fixture_names": [
+        "random_1x64",
+        "random_9x64",
+        "int16_random_9x64",
+        "bf16_output_overflow",
+        "bf16_output_invalid_trit",
+        "bf16_input_tiny",
+        "bf16_input_final"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m tools.sim_lm_head_parallel_dma",
+      "passed": true,
+      "simulated_commands": 53,
+      "model_cases": 0,
+      "scope": "Two actual LM-head datapaths with independent queued AXI memory replicas; exact captured logits and argmax, partition write isolation, in-place single-child fallback, per-port faults/drain, invalid descriptors and joint reset. Not public control integration, routed timing or physical parallel-head evidence."
+    }
+  ],
+  "limitations": [
+    "Behavioral simulations only; no board, full-context generation, OOC synthesis, route, or full Vivado build.",
+    "Quick matvec fixtures are synthetic and do not use checkpoint/model ABI1 data.",
+    "No testbench changes were needed."
+  ]
+}

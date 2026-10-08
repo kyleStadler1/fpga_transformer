@@ -1,0 +1,22 @@
+{
+  "base_commit": "52e7748",
+  "tested_commit": "b4b4e03",
+  "files": {
+    "rtl/axi_read_stream.sv": "c4dcc36f2f0c86c94d970fc3d1aa1e6b3fe6309e74a30d5a1bbacf9f3f2b0a01",
+    "rtl/axi_write_stream.sv": "691e5f51f2bc56408e983757b77a4081554fa42732b17033db028aaaf950ac70",
+    "tests/axi_stream_tb.sv": "a9b16aa6fa87ca79aa67795df2fd47e8e83b2ab89983b85845d5525060621872",
+    "tools/sim_axi.py": "ed8e392f7afb4b71fa65089a17b55e461de863850d71911c194249c0f9cde30d",
+    "rtl/matvec_dma.sv": "0ab1dc73baf629083ce96b087b0fcf1fdafe56f76845e2d90ed1bd184e8d8de2",
+    "rtl/matvec_partition_controller.sv": "d48526ef613b4ff1e8aa15344b0d6f3bf636a867a9d00acf17ba2f763db7769c",
+    "rtl/matvec_parallel_dma.sv": "c76c40bfd12927eb198b9edd959aa99738c42052210f860e7b96a991607778c1",
+    "rtl/bf16_shared_quantizer.sv": "8a15307058f642f7eb4637f45299be8d875445fea2592e3a2767f56c34e3f74f",
+    "tests/matvec_parallel_dma_tb.sv": "af3f54b381bd180d2ca3f72faf6d7a8e18fd68c77dc9470c39d336bc79afc1c0",
+    "tools/sim_radix3_matvec.py": "1829331b7957d45714d78eedf06b6c06db649658ab154f3a592534f0c7c5decc",
+    "tools/matvec_vectors.py": "0604dfac010364646a72261a4fd209aea4791a8a5f89f6773cf4d1d40b7c9fe5",
+    "rtl/lm_head_dma.sv": "82ef6459f5fe1e0e2caae42b76733ae255f360139cb8a9f9bab19bcd0311ed47",
+    "rtl/lm_head_partition_controller.sv": "db5918c050f6a9d0717529d1621ba6db361f21a7153d8bc3776bf726e5479dab",
+    "rtl/lm_head_parallel_dma.sv": "f74222086d5411a528d2e7da7b39f410b0fc44606142a84256fb0eea00eb674f",
+    "tests/lm_head_parallel_dma_tb.sv": "c598c90ec986b0afe7ef713cdc5dfe97de3cee9e8b6bbef2d25b0714332fe9a1",
+    "tools/sim_lm_head_parallel_dma.py": "4ca9238322ec9b20e3e62e6c7b32cb5af2073ecfc1357086bbf918a59a327365"
+  }
+}
