@@ -1,6 +1,6 @@
 # FPGA transformer handoff
 
-Updated 2026-10-08. Stable `main` remains **RC4 at 200 MHz**. A separate
+Updated 2026-10-08. `main` now tracks **RC7 exp2 at 245 MHz** (`d50e335`). A separate
 **RC5 burst64 performance candidate** was selected on `performance-rc5`; its
 short board checks and offline launcher acceptance passed. The full
 transformer and generation scheduler run in PL; PS handles setup, tokenization
@@ -90,10 +90,10 @@ remain valid. A fresh clone creates its own project under `build/control/`.
 Run `scripts/open_control_project.sh --verify-only` before inspecting a completed
 build. [Vivado handoff](docs/vivado-handoff.md).
 
-Use `git status`, stage only intended files, and commit with a concise description
-and validation. Main promotion must preserve RC4 RTL/build identity. Push `main`
-only after setup and short board checks; then create a separate performance
-branch from that exact main commit and push it upstream. Never force-push main.
+Use `git status`, stage only intended files, and commit with validation.
+Promote each stable new best to `main` after exact short checks and repeatable
+matched performance gains; push it and branch the next experiment from that
+commit. Preserve source/build identity and rollback images. Never force-push main.
 
 ## Next performance round
 

@@ -5,8 +5,10 @@ Current round: [RC7 exact softmax and bandwidth](docs/performance-rc7.md), targe
 RC7 exp2 at 245 MHz is the verified development image; RC6 is the comparison
 baseline and RC5 the product rollback.
 
-RC4 product/setup is on `main`; current performance trials branch from the
-board-verified RC6 state. Preserve the release and measured rollback images.
+`main` is now the verified RC7 exp2 state (`d50e335`). Promote every stable
+new best to `main` and push it; branch each new experiment from that exact
+main commit. Require exact short board checks and repeatable matched gains.
+The already-running pipeline build continues without changing its frozen inputs.
 
 **Goal:** a working chatbot with its transformer fully in FPGA hardware,
 targeting **200 MHz or higher** and the highest measured tok/s. Accept a tiny
@@ -31,7 +33,7 @@ Prioritize measured bottlenecks and payoff; these are experiments, not requireme
 
 ## Fast and lean
 
-- Branch from the best verified state; preserve RC3 rollback.
+- Branch new experiments from current verified `main`; preserve rollback images.
 - **Time crunch: no rabbit holes.** Time-box each idea: one attempt, one focused
   repair, then keep, park or reject. Try the next promising architecture promptly.
 - Brief checks, then FPGA debugging; no long simulations.
