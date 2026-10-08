@@ -1,0 +1,7 @@
+# RC7 burst256 incremental repair: failed bitstream DRC
+
+The isolated `impl_rc7_incremental` run started at 21:42:59 PDT and terminated with exit 1 at 22:13:12 PDT on 2026-10-07. It reused the verified RC6 post-route phys-opt checkpoint as its incremental reference and used the RC7 `synth_1/system_wrapper.dcp` as the candidate parent. The recorded SHA256 values for both DCPs, the original RC7 optimized checkpoint, and the frozen build-input manifest were rechecked against their files; the DCPs themselves are not archived.
+
+Post-route timing was within the configured −0.20 ns setup allowance: WNS −0.119 ns, WHS +0.006 ns, pulse-width slack +0.541 ns, and zero unconstrained internal endpoints. That did not produce a valid routed design. `system_wrapper_route_status.rpt` already reported 4 of 197,002 routable nets with routing errors; routed DRC reported `RTSTAT-2` for partially routed head-lane-3 `even_address[6][0]` and `even_index[6]_786[2:0]`. The same violation blocked `write_bitstream`; no bitstream was generated and no canonical exports were written. This is a route failure even though the reported timing values fit the setup allowance.
+
+No further physical attempt was made. The run, route-status and DRC reports, both timing summaries, incremental-reuse report, utilization and clock reports, launch/console logs, run log, metadata, and frozen input manifest are preserved here. `evidence-summary.json` records the DCP and manifest hash checks. `SHA256SUMS` covers all archive files other than itself.

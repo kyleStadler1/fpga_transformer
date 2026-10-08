@@ -1,0 +1,19 @@
+{
+  "run_name": "impl_rc7_incremental",
+  "project": "/home/kyle/fpga_transformer/.cache/rc7-burst256-worktree/build/control/project/bitnet_control.xpr",
+  "parent_run": "synth_1",
+  "flow": "Vivado Implementation 2025",
+  "strategy": "Vivado Implementation Defaults",
+  "constraint_set": "constrs_1",
+  "incremental_reference_dcp": "/home/kyle/fpga_transformer/.cache/rc6-245-worktree/build/control/project/bitnet_control.runs/impl_1/system_wrapper_postroute_physopt.dcp",
+  "incremental_reference_sha256": "d0a8fa18c7fcecc8ddcd8752429ed47d90d4271c0d9f66106424daac954bd765",
+  "candidate_parent_dcp": "/home/kyle/fpga_transformer/.cache/rc7-burst256-worktree/build/control/project/bitnet_control.runs/synth_1/system_wrapper.dcp",
+  "candidate_parent_sha256": "b8f1d411ead9a599f83d4b15ed68835708e8c265d41db4eea5e5ebc73e2f73fb",
+  "original_rc7_impl_optimized_dcp": "/home/kyle/fpga_transformer/.cache/rc7-burst256-worktree/build/control/project/bitnet_control.runs/impl_1/system_wrapper_opt.dcp",
+  "original_rc7_impl_optimized_sha256": "867a646b553874209a06e96f778478f0171d1b3b0d7370c42e6673424bbdb985",
+  "build_inputs_manifest_sha256": "903a83db6a12b6efe45bda8fa59fb87b27a8213320f69b42aef7c83c6488ecb1",
+  "post_route_phys_opt": true,
+  "post_route_phys_opt_directive": "AggressiveExplore",
+  "current_run_switched": false,
+  "canonical_exports_written": false
+}

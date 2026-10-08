@@ -35,10 +35,16 @@ projection and 53 parallel head commands pass the bounded checks.
 finished 2026-10-07 at 21:30:22 PDT: setup −0.319 ns, hold +0.005 ns,
 pulse +0.541 ns, zero unconstrained internal endpoints. It exceeds the
 −0.20 ns allowance and was not exported or deployed. Preserve this trial.
-One separate incremental implementation repair started at 21:43 PDT using
-the verified RC6 post-route checkpoint: `impl_rc7_incremental`, launched by
-`scripts/repair_burst256_incremental.tcl`. Do not reset either run or widen
-the timing allowance. Its result is pending; no new board gain is established.
+One separate incremental implementation repair used the verified RC6 post-route
+checkpoint: `impl_rc7_incremental`, launched by
+`scripts/repair_burst256_incremental.tcl`. It finished at 22:13 PDT with
+WNS −0.119 ns, WHS +0.006 ns, pulse +0.541 ns, and zero unconstrained
+internal endpoints, within the −0.20 ns setup allowance. Routing was invalid:
+four head-lane-3 nets remained partially routed, and `write_bitstream` failed
+the `RTSTAT-2` DRC. No bitstream or canonical exports were written. The
+[repair receipt](results/rc7-burst256-incremental-2026-10-07/README.md)
+preserves the reports, logs, and frozen input/DCP hashes. Park this repair;
+there is no new board gain.
 
 A separate `performance-rc7-exp4` branch implements batches of four exact
 exponentials inside softmax, reusing the subtract/sum datapath and existing

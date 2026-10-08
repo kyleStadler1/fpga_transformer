@@ -1,0 +1,88 @@
+Design Route Status
+                                               :      # nets :
+   ------------------------------------------- : ----------- :
+   # of logical nets.......................... :      732386 :
+       # of nets not needing routing.......... :      535384 :
+           # of internally routed nets........ :      461437 :
+           # of nets with no loads............ :       73947 :
+       # of routable nets..................... :      197002 :
+           # of fully routed nets............. :      196998 :
+       # of nets with routing errors.......... :           4 :
+           # of nets with some unrouted pins.. :           4 :
+   ------------------------------------------- : ----------- :
+
+
+Nets with Routing Errors:
+  system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/even_address[6][0]
+    Unrouted Pins:
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/DP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/SP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/DP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/SP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/DP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/SP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/DP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/SP/WADR3
+        Unrouted Node: INT_X5Y55/IMUX_W37
+  system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/even_index[6]_786[0]
+    Unrouted Pins:
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/DP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/SP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/DP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/SP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/DP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/SP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/DP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/SP/WADR0
+        Unrouted Node: INT_X5Y55/IMUX_W1
+  system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/even_index[6]_786[1]
+    Unrouted Pins:
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/DP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/SP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/DP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/SP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/DP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/SP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/DP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/SP/WADR1
+        Unrouted Node: INT_X5Y55/IMUX_W15
+  system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/even_index[6]_786[2]
+    Unrouted Pins:
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/DP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_1_1/SP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/DP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_20_20/SP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/DP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_21_21/SP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/DP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+      system_i/control/inst/u_core/head_dma/lane[3].dma/head/dot/operands[6].even_mem_reg_0_15_22_22/SP/WADR2
+        Unrouted Node: INT_X5Y55/IMUX_W33
+
