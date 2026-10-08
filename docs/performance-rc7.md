@@ -67,6 +67,9 @@ interval before widening arithmetic: the stream already accepts one beat per
 cycle. Standalone head commands do not activate these monitors; their per-port
 values would be stale. Interior samples estimate sustained head delivery,
 not complete stage traffic. Aggregate decode counters cannot locate head waits.
+The [RC6 baseline samples](results/rc6-head-sample-2026-10-07/README.md)
+measure 12.96–13.26 GB/s with zero observed read backpressure or AR stalls
+across all four ports; repeat the same sampler on accepted candidates.
 Four 128-bit ports at 245 MHz offer 15.68 GB/s raw; even ideal weight delivery
 leaves only 6.875 ms/output for other work at the goal. If bursts do not help
 and head backpressure is negligible, investigate a faster weight-streaming
