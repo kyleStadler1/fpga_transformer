@@ -41,3 +41,11 @@ memories. Retire results in token order to preserve every rounding and sum.
 Estimated additional cost is 5–8k LUTs, six DSPs and no BRAM; these are not
 synthesis results. Short tests use at most 32 scores. Do not combine trials
 until their individual checks pass; serialize full builds on this host.
+
+The separate exp4 RTL is committed as `51ede08` (branch docs HEAD `682574b`).
+All 27 short rows match the baseline exactly; grouped attention passes at
+two and four heads. Varied 32-score latency falls from 5,917 to 2,122 cycles
+(2.79×); equal32 rises from 1,050 to 1,082 cycles. These are component
+simulations, not chatbot gains. See that branch's
+`docs/results/rc7-exp4-checks-2026-10-07/README.md`. Queue resource/timing
+validation after the burst build; do not run competing synthesis jobs.
