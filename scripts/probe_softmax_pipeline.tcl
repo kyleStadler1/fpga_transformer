@@ -1,11 +1,11 @@
 # Bounded OOC comparison of the RC7 interleaved softmax pipeline.
-# Usage: vivado -mode batch -source scripts/probe_softmax_pipeline.tcl -tclargs baseline|candidate
+# Usage: vivado -mode batch -source scripts/probe_softmax_pipeline.tcl -tclargs baseline|candidate|repair
 # Each variant is synthesized and routed once. OOC feasibility only; not full-design timing.
 # Compare raw outputs externally: candidate <= baseline +2000 LUT, no BRAM growth,
 # and nonnegative internal register setup/hold are exploratory thresholds only.
-if {$argc != 1} {error "Expected one variant: baseline or candidate"}
+if {$argc != 1} {error "Expected one variant: baseline, candidate or repair"}
 set variant [lindex $argv 0]
-if {$variant ni {baseline candidate}} {error "Variant must be baseline or candidate"}
+if {$variant ni {baseline candidate repair}} {error "Variant must be baseline, candidate or repair"}
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set output [file join $root build softmax-pipeline-probe $variant]
