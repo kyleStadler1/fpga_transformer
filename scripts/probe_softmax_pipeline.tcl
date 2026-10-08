@@ -24,7 +24,7 @@ if {$variant eq "baseline"} {
 } else {
     set source_names {bitnet_float_pkg.sv bitnet_fp32_pkg.sv fp32_fma_pipeline.sv fp32_exp_negative_group.sv fp32_divide.sv softmax_row_engine.sv}
 }
-set script_path [file normalize [info script]]
+set script_path [file join $root scripts probe_softmax_pipeline.tcl]
 set script_hash [lindex [exec sha256sum $script_path] 0]
 set source_map [dict create]
 set source_hashes {}
