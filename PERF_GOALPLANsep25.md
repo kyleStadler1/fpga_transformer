@@ -66,6 +66,7 @@ Current results: [progress.md](progress.md).
 RC6 at 245 MHz delivers **9.286 / 8.013 tok/s** at 8 / 32 input tokens,
 with exact short board tokens and hidden states. Useful whole-decode weight
 throughput is **52.5% / 45.3%** of 19 GB/s; the goal remains unmet.
-RC7 two-engine exact softmax is building; four-engine softmax and burst256
-failed their implementation gates. Next: evaluate exp2, then the bounded
-300 MHz head feasibility gate. Details and evidence: [RC7](docs/performance-rc7.md).
+RC7 two-engine softmax passes exact short board checks; clean speed profiling
+awaits background OS-upgrade completion. Four-engine softmax, burst256 and the
+300 MHz head gate are parked. Next: test interleaved exact exponentials on
+`performance-rc7-exp-pipeline`. Details and gates: [RC7](docs/performance-rc7.md).
