@@ -261,7 +261,7 @@ module matvec_dma #(parameter integer RADIX3=0, EXTERNAL_QUANT=0) (
     );
     end
     // Production-pattern probe measured higher payload bandwidth at 64 beats.
-    axi_read_stream #(.BURST_BEATS(64)) reader (
+    axi_read_stream #(.BURST_BEATS(256)) reader (
         .clk(clk), .resetn(resetn), .cmd_valid((start_fire && !(EXTERNAL_QUANT && bf16_input)) || weight_start || scale_start), .cmd_ready(rd_ready),
         .cmd_addr(state == SCALE_START ? scale_addr : state == START ? activation_addr : weight_addr),
         .cmd_bytes(state == SCALE_START ? 32'd16 : state == START ? activation_bytes : weight_bytes),
