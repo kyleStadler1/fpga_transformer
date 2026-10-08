@@ -1,5 +1,24 @@
 # FPGA transformer handoff
 
+## Paused by user — 2026-10-08
+
+Stable best is pushed to `main` at `d50e335` (RC7 exp2, 9.479 / 8.472 tok/s
+at contexts 8 / 32); current board remains exp2. R&D is paused until explicit
+resume. The already-started pipeline Vivado build may finish unattended;
+no deployment or further experiment is authorized during this pause.
+
+Resume by checking the existing build, not restarting it: session `79069`,
+`build/rc7-exp-pipeline-full-console.log`, and
+`build/control/project/bitnet_control.runs/impl_1/runme.log` in
+`.cache/rc7-exp-pipeline-worktree`. At pause, it was in placement/optimization;
+routed timing and board validation are pending. Verify terminal status, full
+routing, setup allowance ≤0.20 ns, nonnegative hold/pulse and timing coverage
+before export/package and exact short board checks. Compare matched 8/32-context
+performance; promote and push a stable new best to main, then branch from it.
+The 75% bandwidth goal is unmet. The two-element vector-output trial is queued,
+not implemented. No long-context tests.
+
+
 Updated 2026-10-08. `main` now tracks **RC7 exp2 at 245 MHz** (`d50e335`). A separate
 **RC5 burst64 performance candidate** was selected on `performance-rc5`; its
 short board checks and offline launcher acceptance passed. The full
