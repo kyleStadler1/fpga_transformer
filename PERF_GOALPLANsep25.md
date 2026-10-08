@@ -2,7 +2,8 @@
 
 Current round: [RC7 exact softmax and bandwidth](docs/performance-rc7.md), targeting
 **75% or higher of the 19 GB/s DDR reference** with exact short board output.
-RC6 at 245 MHz is the verified development baseline; RC5 is the product rollback.
+RC7 exp2 at 245 MHz is the verified development image; RC6 is the comparison
+baseline and RC5 the product rollback.
 
 RC4 product/setup is on `main`; current performance trials branch from the
 board-verified RC6 state. Preserve the release and measured rollback images.
@@ -61,12 +62,12 @@ project and concise documentation; then pause.
 
 Current results: [progress.md](progress.md).
 
-## Current status — 2026-10-07
+## Current status — 2026-10-08
 
-RC6 at 245 MHz delivers **9.286 / 8.013 tok/s** at 8 / 32 input tokens,
-with exact short board tokens and hidden states. Useful whole-decode weight
-throughput is **52.5% / 45.3%** of 19 GB/s; the goal remains unmet.
-RC7 two-engine softmax passes exact short board checks; clean speed profiling
-awaits background OS-upgrade completion. Four-engine softmax, burst256 and the
-300 MHz head gate are parked. Next: test interleaved exact exponentials on
+RC7 exp2 delivers **9.479 / 8.472 tok/s** at 8 / 32 input tokens, with exact
+short tokens, hidden states and model integrity. Useful whole-decode weight
+throughput is **53.6% / 47.9%** of 19 GB/s; the goal remains unmet.
+Four-engine softmax, burst256 and the 300 MHz head gate are parked. Interleaved
+exact exponentials pass short checks at **11,020 dense32 grouped cycles**;
+the single issue-stage timing repair is being evaluated on
 `performance-rc7-exp-pipeline`. Details and gates: [RC7](docs/performance-rc7.md).
