@@ -60,3 +60,18 @@ bash demo.sh bench
 ```
 
 The benchmark runs both smoke tests, then reuses the model in HBM for the same synthetic prompts used in the board-verified Kria RC7 profile. At each context length it generates one token to prefill, times eight continuation tokens, verifies every output ID, and averages two repeats. Compare the reported decode tokens/s with the Kria's **9.479** at context 8 and **8.472** at context 32. The timed interval includes the host's generation command and token reads. Report model upload and prefill separately. [Kria comparison data](docs/results/rc7-exp2-board-2026-10-08/clean-comparison.json)
+
+## Run the 16-lane image
+
+When your group has the card on `hft03`, run these commands from the demo checkout.
+
+```bash
+git pull --ff-only
+bash demo.sh banked bench
+```
+
+The first run splits the existing ABI 2 `model.bin` into sixteen checksum-verified weight files under `build/model/banked16`. Allow 1.1 GB of additional disk space. The script loads the new user image, confirms the 18 AXI interfaces, and uploads and reads back the model and all 16 weight images. The contiguous model, KV cache, and scratch use HBM banks 0–2. Weight lane 0 uses HBM bank 3, through lane 15 on bank 18.
+
+The banked run checks the same BOS, Hello, and Kria benchmark token IDs. `Context 8` and `Context 32` report the mean continuation speed. `Weight-lane accepted read beats` prints the sixteen lane counters and their aggregate read rate at the kernel AXI interfaces. These counters include shared operand reads through the lane interfaces. For comparison, the four-lane build measured **8.962** and **7.861** decode tok/s. [Banked image build](artifacts/u55c-banked16/BUILD.md)
+
+`bash demo.sh banked` runs just the smoke tests. `bash demo.sh bench` runs the four-lane benchmark and loads its image. Use one runner at a time on the shared card.

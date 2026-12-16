@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+banked=0
+if [[ ${1:-} == banked ]]; then
+    banked=1
+    shift
+fi
 mode=${1:-demo}
 if [[ $# -gt 1 || ( $mode != probe && $mode != demo && $mode != bench ) ]]; then
-    echo 'Usage: bash demo.sh [probe|demo|bench]' >&2
+    echo 'Usage: bash demo.sh [banked] [probe|demo|bench]' >&2
     exit 2
 fi
 
@@ -15,7 +20,12 @@ build_dir=build/hft03-demo
 image_sha=739aed98e68625b7d7804daadb620f938f94e4b3117437bfeec2853d90bd9a12
 image_url=https://raw.githubusercontent.com/kyleStadler1/fpga_transformer/364532ad731bf445949e5a9c017978328342b9e8/artifacts/u55c/bitnet.xclbin
 image=artifacts/u55c/bitnet.xclbin
-if [[ ! -f $image ]]; then
+banked_dir=build/model/banked16
+banked_artifacts=artifacts/u55c-banked16
+if [[ $banked == 1 ]]; then
+    image=$banked_artifacts/bitnet_u55c.xclbin
+    (cd "$banked_artifacts" && sha256sum -c bitnet_u55c.xclbin.sha256)
+elif [[ ! -f $image ]]; then
     image=$build_dir/bitnet-$image_sha.xclbin
 fi
 
@@ -24,7 +34,11 @@ check_sha256() {
 }
 
 if [[ $mode != probe ]]; then
-    check_sha256 757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e "$model"
+    if [[ $banked == 1 ]]; then
+        bash prepare-model.sh banked
+    else
+        check_sha256 757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e "$model"
+    fi
 fi
 
 interface_file=/sys/bus/pci/devices/$bdf/interface_uuids
@@ -43,12 +57,14 @@ export LD_LIBRARY_PATH="$xrt_dir/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 run_dir=$(mktemp -d "$build_dir/run.XXXXXX")
 trap 'rm -f -- "$run_dir/demo" "$run_dir/bitnet.xclbin"; rmdir -- "$run_dir"' EXIT
 
-if [[ ! -f $image ]]; then
-    curl -fL "$image_url" -o "$run_dir/bitnet.xclbin"
-    check_sha256 "$image_sha" "$run_dir/bitnet.xclbin"
-    mv -- "$run_dir/bitnet.xclbin" "$image"
+if [[ $banked == 0 ]]; then
+    if [[ ! -f $image ]]; then
+        curl -fL "$image_url" -o "$run_dir/bitnet.xclbin"
+        check_sha256 "$image_sha" "$run_dir/bitnet.xclbin"
+        mv -- "$run_dir/bitnet.xclbin" "$image"
+    fi
+    check_sha256 "$image_sha" "$image"
 fi
-check_sha256 "$image_sha" "$image"
 
 g++ -std=c++17 -O2 -Wall -Wextra -isystem "$xrt_dir/include" -L "$xrt_dir/lib" \
     -x c++ - -o "$run_dir/demo" -lxrt_coreutil -pthread <<'CPP'
@@ -77,6 +93,9 @@ constexpr int hbm_group = 39;
 constexpr std::size_t model_bytes = 1076318208;
 constexpr std::size_t arena_bytes = 1407668224;
 constexpr std::size_t chunk_bytes = 8 * 1024 * 1024;
+constexpr std::size_t bank_bytes = 512 * 1024 * 1024;
+constexpr std::size_t weight_image_bytes = 68079616;
+constexpr uint32_t first_weight_bank = 3, lanes = 16;
 
 // Byte offsets relative to the user-managed compute unit.
 constexpr uint32_t command = 0x800, status = 0x804, append = 0x808;
@@ -91,7 +110,7 @@ void require(bool condition, const char* message)
         throw std::runtime_error(message);
 }
 
-void probe(xrt::ip& ip)
+void probe(xrt::ip& ip, bool banked)
 {
     const auto id = ip.read_register(0x000);
     const auto version = ip.read_register(0x004);
@@ -109,41 +128,88 @@ void probe(xrt::ip& ip)
             "Unexpected BitNet register values");
     require(before != after && !(state & (busy | fault_mask | output_valid)),
             "Kernel clock stalled, or generation is busy, faulted, or has pending output");
+    if (banked) {
+        require(ip.read_register(0x900) == 0x42575031 && ip.read_register(0x90c) == lanes + 2,
+                "Expected 16 lanes and two shared-memory interfaces");
+        std::cout << "BitNet memory interfaces: " << lanes + 2 << std::endl;
+    }
     std::cout << "PROBE PASS" << std::endl;
 }
 
-void upload_and_verify(xrt::bo& buffer, std::ifstream& model)
+void upload_and_verify(xrt::bo& buffer, std::ifstream& file, std::size_t file_offset,
+                       std::size_t bytes, std::size_t capacity, uint64_t address)
 {
-    if (buffer.address() != 0) {
-        std::cerr << "HBM buffer base: 0x" << std::hex << buffer.address() << std::dec << '\n';
-        throw std::runtime_error("BitNet requires a buffer at device address zero");
+    if (buffer.address() != address) {
+        std::cerr << "HBM buffer base: 0x" << std::hex << buffer.address()
+                  << " expected: 0x" << address << std::dec << '\n';
+        throw std::runtime_error("BitNet HBM buffer has the wrong device address");
     }
 
-    const auto start = Clock::now();
     auto* mapped = buffer.map<char*>();
-    require(static_cast<bool>(model.read(mapped, model_bytes)), "Could not read model.bin");
-    std::memset(mapped + model_bytes, 0, arena_bytes - model_bytes);
-    for (std::size_t offset = 0; offset < arena_bytes; offset += chunk_bytes) {
-        const auto size = std::min(chunk_bytes, arena_bytes - offset);
+    file.seekg(file_offset);
+    require(static_cast<bool>(file.read(mapped, bytes)), "Could not read packed model bytes");
+    std::memset(mapped + bytes, 0, capacity - bytes);
+    for (std::size_t offset = 0; offset < capacity; offset += chunk_bytes) {
+        const auto size = std::min(chunk_bytes, capacity - offset);
         buffer.sync(XCL_BO_SYNC_BO_TO_DEVICE, size, offset);
     }
 
     // Erase each host-side chunk before reading HBM back to detect a no-op transfer.
-    model.seekg(0);
+    file.seekg(file_offset);
     std::vector<char> expected(chunk_bytes);
-    for (std::size_t offset = 0; offset < model_bytes; offset += chunk_bytes) {
-        const auto size = std::min(chunk_bytes, model_bytes - offset);
-        require(static_cast<bool>(model.read(expected.data(), size)), "Could not reread model.bin");
+    for (std::size_t offset = 0; offset < bytes; offset += chunk_bytes) {
+        const auto size = std::min(chunk_bytes, bytes - offset);
+        require(static_cast<bool>(file.read(expected.data(), size)), "Could not reread packed model bytes");
         for (std::size_t i = 0; i < size; ++i)
             mapped[offset + i] = static_cast<char>(~static_cast<unsigned char>(expected[i]));
         buffer.sync(XCL_BO_SYNC_BO_FROM_DEVICE, size, offset);
         if (std::memcmp(mapped + offset, expected.data(), size) != 0) {
-            std::cerr << "HBM readback mismatch in chunk at byte " << offset << '\n';
+            std::cerr << "HBM readback mismatch at device address 0x" << std::hex << address + offset
+                      << std::dec << '\n';
             throw std::runtime_error("Model upload verification failed");
         }
     }
-    std::cout << "HBM upload and model readback PASS ("
-              << std::chrono::duration<double>(Clock::now() - start).count() << " s)" << std::endl;
+}
+
+std::vector<int> banked_indices(const xrt::xclbin& image)
+{
+    const auto memories = image.get_mems();
+    std::vector<int> indices;
+    for (uint32_t bank = 0; bank < first_weight_bank + lanes; ++bank) {
+        const auto tag = "HBM[" + std::to_string(bank) + ']';
+        const auto entry = std::find_if(memories.begin(), memories.end(), [&](const auto& memory) {
+            return memory.get_tag() == tag && memory.get_used() &&
+                   memory.get_base_address() == bank * bank_bytes && memory.get_size_kb() * 1024 == bank_bytes;
+        });
+        if (entry == memories.end())
+            throw std::runtime_error("Expected an individual memory aperture for " + tag);
+        indices.push_back(entry->get_index());
+    }
+    return indices;
+}
+
+std::vector<xrt::bo> load_banked(xrt::device& device, std::ifstream& model, const std::vector<int>& indices,
+                                 const std::string& channel_dir)
+{
+    std::vector<xrt::bo> buffers;
+    buffers.reserve(indices.size());
+    for (uint32_t bank = 0; bank < first_weight_bank; ++bank) {
+        const auto address = bank * bank_bytes;
+        const auto capacity = std::min(bank_bytes, arena_bytes - address);
+        buffers.emplace_back(device, capacity, xrt::bo::flags::normal, indices[bank]);
+        upload_and_verify(buffers.back(), model, address, std::min(capacity, model_bytes - address),
+                          capacity, address);
+    }
+    for (uint32_t lane = 0; lane < lanes; ++lane) {
+        const auto filename = channel_dir + "/channel" + (lane < 10 ? "0" : "") + std::to_string(lane) + ".bin";
+        std::ifstream weights(filename, std::ios::binary | std::ios::ate);
+        require(weights && weights.tellg() == static_cast<std::streamoff>(weight_image_bytes),
+                "Unexpected channel weight image size");
+        const auto bank = first_weight_bank + lane;
+        buffers.emplace_back(device, weight_image_bytes, xrt::bo::flags::normal, indices[bank]);
+        upload_and_verify(buffers.back(), weights, 0, weight_image_bytes, weight_image_bytes, bank * bank_bytes);
+    }
+    return buffers;
 }
 
 struct Completion {
@@ -222,7 +288,7 @@ void report_hidden(xrt::bo& buffer, const char* label, std::size_t hbm_offset)
     std::cout << std::dec << std::endl;
 }
 
-void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer)
+void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer, bool banked)
 {
     const auto decoder_progress = ip.read_register(0x0614);
     std::cout << "decoder layers=" << ((decoder_progress >> 8) & 0x3f)
@@ -234,14 +300,36 @@ void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer)
               << " read_beats=" << ip.read_register(0x072c) << std::endl;
 
     // Decoder ping, pong and result at SCRATCH_OFFSET + 0x40000/0x42000/0x44000.
-    constexpr std::size_t scratch_offset = 0x52e75000;
+    const std::size_t scratch_offset = 0x52e75000 - (banked ? 2 * bank_bytes : 0);
     report_hidden(buffer, "decoder ping", scratch_offset + 0x40000);
     report_hidden(buffer, "decoder pong", scratch_offset + 0x42000);
     report_hidden(buffer, "final norm", scratch_offset + 0x44000);
 }
 
+void report_banked_reads(xrt::ip& ip)
+{
+    const auto window = ip.read_register(0x904);
+    const auto flags = ip.read_register(0x908);
+    if (!window || flags) {
+        std::cout << "HBM read counters unavailable, flags=" << flags << std::endl;
+        return;
+    }
+    uint64_t beats = 0;
+    unsigned active = 0;
+    std::cout << "Weight-lane accepted read beats:";
+    for (uint32_t lane = 0; lane < lanes; ++lane) {
+        const auto reads = ip.read_register(0x920 + 0x20 * lane);
+        active += reads != 0;
+        beats += reads;
+        std::cout << ' ' << reads;
+    }
+    const auto gb_per_second = beats * 16.0 * ip.read_register(0x00c) / window / 1e9;
+    std::cout << " | active " << active << '/' << lanes << " | " << gb_per_second
+              << " GB/s on lane AXI ports" << std::endl;
+}
+
 double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
-                const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected)
+                const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected, bool banked)
 {
     const auto before = ip.read_register(append_position);
     std::cout << label << (prompt.empty() ? " | continuing retained context" : " | prompt IDs:");
@@ -274,15 +362,17 @@ double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
             appended == prompt_end + expected.size() && processed == appended - 1 && prefix == processed,
             "Unexpected generation completion");
     if (result.tokens != expected) {
-        report_inference_mismatch(ip, buffer);
+        report_inference_mismatch(ip, buffer, banked);
         clear_context(ip);
         throw std::runtime_error("FPGA tokens differ from the reference");
     }
+    if (banked)
+        report_banked_reads(ip);
     std::cout << label << " PASS" << std::endl;
     return seconds;
 }
 
-void benchmark(xrt::ip& ip, xrt::bo& buffer)
+void benchmark(xrt::ip& ip, xrt::bo& buffer, bool banked)
 {
     // Use the same prompts, expected outputs, and sample count as the Kria RC7 profile.
     const std::vector<uint32_t> continuation{0, 2650, 649, 358, 7945, 499, 3432, 30};
@@ -293,8 +383,8 @@ void benchmark(xrt::ip& ip, xrt::bo& buffer)
         double total_rate = 0;
         for (int repeat = 0; repeat < 2; ++repeat) {
             clear_context(ip);
-            generate(ip, buffer, "Benchmark prefill", prompt, {9906});
-            const auto elapsed = generate(ip, buffer, "Benchmark decode", {}, continuation);
+            generate(ip, buffer, "Benchmark prefill", prompt, {9906}, banked);
+            const auto elapsed = generate(ip, buffer, "Benchmark decode", {}, continuation, banked);
             total_rate += continuation.size() / elapsed;
         }
         std::cout << "Context " << context << " | mean decode tokens/s: " << total_rate / 2
@@ -306,42 +396,56 @@ void benchmark(xrt::ip& ip, xrt::bo& buffer)
 int main(int argc, char** argv)
 {
     try {
-        require(argc == 5, "Expected BDF, xclbin, mode and model path");
+        require(argc == 7, "Expected BDF, xclbin, mode, model path, banked flag and channel directory");
         const std::string mode = argv[3];
         const auto probe_only = mode == "probe";
+        const auto banked = std::string(argv[5]) == "1";
         const auto binary = xrt::xclbin(std::string(argv[2]));
+        const auto indices = banked ? banked_indices(binary) : std::vector<int>{};
         std::ifstream model;
         if (!probe_only) {
             model.open(argv[4], std::ios::binary | std::ios::ate);
             require(model && model.tellg() == static_cast<std::streamoff>(model_bytes),
                     "Expected the verified 1,076,318,208-byte model.bin");
             model.seekg(0);
-            bool group_found = false;
-            for (const auto& bank : binary.get_mems()) {
-                if (bank.get_index() == hbm_group && bank.get_tag() == "MBG[0:3]" && bank.get_used() &&
-                    bank.get_base_address() == 0 && bank.get_size_kb() * 1024 >= arena_bytes)
-                    group_found = true;
+            if (!banked) {
+                bool group_found = false;
+                for (const auto& bank : binary.get_mems()) {
+                    if (bank.get_index() == hbm_group && bank.get_tag() == "MBG[0:3]" && bank.get_used() &&
+                        bank.get_base_address() == 0 && bank.get_size_kb() * 1024 >= arena_bytes)
+                        group_found = true;
+                }
+                require(group_found, "XRT metadata lacks the expected shared HBM group 39");
             }
-            require(group_found, "XRT metadata lacks the expected shared HBM group 39");
         }
 
         auto device = xrt::device(std::string(argv[1]));
         std::cout << "Loading BitNet user image on " << argv[1] << std::endl;
         const auto uuid = device.load_xclbin(binary);
-        auto ip = xrt::ip(device, uuid, "bitnet_xrt:{bitnet_xrt_1}");
-        probe(ip);
+        auto ip = xrt::ip(device, uuid, banked ? "bitnet_u55c:{bitnet_u55c_1}" : "bitnet_xrt:{bitnet_xrt_1}");
+        probe(ip, banked);
         if (probe_only)
             return 0;
 
-        std::cout << "Uploading model to shared HBM group " << hbm_group << std::endl;
-        auto buffer = xrt::bo(device, arena_bytes, xrt::bo::flags::normal, hbm_group);
-        upload_and_verify(buffer, model);
+        const auto upload_start = Clock::now();
+        std::vector<xrt::bo> buffers;
+        if (banked) {
+            std::cout << "Uploading model and 16 lane images to HBM banks 0 through 18" << std::endl;
+            buffers = load_banked(device, model, indices, argv[6]);
+        } else {
+            std::cout << "Uploading model to shared HBM group " << hbm_group << std::endl;
+            buffers.emplace_back(device, arena_bytes, xrt::bo::flags::normal, hbm_group);
+            upload_and_verify(buffers.back(), model, 0, model_bytes, arena_bytes, 0);
+        }
+        std::cout << "HBM upload and model readback PASS ("
+                  << std::chrono::duration<double>(Clock::now() - upload_start).count() << " s)" << std::endl;
+        auto& scratch = buffers[banked ? 2 : 0];
         clear_context(ip);
-        generate(ip, buffer, "BOS smoke", {128000}, {11});
+        generate(ip, scratch, "BOS smoke", {128000}, {11}, banked);
         clear_context(ip);
-        generate(ip, buffer, "Hello demo", {128000, 9906}, {11, 358});
+        generate(ip, scratch, "Hello demo", {128000, 9906}, {11, 358}, banked);
         if (mode == "bench")
-            benchmark(ip, buffer);
+            benchmark(ip, scratch, banked);
         clear_context(ip);
         return 0;
     } catch (const std::exception& error) {
@@ -351,4 +455,4 @@ int main(int argc, char** argv)
 }
 CPP
 
-"$run_dir/demo" "$bdf" "$image" "$mode" "$model"
+"$run_dir/demo" "$bdf" "$image" "$mode" "$model" "$banked" "$banked_dir"
