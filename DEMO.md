@@ -39,3 +39,5 @@ The default run checks both file hashes, loads and probes the kernel, allocates 
 | `128000 9906` (BOS + `Hello`) | `11`, `358` and `Hello demo PASS` |
 
 Keep the terminal output for the presentation. It includes the tokens read from the hardware, stop reason, and FPGA cycle count. The fixed prompts exercise live inference and token feedback. The demo displays token IDs.
+
+If the run completes with a token mismatch, keep the decoder and vocabulary-head summaries and the three BF16 scratch fingerprints. For the BOS smoke test the pinned reference has head token `11`, logit `0x4130`, and `128256` rows. The expected FNV-1a values are `b7c3e91b698483c0` for decoder ping after layer 29, `0d3d6fdc77581822` for pong after layer 28, and `f26e5521d14dd18c` for the final normalized hidden vector. Compare these values before changing the image or model.

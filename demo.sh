@@ -198,8 +198,47 @@ void clear_context(xrt::ip& ip)
     ip.write_register(ack, 1);
 }
 
-void generate(xrt::ip& ip, const char* label, const std::vector<uint32_t>& prompt,
-              const std::vector<uint32_t>& expected)
+void report_hidden(xrt::bo& buffer, const char* label, std::size_t hbm_offset)
+{
+    constexpr std::size_t hidden_bytes = 2560 * sizeof(uint16_t);
+    const auto* mapped = buffer.map<unsigned char*>() + hbm_offset;
+    buffer.sync(XCL_BO_SYNC_BO_FROM_DEVICE, hidden_bytes, hbm_offset);
+
+    uint64_t fingerprint = 14695981039346656037ULL; // FNV-1a over the raw bytes.
+    std::size_t nonzero = 0;
+    for (std::size_t i = 0; i < hidden_bytes; i += 2) {
+        nonzero += (mapped[i] != 0 || (mapped[i + 1] & 0x7f) != 0);
+        fingerprint = (fingerprint ^ mapped[i]) * 1099511628211ULL;
+        fingerprint = (fingerprint ^ mapped[i + 1]) * 1099511628211ULL;
+    }
+
+    std::cout << label << " nonzero=" << nonzero << " fnv1a64=0x" << std::hex << fingerprint
+              << " first_bf16=";
+    for (std::size_t i = 0; i < 16; i += 2)
+        std::cout << ' ' << (mapped[i] | (static_cast<unsigned>(mapped[i + 1]) << 8));
+    std::cout << std::dec << std::endl;
+}
+
+void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer)
+{
+    const auto decoder_progress = ip.read_register(0x0614);
+    std::cout << "decoder layers=" << ((decoder_progress >> 8) & 0x3f)
+              << " stage=" << (decoder_progress & 0x3f) << " cycles=" << ip.read_register(0x0610)
+              << " child_errors=0x" << std::hex << ip.read_register(0x061c) << std::dec << std::endl;
+    std::cout << "head token=" << ip.read_register(0x0724)
+              << " logit=0x" << std::hex << ip.read_register(0x0728) << std::dec
+              << " rows=" << ip.read_register(0x0734) << " cycles=" << ip.read_register(0x0720)
+              << " read_beats=" << ip.read_register(0x072c) << std::endl;
+
+    // Decoder ping, pong and result at SCRATCH_OFFSET + 0x40000/0x42000/0x44000.
+    constexpr std::size_t scratch_offset = 0x52e75000;
+    report_hidden(buffer, "decoder ping", scratch_offset + 0x40000);
+    report_hidden(buffer, "decoder pong", scratch_offset + 0x42000);
+    report_hidden(buffer, "final norm", scratch_offset + 0x44000);
+}
+
+void generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
+              const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected)
 {
     std::cout << label << " | prompt IDs:";
     for (const auto token : prompt)
@@ -226,7 +265,11 @@ void generate(xrt::ip& ip, const char* label, const std::vector<uint32_t>& promp
     require(result.state == (0x100 | done) && stop == 2 && generated == expected.size() &&
             appended == prompt.size() + expected.size() && processed == appended - 1 && prefix == processed,
             "Unexpected generation completion");
-    require(result.tokens == expected, "FPGA tokens differ from the reference");
+    if (result.tokens != expected) {
+        report_inference_mismatch(ip, buffer);
+        clear_context(ip);
+        throw std::runtime_error("FPGA tokens differ from the reference");
+    }
     std::cout << label << " PASS" << std::endl;
 }
 } // namespace
@@ -263,8 +306,8 @@ int main(int argc, char** argv)
         std::cout << "Uploading model to shared HBM group " << hbm_group << std::endl;
         auto buffer = xrt::bo(device, arena_bytes, xrt::bo::flags::normal, hbm_group);
         upload_and_verify(buffer, model);
-        generate(ip, "BOS smoke", {128000}, {11});
-        generate(ip, "Hello demo", {128000, 9906}, {11, 358});
+        generate(ip, buffer, "BOS smoke", {128000}, {11});
+        generate(ip, buffer, "Hello demo", {128000, 9906}, {11, 358});
         clear_context(ip);
         return 0;
     } catch (const std::exception& error) {
