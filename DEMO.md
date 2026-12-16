@@ -1,9 +1,9 @@
 # BitNet demo on hft03
 
-Clone the demo branch from the Guacamole terminal on `hft03` if your GitHub credentials are configured there. The script selects `0000:83:00.1`, the U55C user function on that machine.
+Clone the public demo branch over HTTPS from the Guacamole terminal on `hft03`. The script selects `0000:83:00.1`, the U55C user function on that machine.
 
 ```bash
-git clone -b u55c-demo git@github.com:kyleStadler1/fpga_transformer.git u55c-demo
+git clone -b u55c-demo https://github.com/kyleStadler1/fpga_transformer.git u55c-demo
 cd u55c-demo
 ```
 
