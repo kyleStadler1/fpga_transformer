@@ -2,8 +2,8 @@
 set -euo pipefail
 
 mode=${1:-demo}
-if [[ $# -gt 1 || ( $mode != probe && $mode != demo ) ]]; then
-    echo 'Usage: bash demo.sh [probe|demo]' >&2
+if [[ $# -gt 1 || ( $mode != probe && $mode != demo && $mode != bench ) ]]; then
+    echo 'Usage: bash demo.sh [probe|demo|bench]' >&2
     exit 2
 fi
 
@@ -12,15 +12,18 @@ xrt_dir=${XILINX_XRT:-/opt/xilinx/xrt}
 bdf=0000:83:00.1
 model=${BITNET_MODEL:-build/model/model.bin}
 build_dir=build/hft03-demo
-image=$build_dir/bitnet.xclbin
-image_sha=a52ef3ccb94a89d73b4a7000322f9e21c112231117739eb6d7a957398bb82a61
-image_url=https://raw.githubusercontent.com/pratyaygopal/bitnet-u55c/b876073098767df3c9617dd396f2add4a6788ad4/artifacts/u55c/bitnet.xclbin
+image_sha=739aed98e68625b7d7804daadb620f938f94e4b3117437bfeec2853d90bd9a12
+image_url=https://raw.githubusercontent.com/kyleStadler1/fpga_transformer/364532ad731bf445949e5a9c017978328342b9e8/artifacts/u55c/bitnet.xclbin
+image=artifacts/u55c/bitnet.xclbin
+if [[ ! -f $image ]]; then
+    image=$build_dir/bitnet-$image_sha.xclbin
+fi
 
 check_sha256() {
     printf '%s  %s\n' "$1" "$2" | sha256sum -c
 }
 
-if [[ $mode == demo ]]; then
+if [[ $mode != probe ]]; then
     check_sha256 757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e "$model"
 fi
 
@@ -237,19 +240,21 @@ void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer)
     report_hidden(buffer, "final norm", scratch_offset + 0x44000);
 }
 
-void generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
-              const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected)
+double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
+                const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected)
 {
-    std::cout << label << " | prompt IDs:";
+    const auto before = ip.read_register(append_position);
+    std::cout << label << (prompt.empty() ? " | continuing retained context" : " | prompt IDs:");
     for (const auto token : prompt)
         std::cout << ' ' << token;
     std::cout << std::endl;
 
-    clear_context(ip);
     for (const auto token : prompt)
         ip.write_register(append, token);
-    require(ip.read_register(append_position) == prompt.size(), "Prompt append failed");
+    const auto prompt_end = before + prompt.size();
+    require(ip.read_register(append_position) == prompt_end, "Prompt append failed");
     ip.write_register(limit, static_cast<uint32_t>(expected.size()));
+    const auto start = Clock::now();
     ip.write_register(command, 1);
 
     const auto result = wait_for_completion(ip, expected.size());
@@ -258,12 +263,15 @@ void generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
     const auto appended = ip.read_register(append_position);
     const auto processed = ip.read_register(process_position);
     const auto prefix = ip.read_register(kv_prefix);
+    const auto cycle_count = ip.read_register(cycles);
+    const auto seconds = std::chrono::duration<double>(Clock::now() - start).count();
     std::cout << "status=0x" << std::hex << result.state << std::dec << " stop=" << stop
-              << " count=" << generated << " cycles=" << ip.read_register(cycles)
-              << " append=" << appended << " process=" << processed << " KV=" << prefix << std::endl;
+              << " count=" << generated << " cycles=" << cycle_count
+              << " append=" << appended << " process=" << processed << " KV=" << prefix
+              << " host_seconds=" << seconds << std::endl;
     ip.write_register(ack, 1);
     require(result.state == (0x100 | done) && stop == 2 && generated == expected.size() &&
-            appended == prompt.size() + expected.size() && processed == appended - 1 && prefix == processed,
+            appended == prompt_end + expected.size() && processed == appended - 1 && prefix == processed,
             "Unexpected generation completion");
     if (result.tokens != expected) {
         report_inference_mismatch(ip, buffer);
@@ -271,6 +279,27 @@ void generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
         throw std::runtime_error("FPGA tokens differ from the reference");
     }
     std::cout << label << " PASS" << std::endl;
+    return seconds;
+}
+
+void benchmark(xrt::ip& ip, xrt::bo& buffer)
+{
+    // Use the same prompts, expected outputs, and sample count as the Kria RC7 profile.
+    const std::vector<uint32_t> continuation{0, 2650, 649, 358, 7945, 499, 3432, 30};
+    for (const auto context : {8, 32}) {
+        std::vector<uint32_t> prompt{1502, 25};
+        prompt.insert(prompt.end(), context - 8, 13);
+        prompt.insert(prompt.end(), {22691, 0, 128009, 72803, 25, 220});
+        double total_rate = 0;
+        for (int repeat = 0; repeat < 2; ++repeat) {
+            clear_context(ip);
+            generate(ip, buffer, "Benchmark prefill", prompt, {9906});
+            const auto elapsed = generate(ip, buffer, "Benchmark decode", {}, continuation);
+            total_rate += continuation.size() / elapsed;
+        }
+        std::cout << "Context " << context << " | mean decode tokens/s: " << total_rate / 2
+                  << std::endl;
+    }
 }
 } // namespace
 
@@ -278,7 +307,8 @@ int main(int argc, char** argv)
 {
     try {
         require(argc == 5, "Expected BDF, xclbin, mode and model path");
-        const auto probe_only = std::string(argv[3]) == "probe";
+        const std::string mode = argv[3];
+        const auto probe_only = mode == "probe";
         const auto binary = xrt::xclbin(std::string(argv[2]));
         std::ifstream model;
         if (!probe_only) {
@@ -306,8 +336,12 @@ int main(int argc, char** argv)
         std::cout << "Uploading model to shared HBM group " << hbm_group << std::endl;
         auto buffer = xrt::bo(device, arena_bytes, xrt::bo::flags::normal, hbm_group);
         upload_and_verify(buffer, model);
+        clear_context(ip);
         generate(ip, buffer, "BOS smoke", {128000}, {11});
+        clear_context(ip);
         generate(ip, buffer, "Hello demo", {128000, 9906}, {11, 358});
+        if (mode == "bench")
+            benchmark(ip, buffer);
         clear_context(ip);
         return 0;
     } catch (const std::exception& error) {

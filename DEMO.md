@@ -7,7 +7,18 @@ git clone -b u55c-demo https://github.com/kyleStadler1/fpga_transformer.git u55c
 cd u55c-demo
 ```
 
-Without GitHub access from the lab host, transfer `demo.sh` into an empty directory on `hft03` and run the same commands from there. The script works as a standalone file and fetches the hardware image by HTTPS.
+The branch includes the 200 MHz image at `artifacts/u55c/bitnet.xclbin`. When run as a standalone file, `demo.sh` can also fetch its pinned image over HTTPS.
+
+## Update an existing checkout
+
+If you already ran `prepare-model.sh` successfully, use your existing clone and model. Confirm your group has the card, then run these commands in `~/u55c-demo`.
+
+```bash
+git pull --ff-only
+bash demo.sh
+```
+
+The full run includes the register probe. Look for `BOS smoke PASS` and `Hello demo PASS` after the model readback check.
 
 ## First card test
 
@@ -18,7 +29,7 @@ source /opt/xilinx/xrt/setup.sh
 bash demo.sh probe
 ```
 
-Expect `PROBE PASS`, with `ID=0x424e5431`, model ABI `2`, and two different tick values. The script checks the live shell interface UUID, downloads Pratyay's pinned timing-closed 200 MHz image if needed, and checks its SHA-256. Then it compiles a small C++17 host using the installed XRT headers and library, loads the `.xclbin`, and reads the user-managed BitNet compute unit. It exits after the register check in `probe` mode. The lab host needs `g++` and the XRT development files. If the lab blocks the HTTPS download, place the pinned image at `build/hft03-demo/bitnet.xclbin` using the lab's approved transfer path. [Pinned image](https://raw.githubusercontent.com/pratyaygopal/bitnet-u55c/b876073098767df3c9617dd396f2add4a6788ad4/artifacts/u55c/bitnet.xclbin)
+Expect `PROBE PASS`, with `ID=0x424e5431`, model ABI `2`, and two different tick values. The script checks the live shell interface UUID and the image's SHA-256. Then it compiles a small C++17 host using the installed XRT headers and library, loads the `.xclbin`, and reads the user-managed BitNet compute unit. It exits after the register check in `probe` mode. The lab host needs `g++` and the XRT development files. [Image build and verification](artifacts/u55c/BUILD.md)
 
 ## Run the demo
 
@@ -41,3 +52,11 @@ The default run checks both file hashes, loads and probes the kernel, allocates 
 Keep the terminal output for the presentation. It includes the tokens read from the hardware, stop reason, and FPGA cycle count. The fixed prompts exercise live inference and token feedback. The demo displays token IDs.
 
 If the run completes with a token mismatch, keep the decoder and vocabulary-head summaries and the three BF16 scratch fingerprints. For the BOS smoke test the pinned reference has head token `11`, logit `0x4130`, and `128256` rows. The expected FNV-1a values are `b7c3e91b698483c0` for decoder ping after layer 29, `0d3d6fdc77581822` for pong after layer 28, and `f26e5521d14dd18c` for the final normalized hidden vector. Compare these values before changing the image or model.
+
+## Compare decode throughput with the Kria
+
+```bash
+bash demo.sh bench
+```
+
+The benchmark runs both smoke tests, then reuses the model in HBM for the same synthetic prompts used in the board-verified Kria RC7 profile. At each context length it generates one token to prefill, times eight continuation tokens, verifies every output ID, and averages two repeats. Compare the reported decode tokens/s with the Kria's **9.479** at context 8 and **8.472** at context 32. The timed interval includes the host's generation command and token reads. Report model upload and prefill separately. [Kria comparison data](docs/results/rc7-exp2-board-2026-10-08/clean-comparison.json)
