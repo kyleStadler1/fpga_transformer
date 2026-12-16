@@ -22,15 +22,14 @@ Expect `PROBE PASS`, with `ID=0x424e5431`, model ABI `2`, and two different tick
 
 ## Run the demo
 
-Create the upload directory in the clone, then put the already packed ABI 2 `model.bin` there using the lab's approved transfer option. Keep the model out of Git. The image is 1,076,318,208 bytes, with SHA-256 `757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e`.
+Prepare the model directly on `hft03`. The script downloads the pinned public checkpoint and NumPy over HTTPS, packs the ABI 2 model with the repo's packer, and verifies the output checksum. It works with the lab's Python 3.10 and uses the clone's local cache. Allow about 3 GB of free space for the checkpoint, model, and dependencies.
 
 ```bash
-mkdir -p build/model
-# Upload model.bin to build/model/model.bin before running this command.
+bash prepare-model.sh
 bash demo.sh
 ```
 
-If the model is already on `hft03` at another path, set `BITNET_MODEL` to that file when running the script.
+`Ready: build/model/model.bin` confirms that the 1,076,318,208-byte model matches SHA-256 `757310a0169c55a4c42ab3ba96cb7a098cb6be8e4afc6df25d92c39057a6008e`. If you already have this file, place it at `build/model/model.bin` using the lab's approved transfer option. If the model is already on `hft03` at another path, set `BITNET_MODEL` to that file when running `demo.sh`. Keep the model out of Git.
 
 The default run checks both file hashes, loads and probes the kernel, allocates the shared HBM group at device address zero, and uploads the model while reserving space for KV cache and scratch. It verifies the model by reading it back over PCIe. It then clears context, sends the prompt token IDs, sets a limit and reads the FPGA's output FIFO. The script compares the returned tokens, positions, and completion status with the reference, then clears context at the end.
 

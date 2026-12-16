@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 import urllib.request
 
+if __package__:
+    from .model_image import sha256
+else:
+    from model_image import sha256
+
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def sha256(path):
-    with Path(path).open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
 def fetch(destination):
