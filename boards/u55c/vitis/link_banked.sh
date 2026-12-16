@@ -20,6 +20,7 @@ build="$root/build/u55c-vitis"
 mkdir -p "$build/ip-cache"
 work=$(mktemp -d "$build/run.XXXXXX")
 cd "$work"
+export U55C_REPORT_DIR="$work"
 echo "Build directory: $work"
 
 if [[ $mode != link ]]; then
@@ -45,6 +46,7 @@ v++ -l -t hw --platform "$platform" --config "$scripts/connectivity.cfg" \
     --vivado.synth.jobs "${U55C_SYNTH_JOBS:-2}" --vivado.impl.jobs 1 \
     --remote_ip_cache "$build/ip-cache" \
     --vivado.prop "run.impl_1.STEPS.OPT_DESIGN.TCL.PRE=$scripts/u55c_kernel_clock.tcl" \
+    --vivado.prop "run.impl_1.STEPS.ROUTE_DESIGN.TCL.POST=$scripts/u55c_bus_skew.tcl" \
     --user_ip_repo_paths "$work/iprepo/ipdefs/other_ipdefs" \
     -o bitnet_u55c.xclbin "$xo" 2>&1 | tee link.log
 xclbinutil --info --input bitnet_u55c.xclbin > xclbin-info.log
