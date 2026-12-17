@@ -76,10 +76,10 @@ The banked run checks the same BOS, Hello, and Kria benchmark token IDs. `Contex
 
 `bash demo.sh banked` runs just the smoke tests. `bash demo.sh bench` runs the four-lane benchmark and loads its image. Use one runner at a time on the shared card.
 
-## Enter your own token IDs
+## Chat in English
 
 ```bash
 bash demo.sh chatbot
 ```
 
-At `Input tokens>`, try `128000 9906` (BOS + `Hello`). Type space-separated decimal token IDs from 0 through 128255. The FPGA streams up to 16 output IDs per turn and can stop earlier at an end-of-text token. Each new input appends to the existing context, including the FPGA's previous output. Use `/reset` for a fresh prompt and `/quit` to exit. The model stays in HBM for the session.
+At `You:`, type a message such as `What is a transformer?` The host formats and tokenizes your prompt with the pinned BitNet assets. The U55C generates up to 32 tokens per turn, and the host streams the decoded reply. Each response reports first-token latency and decode throughput. The first run downloads and verifies the tokenizer and its Python dependencies in the local build cache. The model stays in HBM for the session. Use `/reset` to start a fresh conversation or `/quit` to exit.

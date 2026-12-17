@@ -58,7 +58,7 @@ fi
 mkdir -p -- "$build_dir"
 export LD_LIBRARY_PATH="$xrt_dir/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 run_dir=$(mktemp -d "$build_dir/run.XXXXXX")
-trap 'rm -f -- "$run_dir/demo" "$run_dir/bitnet.xclbin"; rmdir -- "$run_dir"' EXIT
+trap 'rm -f -- "$run_dir/demo" "$run_dir/transport" "$run_dir/bitnet.xclbin"; rmdir -- "$run_dir"' EXIT
 
 if [[ $banked == 0 ]]; then
     if [[ ! -f $image ]]; then
@@ -77,7 +77,6 @@ g++ -std=c++17 -O2 -Wall -Wextra -isystem "$xrt_dir/include" -L "$xrt_dir/lib" \
 #include <xrt/xrt_device.h>
 
 #include <algorithm>
-#include <charconv>
 #include <chrono>
 #include <csignal>
 #include <cstdint>
@@ -124,7 +123,7 @@ void require(bool condition, const char* message)
         throw std::runtime_error(message);
 }
 
-void probe(xrt::ip& ip, bool banked)
+void probe(xrt::ip& ip, bool banked, std::ostream& log)
 {
     const auto id = ip.read_register(0x000);
     const auto version = ip.read_register(0x004);
@@ -135,7 +134,7 @@ void probe(xrt::ip& ip, bool banked)
     const auto after = ip.read_register(0x020);
     const auto state = ip.read_register(status);
 
-    std::cout << "ID=0x" << std::hex << id << " status=0x" << state << std::dec
+    log << "ID=0x" << std::hex << id << " status=0x" << state << std::dec
               << " version=" << version << (banked ? " rtl_nominal_clock_hz=" : " clock_hz=") << clock_hz << " ABI=" << abi
               << " ticks=" << before << " -> " << after << std::endl;
     require(id == 0x424e5431 && version == 1 && clock_hz == 200000000 && abi == 2,
@@ -145,9 +144,9 @@ void probe(xrt::ip& ip, bool banked)
     if (banked) {
         require(ip.read_register(0x900) == 0x42575031 && ip.read_register(0x90c) == lanes + 2,
                 "Expected 16 lanes and two shared-memory interfaces");
-        std::cout << "BitNet memory interfaces: " << lanes + 2 << std::endl;
+        log << "BitNet memory interfaces: " << lanes + 2 << std::endl;
     }
-    std::cout << "PROBE PASS" << std::endl;
+    log << "PROBE PASS" << std::endl;
 }
 
 void upload_and_verify(xrt::bo& buffer, std::ifstream& file, std::size_t file_offset,
@@ -229,13 +228,15 @@ std::vector<xrt::bo> load_banked(xrt::device& device, std::ifstream& model, cons
 struct Completion {
     uint32_t state = 0;
     std::vector<uint32_t> tokens;
+    double first_token_seconds = 0;
 };
 
-Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count, bool watch_progress = false)
+Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count, bool interactive = false,
+                               Clock::time_point start = Clock::now())
 {
     Completion result;
     auto deadline = Clock::now() + 30s;
-    auto last_position = watch_progress ? ip.read_register(process_position) : 0;
+    auto last_position = interactive ? ip.read_register(process_position) : 0;
     bool exceeded_deadline = false;
     std::size_t seen = 0;
     for (;;) {
@@ -243,8 +244,13 @@ Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count, bool wat
         if (result.state & output_valid) {
             const auto token = ip.read_register(output);
             if (++seen <= expected_count) {
+                if (seen == 1)
+                    result.first_token_seconds = std::chrono::duration<double>(Clock::now() - start).count();
                 result.tokens.push_back(token);
-                std::cout << "FPGA token: " << token << std::endl;
+                if (interactive)
+                    std::cout << "{\"event\":\"token\",\"id\":" << token << '}' << std::endl;
+                else
+                    std::cout << "FPGA token: " << token << std::endl;
             }
         } else if (!(result.state & busy) && (result.state & (done | fault_mask))) {
             require(seen <= expected_count, "FPGA emitted more output than requested");
@@ -258,7 +264,7 @@ Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count, bool wat
 
         if (!exceeded_deadline && Clock::now() >= deadline) {
             require(result.state & busy, "No generation completion after 30 s");
-            if (watch_progress) {
+            if (interactive) {
                 const auto position = ip.read_register(process_position);
                 if (position != last_position) {
                     last_position = position;
@@ -367,7 +373,7 @@ Generation generate_tokens(xrt::ip& ip, const std::vector<uint32_t>& prompt, uin
     const auto start = Clock::now();
     ip.write_register(command, 1);
 
-    auto result = wait_for_completion(ip, max_tokens, interactive);
+    auto result = wait_for_completion(ip, max_tokens, interactive, start);
     const auto stop = ip.read_register(reason);
     const auto generated = ip.read_register(count);
     const auto appended = ip.read_register(append_position);
@@ -375,7 +381,9 @@ Generation generate_tokens(xrt::ip& ip, const std::vector<uint32_t>& prompt, uin
     const auto prefix = ip.read_register(kv_prefix);
     const auto cycle_count = ip.read_register(cycles);
     const auto seconds = std::chrono::duration<double>(Clock::now() - start).count();
-    std::cout << "status=0x" << std::hex << result.state << std::dec << " stop=" << stop
+    auto& log = interactive ? std::cerr : std::cout;
+    if (!interactive || result.state != (0x100 | done))
+        log << "status=0x" << std::hex << result.state << std::dec << " stop=" << stop
               << " count=" << generated << " cycles=" << cycle_count
               << " append=" << appended << " process=" << processed << " KV=" << prefix
               << " host_seconds=" << seconds << std::endl;
@@ -388,6 +396,14 @@ Generation generate_tokens(xrt::ip& ip, const std::vector<uint32_t>& prompt, uin
             generated == result.tokens.size() && generated > 0 &&
             appended == prompt_end + generated && processed == appended - 1 && prefix == processed,
             "Unexpected generation completion");
+    if (interactive) {
+        std::cout << "{\"event\":\"done\",\"status\":" << result.state << ",\"reason\":" << stop
+                  << ",\"tokens\":" << result.tokens.size() << ",\"generated_count\":" << generated
+                  << ",\"append_position\":" << appended << ",\"processing_position\":" << processed
+                  << ",\"kv_prefix\":" << prefix << ",\"cycles_mod_2_32\":" << cycle_count
+                  << ",\"seconds\":" << seconds << ",\"first_token_seconds\":"
+                  << result.first_token_seconds << '}' << std::endl;
+    }
     return {std::move(result.tokens), seconds};
 }
 
@@ -413,58 +429,48 @@ double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
 
 void chatbot(xrt::ip& ip)
 {
-    // Let an active generation drain before releasing its HBM buffers on Ctrl-C.
+    // Keep the buffers alive while an interrupted frontend's last command drains.
     struct sigaction action{};
     action.sa_handler = interrupt_chatbot;
     sigemptyset(&action.sa_mask);
     require(sigaction(SIGINT, &action, nullptr) == 0, "Could not install chatbot interrupt handler");
-    clear_context(ip);
-    std::cout << "Enter space-separated token IDs. Up to 16 output tokens per turn.\n"
-                 "Use /reset to clear context or /quit to exit.\n";
+    std::signal(SIGPIPE, SIG_IGN);
+    std::cout << "{\"event\":\"ready\",\"append_position\":" << ip.read_register(append_position)
+              << '}' << std::endl;
 
-    std::string line, word;
-    while (!interrupted) {
-        std::cout << "Input tokens> " << std::flush;
-        if (!std::getline(std::cin, line) || interrupted)
-            break;
+    std::string line;
+    while (!interrupted && std::getline(std::cin, line) && !interrupted) {
         std::istringstream input(line);
-        if (!(input >> word))
-            continue;
-        if (word == "/quit" || word == "/reset") {
-            const bool quit = word == "/quit";
-            if (input >> word) {
-                std::cout << "Enter /reset or /quit by itself.\n";
-                continue;
-            }
-            if (quit)
-                break;
+        std::string request, extra;
+        input >> request;
+        if (request == "clear" && !(input >> extra)) {
             clear_context(ip);
-            std::cout << "Context cleared.\n";
+            std::cout << "{\"event\":\"cleared\"}" << std::endl;
             continue;
         }
-
+        uint32_t max_tokens = 0, input_count = 0;
+        if (request != "generate" || !(input >> max_tokens >> input_count) ||
+            max_tokens == 0 || max_tokens > context_size || input_count == 0 || input_count >= context_size) {
+            std::cout << "{\"event\":\"error\",\"message\":\"Invalid generation request\"}" << std::endl;
+            continue;
+        }
         std::vector<uint32_t> prompt;
-        bool valid = true;
-        do {
-            uint32_t token = 0;
-            const auto end = word.data() + word.size();
-            const auto parsed = std::from_chars(word.data(), end, token);
-            if (parsed.ec != std::errc{} || parsed.ptr != end || token >= vocabulary_size) {
-                valid = false;
+        for (uint32_t i = 0; i < input_count; ++i) {
+            int64_t token = 0;
+            if (!(input >> token) || token < 0 || token >= vocabulary_size)
                 break;
-            }
-            prompt.push_back(token);
-        } while (input >> word);
-        if (!valid) {
-            std::cout << "Enter decimal token IDs from 0 to " << vocabulary_size - 1 << ".\n";
+            prompt.push_back(static_cast<uint32_t>(token));
+        }
+        if (prompt.size() != input_count || (input >> extra)) {
+            std::cout << "{\"event\":\"error\",\"message\":\"Invalid token list\"}" << std::endl;
             continue;
         }
         if (ip.read_register(append_position) + prompt.size() >= context_size) {
-            std::cout << "This input does not leave space for an output token. Use /reset or enter fewer IDs.\n";
+            std::cout << "{\"event\":\"error\",\"message\":\"Context is full. Use /reset.\"}" << std::endl;
             continue;
         }
         if (!interrupted)
-            generate_tokens(ip, prompt, 16, true);
+            generate_tokens(ip, prompt, max_tokens, true);
     }
     clear_context(ip);
 }
@@ -497,6 +503,7 @@ int main(int argc, char** argv)
         const std::string mode = argv[3];
         const auto probe_only = mode == "probe";
         const auto banked = std::string(argv[5]) == "1";
+        auto& log = mode == "chatbot" ? std::cerr : std::cout;
         const auto binary = xrt::xclbin(std::string(argv[2]));
         const auto indices = banked ? banked_indices(binary) : std::vector<int>{};
         std::ifstream model;
@@ -517,24 +524,24 @@ int main(int argc, char** argv)
         }
 
         auto device = xrt::device(std::string(argv[1]));
-        std::cout << "Loading BitNet user image on " << argv[1] << std::endl;
+        log << "Loading BitNet user image on " << argv[1] << std::endl;
         const auto uuid = device.load_xclbin(binary);
         auto ip = xrt::ip(device, uuid, banked ? "bitnet_u55c:{bitnet_u55c_1}" : "bitnet_xrt:{bitnet_xrt_1}");
-        probe(ip, banked);
+        probe(ip, banked, log);
         if (probe_only)
             return 0;
 
         const auto upload_start = Clock::now();
         std::vector<xrt::bo> buffers;
         if (banked) {
-            std::cout << "Uploading model and 16 lane images to HBM banks 0 through 18" << std::endl;
+            log << "Uploading model and 16 lane images to HBM banks 0 through 18" << std::endl;
             buffers = load_banked(device, model, indices, argv[6]);
         } else {
-            std::cout << "Uploading model to shared HBM group " << hbm_group << std::endl;
+            log << "Uploading model to shared HBM group " << hbm_group << std::endl;
             buffers.emplace_back(device, arena_bytes, xrt::bo::flags::normal, hbm_group);
             upload_and_verify(buffers.back(), model, 0, model_bytes, arena_bytes, 0);
         }
-        std::cout << "HBM upload and model readback PASS ("
+        log << "HBM upload and model readback PASS ("
                   << std::chrono::duration<double>(Clock::now() - upload_start).count() << " s)" << std::endl;
         if (mode == "chatbot") {
             chatbot(ip);
@@ -556,4 +563,18 @@ int main(int argc, char** argv)
 }
 CPP
 
-"$run_dir/demo" "$bdf" "$image" "$mode" "$model" "$banked" "$banked_dir"
+if [[ $mode == chatbot ]]; then
+    python=${BITNET_PYTHON:-python3}
+    chat_dir=$build_dir/chat
+    libraries=$("$python" -m tools.u55c_chat_assets "$chat_dir")
+    {
+        printf '#!/usr/bin/env bash\n'
+        printf 'exec %q %q %q %q %q %q %q\n' \
+            "$run_dir/demo" "$bdf" "$image" "$mode" "$model" "$banked" "$banked_dir"
+    } > "$run_dir/transport"
+    chmod +x "$run_dir/transport"
+    PYTHONPATH="$libraries" "$python" -s -m tools.chat --assets "$chat_dir/tokenizer" \
+        --transport "$run_dir/transport" --max-new-tokens 32 --irq-timeout-ms 30000
+else
+    "$run_dir/demo" "$bdf" "$image" "$mode" "$model" "$banked" "$banked_dir"
+fi

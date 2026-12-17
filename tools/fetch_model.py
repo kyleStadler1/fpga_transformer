@@ -14,10 +14,12 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def fetch(destination):
+def fetch(destination, names=None):
     lock = json.loads((ROOT / 'model/source.lock.json').read_text())
     destination.mkdir(parents=True, exist_ok=True)
     for entry in lock['files']:
+        if names is not None and entry['name'] not in names:
+            continue
         path = destination / entry['name']
         if (path.exists() and path.stat().st_size == entry['bytes']
                 and sha256(path) == entry['sha256']):
