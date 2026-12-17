@@ -1,6 +1,18 @@
 # Alveo U55C Banked16
 
-This branch builds a 16-lane BitNet kernel for the U55C at a target of 200 MHz. See the [banked verification record](artifacts/u55c-banked16/VALIDATION.md) for the implementation profile and numerical results.
+The 4,096-token U55C image has sixteen 128-bit weight lanes in HBM banks 3 through 18. Download the [hardware .xclbin](https://raw.githubusercontent.com/kyleStadler1/fpga_transformer/u55c-banked16/artifacts/u55c-banked16/bitnet_u55c.xclbin) and its [SHA-256](artifacts/u55c-banked16/bitnet_u55c.xclbin.sha256). The [verification record](artifacts/u55c-banked16/VALIDATION.md) covers timing, HBM connectivity, ROMs, and full-model simulation.
+
+Use the self-contained demo branch on the U55C host. It includes the image, channel packer, and XRT runner.
+
+```bash
+git clone --single-branch --branch u55c-banked16-demo https://github.com/kyleStadler1/fpga_transformer.git
+cd fpga_transformer
+bash prepare-model.sh banked
+bash demo.sh banked
+bash demo.sh bench
+```
+
+See the [demo instructions](https://github.com/kyleStadler1/fpga_transformer/blob/u55c-banked16-demo/DEMO.md) for shell prerequisites, the existing-model option, and physical-card validation status.
 
 # FPGA BitNet chatbot on Kria KV260
 

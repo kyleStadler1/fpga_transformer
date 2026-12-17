@@ -42,7 +42,7 @@ if [[ $mode == xo ]]; then exit 0; fi
 
 platforminfo -p "$platform" > platforminfo.log
 unzip -q "$(dirname "$platform")/hw/hw.xsa" 'iprepo/ipdefs/other_ipdefs/*'
-v++ -l -t hw --platform "$platform" --config "$scripts/connectivity.cfg" \
+v++ -l -t hw --save-temps --platform "$platform" --config "$scripts/connectivity.cfg" \
     --vivado.synth.jobs "${U55C_SYNTH_JOBS:-2}" --vivado.impl.jobs 1 \
     --remote_ip_cache "$build/ip-cache" \
     --vivado.prop "run.impl_1.STEPS.OPT_DESIGN.TCL.PRE=$scripts/u55c_kernel_clock.tcl" \
@@ -52,6 +52,7 @@ v++ -l -t hw --platform "$platform" --config "$scripts/connectivity.cfg" \
 xclbinutil --info --input bitnet_u55c.xclbin > xclbin-info.log
 python3 "$root/tools/check_u55c_timing.py" \
     _x/reports/link/imp/impl_1_hw_bb_locked_timing_summary_routed.rpt \
-    xclbin-info.log "$scripts/connectivity.cfg"
+    xclbin-info.log "$scripts/connectivity.cfg" \
+    --routed-dcp _x/link/vivado/vpl/prj/prj.runs/impl_1/level0_wrapper_routed.dcp
 python3 "$root/tools/check_u55c_banked_image.py" bitnet_u55c.xclbin | tee banked-metadata.json
 sha256sum bitnet_u55c.xclbin | tee bitnet_u55c.xclbin.sha256

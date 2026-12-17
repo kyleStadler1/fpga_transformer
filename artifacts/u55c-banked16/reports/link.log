@@ -1,0 +1,413 @@
+Option Map File Used: '/software/xilinx-2025.1/2025.1/Vitis/data/vitis/vpp/optMap.xml'
+
+****** v++ v2025.1 (64-bit)
+  **** SW Build 6137779 on 2025-05-21-18:10:03
+  **** Start of session at: Wed Dec 16 17:27:05 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1306] Additional information associated with this v++ link can be found at:
+	Reports: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/reports/link
+	Log files: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/logs/link
+INFO: [v++ 60-1548] Creating build summary session with primary output /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.xclbin.link_summary, at Wed Dec 16 17:27:09 2026
+INFO: [v++ 60-1315] Creating rulecheck session with output '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/reports/link/v++_link_bitnet_u55c_guidance.html', at Wed Dec 16 17:27:09 2026
+INFO: [v++ 60-895]   Target platform: /home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/xilinx_u55c_gen3x16_xdma_3_202210_1.xpfm
+INFO: [v++ 60-1578]   This platform contains Xilinx Shell Archive '/home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/hw/hw.xsa'
+INFO: [v++ 74-78] Compiler Version string: 2025.1
+INFO: [v++ 60-1302] Platform 'xilinx_u55c_gen3x16_xdma_3_202210_1.xpfm' has been explicitly enabled for this release.
+INFO: [v++ 60-629] Linking for hardware target
+INFO: [v++ 60-423]   Target device: xilinx_u55c_gen3x16_xdma_3_202210_1
+INFO: [v++ 60-1332] Run 'run_link' status: Not started
+INFO: [v++ 60-1443] [17:27:16] Run run_link: Step system_link: Started
+INFO: [v++ 60-1453] Command Line: system_link --xo /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/repair/bitnet_u55c.xo --config /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/syslinkConfig.ini --xpfm /home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/xilinx_u55c_gen3x16_xdma_3_202210_1.xpfm --target hw --output_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int --temp_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+INFO: [SYSTEM_LINK 82-70] Extracting xo v3 file /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/repair/bitnet_u55c.xo
+INFO: [SYSTEM_LINK 82-53] Creating IP database /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-38] [17:27:20] build_xd_ip_db started: /software/xilinx-2025.1/2025.1/Vitis/bin/build_xd_ip_db -ip_search 0  -sds-pf /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/hw.hpfm -clkid 0 -ip /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/iprepo/bitnet_kernel_bitnet_u55c_1_0,bitnet_u55c -o /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml
+INFO: [SYSTEM_LINK 82-37] [17:27:21] build_xd_ip_db finished successfully
+Time (s): cpu = 00:00:00.69 ; elapsed = 00:00:01 . Memory (MB): peak = 710.297 ; gain = 0.000 ; free physical = 3610 ; free virtual = 13494
+INFO: [SYSTEM_LINK 82-51] Create system connectivity graph
+INFO: [SYSTEM_LINK 82-102] Applying explicit connections to the system connectivity graph: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [SYSTEM_LINK 82-38] [17:27:21] cfgen started: /software/xilinx-2025.1/2025.1/Vitis/bin/cfgen  -nk bitnet_u55c:1:bitnet_u55c_1 -slr bitnet_u55c_1:SLR0 -sp bitnet_u55c_1.ch00:HBM[0:3] -sp bitnet_u55c_1.ch01:HBM[0:4] -sp bitnet_u55c_1.ch02:HBM[0:5] -sp bitnet_u55c_1.ch03:HBM[0:6] -sp bitnet_u55c_1.ch04:HBM[0:7] -sp bitnet_u55c_1.ch05:HBM[0:8] -sp bitnet_u55c_1.ch06:HBM[0:9] -sp bitnet_u55c_1.ch07:HBM[0:10] -sp bitnet_u55c_1.ch08:HBM[0:11] -sp bitnet_u55c_1.ch09:HBM[0:12] -sp bitnet_u55c_1.ch10:HBM[0:13] -sp bitnet_u55c_1.ch11:HBM[0:14] -sp bitnet_u55c_1.ch12:HBM[0:15] -sp bitnet_u55c_1.ch13:HBM[0:16] -sp bitnet_u55c_1.ch14:HBM[0:17] -sp bitnet_u55c_1.ch15:HBM[0:18] -sp bitnet_u55c_1.vec:HBM[0:2] -sp bitnet_u55c_1.attn:HBM[0:2] -dpa_mem_offload false -dpa_aie_mem_offload false -dmclkid 0 -r /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml
+INFO: [CFGEN 83-0] Kernel Specs: 
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c, num: 1  {bitnet_u55c_1}
+INFO: [CFGEN 83-0] Port Specs: 
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch00, sptag: HBM[0:3]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch01, sptag: HBM[0:4]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch02, sptag: HBM[0:5]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch03, sptag: HBM[0:6]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch04, sptag: HBM[0:7]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch05, sptag: HBM[0:8]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch06, sptag: HBM[0:9]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch07, sptag: HBM[0:10]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch08, sptag: HBM[0:11]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch09, sptag: HBM[0:12]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch10, sptag: HBM[0:13]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch11, sptag: HBM[0:14]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch12, sptag: HBM[0:15]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch13, sptag: HBM[0:16]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch14, sptag: HBM[0:17]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: ch15, sptag: HBM[0:18]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: vec, sptag: HBM[0:2]
+INFO: [CFGEN 83-0]   kernel: bitnet_u55c_1, k_port: attn, sptag: HBM[0:2]
+INFO: [CFGEN 83-0] SLR Specs: 
+INFO: [CFGEN 83-0]   instance: bitnet_u55c_1, SLR: SLR0
+INFO: [SYSTEM_LINK 82-37] [17:27:32] cfgen finished successfully
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 710.297 ; gain = 0.000 ; free physical = 3617 ; free virtual = 13502
+INFO: [SYSTEM_LINK 82-52] Create top-level block diagram
+INFO: [SYSTEM_LINK 82-38] [17:27:32] cf2bd started: /software/xilinx-2025.1/2025.1/Vitis/bin/cf2bd  --linux --trace_buffer 1024 --input_file /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml --ip_db /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml --cf_name dr --working_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.xsd --temp_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link --output_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int --target_bd ulp.bd
+INFO: [CF2BD 82-31] Launching cf2xd: cf2xd -linux -trace-buffer 1024 -i /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/cfgraph/cfgen_cfgraph.xml -r /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.cdb/xd_ip_db.xml -o dr.xml
+INFO: [CF2BD 82-28] cf2xd finished successfully
+INFO: [CF2BD 82-31] Launching cf_xsd: cf_xsd -disable-address-gen -bd ulp.bd -dn dr -dp /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/sys_link/_sysl/.xsd
+INFO: [CF2BD 82-28] cf_xsd finished successfully
+INFO: [SYSTEM_LINK 82-37] [17:27:38] cf2bd finished successfully
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 710.297 ; gain = 0.000 ; free physical = 3687 ; free virtual = 13576
+INFO: [v++ 60-1441] [17:27:38] Run run_link: Step system_link: Completed
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:22 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 3756 ; free virtual = 13642
+INFO: [v++ 60-1443] [17:27:38] Run run_link: Step cf2sw: Started
+INFO: [v++ 60-1453] Command Line: cf2sw -sdsl /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/sdsl.dat -rtd /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/cf2sw.rtd -nofilter /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/cf2sw_full.rtd -xclbin /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/xclbin_orig.xml -o /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/xclbin_orig.1.xml
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+INFO: [v++ 60-1441] [17:27:45] Run run_link: Step cf2sw: Completed
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 3756 ; free virtual = 13643
+INFO: [v++ 60-1443] [17:27:45] Run run_link: Step rtd2_system_diagram: Started
+INFO: [v++ 60-1453] Command Line: rtd2SystemDiagram
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+INFO: [v++ 60-1441] [17:27:45] Run run_link: Step rtd2_system_diagram: Completed
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.38 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 3744 ; free virtual = 13631
+INFO: [v++ 60-1443] [17:27:45] Run run_link: Step vpl: Started
+INFO: [v++ 60-1453] Command Line: vpl -t hw -f /home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/xilinx_u55c_gen3x16_xdma_3_202210_1.xpfm --kernel_frequency 0:200 --remote_ip_cache /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/ip-cache --user_ip_repo_paths /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/iprepo/ipdefs/other_ipdefs --output_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int --log_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/logs/link --report_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/reports/link --config /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/vplConfig.ini -k /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/kernel_info.dat --webtalk_flag Vitis --temp_dir /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link --no-info --iprepo /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/xo/ip_repo/bitnet_kernel_bitnet_u55c_1_0 --messageDb /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link/vpl.pb /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/dr.bd.tcl
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+
+****** vpl v2025.1 (64-bit)
+  **** SW Build 6137779 on 2025-05-21-18:10:03
+  **** Start of session at: Wed Dec 16 17:27:48 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [VPL 60-839] Read in kernel information from file '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/kernel_info.dat'.
+INFO: [VPL 74-78] Compiler Version string: 2025.1
+INFO: [VPL 60-423]   Target device: xilinx_u55c_gen3x16_xdma_3_202210_1
+INFO: [VPL 60-1032] Extracting hardware platform to /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/vivado/vpl/.local/hw_platform
+[17:28:13] Run vpl: Step create_project: Started
+Creating Vivado project.
+[17:28:19] Run vpl: Step create_project: Completed
+[17:28:19] Run vpl: Step create_bd: Started
+[17:29:31] Run vpl: Step create_bd: Completed
+[17:29:31] Run vpl: Step update_bd: Started
+[17:29:34] Run vpl: Step update_bd: Completed
+[17:29:34] Run vpl: Step generate_target: Started
+[17:30:51] Run vpl: Step generate_target: RUNNING...
+[17:32:09] Run vpl: Step generate_target: RUNNING...
+[17:33:32] Run vpl: Step generate_target: RUNNING...
+[17:33:32] Run vpl: Step generate_target: Completed
+[17:33:32] Run vpl: Step config_hw_runs: Started
+[17:34:06] Run vpl: Step config_hw_runs: Completed
+[17:34:06] Run vpl: Step synth: Started
+[17:34:44] Block-level synthesis in progress, 0 of 22 jobs complete, 2 jobs running.
+[17:35:18] Block-level synthesis in progress, 0 of 22 jobs complete, 2 jobs running.
+[17:35:50] Block-level synthesis in progress, 0 of 22 jobs complete, 2 jobs running.
+[17:36:24] Block-level synthesis in progress, 0 of 22 jobs complete, 2 jobs running.
+[17:36:56] Block-level synthesis in progress, 0 of 22 jobs complete, 2 jobs running.
+[17:37:34] Block-level synthesis in progress, 1 of 22 jobs complete, 1 job running.
+[17:38:06] Block-level synthesis in progress, 1 of 22 jobs complete, 2 jobs running.
+[17:38:40] Block-level synthesis in progress, 1 of 22 jobs complete, 2 jobs running.
+[17:39:12] Block-level synthesis in progress, 1 of 22 jobs complete, 2 jobs running.
+[17:39:47] Block-level synthesis in progress, 1 of 22 jobs complete, 2 jobs running.
+[17:40:19] Block-level synthesis in progress, 1 of 22 jobs complete, 2 jobs running.
+[17:40:53] Block-level synthesis in progress, 1 of 22 jobs complete, 2 jobs running.
+[17:41:25] Block-level synthesis in progress, 2 of 22 jobs complete, 1 job running.
+[17:41:59] Block-level synthesis in progress, 2 of 22 jobs complete, 2 jobs running.
+[17:42:31] Block-level synthesis in progress, 2 of 22 jobs complete, 2 jobs running.
+[17:43:05] Block-level synthesis in progress, 2 of 22 jobs complete, 2 jobs running.
+[17:43:38] Block-level synthesis in progress, 2 of 22 jobs complete, 2 jobs running.
+[17:44:12] Block-level synthesis in progress, 2 of 22 jobs complete, 2 jobs running.
+[17:44:44] Block-level synthesis in progress, 3 of 22 jobs complete, 1 job running.
+[17:45:18] Block-level synthesis in progress, 3 of 22 jobs complete, 2 jobs running.
+[17:45:51] Block-level synthesis in progress, 3 of 22 jobs complete, 2 jobs running.
+[17:46:25] Block-level synthesis in progress, 3 of 22 jobs complete, 2 jobs running.
+[17:46:57] Block-level synthesis in progress, 3 of 22 jobs complete, 2 jobs running.
+[17:47:31] Block-level synthesis in progress, 3 of 22 jobs complete, 2 jobs running.
+[17:48:04] Block-level synthesis in progress, 4 of 22 jobs complete, 1 job running.
+[17:48:38] Block-level synthesis in progress, 4 of 22 jobs complete, 2 jobs running.
+[17:49:10] Block-level synthesis in progress, 4 of 22 jobs complete, 2 jobs running.
+[17:49:44] Block-level synthesis in progress, 4 of 22 jobs complete, 2 jobs running.
+[17:50:16] Block-level synthesis in progress, 4 of 22 jobs complete, 2 jobs running.
+[17:50:50] Block-level synthesis in progress, 4 of 22 jobs complete, 2 jobs running.
+[17:51:22] Block-level synthesis in progress, 5 of 22 jobs complete, 1 job running.
+[17:51:56] Block-level synthesis in progress, 5 of 22 jobs complete, 2 jobs running.
+[17:52:28] Block-level synthesis in progress, 5 of 22 jobs complete, 2 jobs running.
+[17:53:03] Block-level synthesis in progress, 5 of 22 jobs complete, 2 jobs running.
+[17:53:36] Block-level synthesis in progress, 5 of 22 jobs complete, 2 jobs running.
+[17:54:11] Block-level synthesis in progress, 5 of 22 jobs complete, 2 jobs running.
+[17:54:43] Block-level synthesis in progress, 6 of 22 jobs complete, 1 job running.
+[17:55:17] Block-level synthesis in progress, 6 of 22 jobs complete, 2 jobs running.
+[17:55:50] Block-level synthesis in progress, 6 of 22 jobs complete, 2 jobs running.
+[17:56:23] Block-level synthesis in progress, 6 of 22 jobs complete, 2 jobs running.
+[17:56:55] Block-level synthesis in progress, 6 of 22 jobs complete, 2 jobs running.
+[17:57:31] Block-level synthesis in progress, 6 of 22 jobs complete, 2 jobs running.
+[17:58:03] Block-level synthesis in progress, 7 of 22 jobs complete, 1 job running.
+[17:58:39] Block-level synthesis in progress, 7 of 22 jobs complete, 2 jobs running.
+[17:59:11] Block-level synthesis in progress, 7 of 22 jobs complete, 2 jobs running.
+[17:59:45] Block-level synthesis in progress, 7 of 22 jobs complete, 2 jobs running.
+[18:00:18] Block-level synthesis in progress, 7 of 22 jobs complete, 2 jobs running.
+[18:00:52] Block-level synthesis in progress, 7 of 22 jobs complete, 2 jobs running.
+[18:01:24] Block-level synthesis in progress, 8 of 22 jobs complete, 1 job running.
+[18:01:58] Block-level synthesis in progress, 9 of 22 jobs complete, 1 job running.
+[18:02:30] Block-level synthesis in progress, 9 of 22 jobs complete, 2 jobs running.
+[18:03:04] Block-level synthesis in progress, 9 of 22 jobs complete, 2 jobs running.
+[18:03:37] Block-level synthesis in progress, 9 of 22 jobs complete, 2 jobs running.
+[18:04:10] Block-level synthesis in progress, 9 of 22 jobs complete, 2 jobs running.
+[18:04:43] Block-level synthesis in progress, 11 of 22 jobs complete, 0 jobs running.
+[18:05:17] Block-level synthesis in progress, 11 of 22 jobs complete, 2 jobs running.
+[18:05:49] Block-level synthesis in progress, 11 of 22 jobs complete, 2 jobs running.
+[18:06:23] Block-level synthesis in progress, 11 of 22 jobs complete, 2 jobs running.
+[18:06:55] Block-level synthesis in progress, 11 of 22 jobs complete, 2 jobs running.
+[18:07:29] Block-level synthesis in progress, 11 of 22 jobs complete, 2 jobs running.
+[18:08:02] Block-level synthesis in progress, 13 of 22 jobs complete, 0 jobs running.
+[18:08:35] Block-level synthesis in progress, 13 of 22 jobs complete, 2 jobs running.
+[18:09:08] Block-level synthesis in progress, 13 of 22 jobs complete, 2 jobs running.
+[18:09:42] Block-level synthesis in progress, 13 of 22 jobs complete, 2 jobs running.
+[18:10:15] Block-level synthesis in progress, 13 of 22 jobs complete, 2 jobs running.
+[18:10:49] Block-level synthesis in progress, 13 of 22 jobs complete, 2 jobs running.
+[18:11:21] Block-level synthesis in progress, 14 of 22 jobs complete, 1 job running.
+[18:11:56] Block-level synthesis in progress, 15 of 22 jobs complete, 2 jobs running.
+[18:12:28] Block-level synthesis in progress, 15 of 22 jobs complete, 2 jobs running.
+[18:13:01] Block-level synthesis in progress, 15 of 22 jobs complete, 2 jobs running.
+[18:13:34] Block-level synthesis in progress, 15 of 22 jobs complete, 2 jobs running.
+[18:14:09] Block-level synthesis in progress, 15 of 22 jobs complete, 2 jobs running.
+[18:14:41] Block-level synthesis in progress, 15 of 22 jobs complete, 2 jobs running.
+[18:15:15] Block-level synthesis in progress, 16 of 22 jobs complete, 2 jobs running.
+[18:15:48] Block-level synthesis in progress, 17 of 22 jobs complete, 1 job running.
+[18:16:23] Block-level synthesis in progress, 17 of 22 jobs complete, 2 jobs running.
+[18:16:55] Block-level synthesis in progress, 17 of 22 jobs complete, 2 jobs running.
+[18:17:29] Block-level synthesis in progress, 17 of 22 jobs complete, 2 jobs running.
+[18:18:02] Block-level synthesis in progress, 17 of 22 jobs complete, 2 jobs running.
+[18:18:36] Block-level synthesis in progress, 18 of 22 jobs complete, 2 jobs running.
+[18:19:08] Block-level synthesis in progress, 19 of 22 jobs complete, 1 job running.
+[18:19:42] Block-level synthesis in progress, 19 of 22 jobs complete, 2 jobs running.
+[18:20:15] Block-level synthesis in progress, 19 of 22 jobs complete, 2 jobs running.
+[18:20:48] Block-level synthesis in progress, 19 of 22 jobs complete, 2 jobs running.
+[18:21:21] Block-level synthesis in progress, 19 of 22 jobs complete, 2 jobs running.
+[18:21:56] Block-level synthesis in progress, 20 of 22 jobs complete, 1 job running.
+[18:22:28] Block-level synthesis in progress, 21 of 22 jobs complete, 0 jobs running.
+[18:23:02] Block-level synthesis in progress, 21 of 22 jobs complete, 1 job running.
+[18:23:34] Block-level synthesis in progress, 21 of 22 jobs complete, 1 job running.
+[18:24:09] Block-level synthesis in progress, 21 of 22 jobs complete, 1 job running.
+[18:24:41] Block-level synthesis in progress, 22 of 22 jobs complete, 0 jobs running.
+[18:25:16] Top-level synthesis in progress.
+[18:25:48] Top-level synthesis in progress.
+[18:26:21] Top-level synthesis in progress.
+[18:26:55] Top-level synthesis in progress.
+[18:27:38] Run vpl: Step synth: Completed
+[18:27:38] Run vpl: Step impl: Started
+[18:48:37] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 01h 20m 49s 
+
+[18:48:37] Starting logic optimization..
+[18:49:12] Phase 1 Initialization
+[18:49:12] Phase 1.1 Core Generation And Design Setup
+[18:49:12] Phase 1.2 Setup Constraints And Sort Netlist
+[18:49:12] Phase 2 Timer Update And Timing Data Collection
+[18:49:12] Phase 2.1 Timer Update
+[18:49:45] Phase 2.2 Timing Data Collection
+[18:49:45] Phase 3 Retarget
+[18:50:18] Phase 4 Constant propagation
+[18:50:51] Phase 5 Sweep
+[18:51:58] Phase 6 BUFG optimization
+[18:51:58] Phase 7 Shift Register Optimization
+[18:51:58] Phase 8 Post Processing Netlist
+[18:52:32] Phase 9 Finalization
+[18:52:32] Phase 9.1 Finalizing Design Cores and Updating Shapes
+[18:53:05] Phase 9.2 Verifying Netlist Connectivity
+[18:53:05] Finished 3rd of 6 tasks (FPGA logic optimization). Elapsed time: 00h 04m 27s 
+
+[18:53:05] Starting logic placement..
+[18:54:11] Phase 1 Placer Initialization
+[18:54:11] Phase 1.1 Placer Initialization Netlist Sorting
+[19:01:24] Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+[19:03:04] Phase 1.3 Build Placer Netlist Model
+[19:07:28] Phase 1.4 Constrain Clocks/Macros
+[19:08:01] Phase 2 Global Placement
+[19:08:01] Phase 2.1 Floorplanning
+[19:09:40] Phase 2.1.1 Partition Driven Placement
+[19:09:40] Phase 2.1.1.1 PBP: Partition Driven Placement
+[19:13:33] Phase 2.1.1.2 PBP: Clock Region Placement
+[19:15:45] Phase 2.1.1.3 PBP: Discrete Incremental
+[19:15:45] Phase 2.1.1.4 PBP: Compute Congestion
+[19:16:18] Phase 2.1.1.5 PBP: Macro Placement
+[19:16:18] Phase 2.1.1.6 PBP: UpdateTiming
+[19:16:52] Phase 2.1.1.7 PBP: Add part constraints
+[19:16:52] Phase 2.2 Physical Synthesis After Floorplan
+[19:17:25] Phase 2.3 Update Timing before SLR Path Opt
+[19:17:25] Phase 2.4 Post-Processing in Floorplanning
+[19:17:25] Phase 2.5 Global Place Phase1
+[19:40:10] Phase 2.6 Global Place Phase2
+[19:40:10] Phase 2.6.1 UpdateTiming Before Physical Synthesis
+[19:40:43] Phase 2.6.2 Physical Synthesis In Placer
+[19:49:38] Phase 3 Detail Placement
+[19:50:11] Phase 3.1 Commit Multi Column Macros
+[19:50:11] Phase 3.2 Commit Most Macros & LUTRAMs
+[20:06:50] Phase 3.3 Small Shape DP
+[20:06:50] Phase 3.3.1 Small Shape Clustering
+[20:09:37] Phase 3.3.2 Slice Area Swap
+[20:10:10] Phase 3.3.2.1 Slice Area Swap Initial
+[20:17:21] Phase 3.4 Place Remaining
+[20:17:21] Phase 3.5 Re-assign LUT pins
+[20:28:58] Phase 3.6 Pipeline Register Optimization
+[20:29:31] Phase 3.7 Fast Optimization
+[20:31:44] Phase 4 Post Placement Optimization and Clean-Up
+[20:31:44] Phase 4.1 Post Commit Optimization
+[20:35:02] Phase 4.1.1 Post Placement Optimization
+[20:35:35] Phase 4.1.1.1 BUFG Insertion
+[20:35:35] Phase 1 Physical Synthesis Initialization
+[20:36:42] Phase 4.1.1.2 BUFG Replication
+[20:36:42] Phase 4.1.1.3 Post Placement Timing Optimization
+[20:44:25] Phase 4.1.1.4 Replication
+[20:46:04] Phase 4.2 Post Placement Cleanup
+[20:46:38] Phase 4.3 Placer Reporting
+[20:46:38] Phase 4.3.1 Print Estimated Congestion
+[20:46:38] Phase 4.4 Final Placement Cleanup
+[21:05:27] Finished 4th of 6 tasks (FPGA logic placement). Elapsed time: 02h 12m 22s 
+
+[21:05:27] Starting logic routing..
+[21:05:27] Phase 1 Build RT Design
+[21:08:47] Phase 2 Router Initialization
+[21:08:47] Phase 2.1 Fix Topology Constraints
+[21:08:47] Phase 2.2 Pre Route Cleanup
+[21:08:47] Phase 2.3 Global Clock Net Routing
+[21:09:54] Phase 2.4 Update Timing
+[21:13:47] Phase 2.5 Update Timing for Bus Skew
+[21:13:47] Phase 2.5.1 Update Timing
+[21:14:20] Phase 2.6 Soft Constraint Pins - Fast Budgeting
+[21:14:53] Phase 3 Global Routing
+[21:14:53] Phase 4 Initial Routing
+[21:14:53] Phase 4.1 Initial Net Routing Pass
+[21:17:39] Phase 5 Rip-up And Reroute
+[21:17:39] Phase 5.1 Global Iteration 0
+[23:15:27] Phase 5.2 Global Iteration 1
+[23:56:55] Phase 5.3 Global Iteration 2
+[00:18:18] Phase 5.4 Global Iteration 3
+[00:32:19] Phase 5.5 Global Iteration 4
+[00:41:51] Phase 6 Delay and Skew Optimization
+[00:41:51] Phase 6.1 Delay CleanUp
+[00:42:58] Phase 6.2 Clock Skew Optimization
+[00:43:31] Phase 7 Post Hold Fix
+[00:43:31] Phase 7.1 Hold Fix Iter
+[00:44:04] Phase 7.2 Non Free Resource Hold Fix Iter
+[00:44:39] Phase 8 Leaf Clock Prog Delay Opt
+[00:45:12] Phase 8.1 Optimize Skews
+[00:45:12] Phase 8.1.1 Leaf ClockOpt Init
+[00:47:59] Phase 8.2 Post SkewOpt Delay Cleanup
+[00:47:59] Phase 8.2.1 Delay CleanUp
+[00:49:40] Phase 8.3 Post SkewOpt Hold Fix
+[00:49:40] Phase 8.3.1 Hold Fix Iter
+[00:51:53] Phase 9 Route finalize
+[00:51:53] Phase 10 Verifying routed nets
+[00:52:26] Phase 11 Depositing Routes
+[00:53:00] Phase 12 Resolve XTalk
+[00:53:34] Phase 13 Post Process Routing
+[00:53:34] Phase 14 Post Router Timing
+[00:55:14] Phase 15 Physical Synthesis in Router
+[00:55:14] Phase 15.1 Physical Synthesis Initialization
+[00:56:54] Phase 15.2 Critical Path Optimization
+[00:58:34] Phase 16 Post-Route Event Processing
+[00:59:41] Finished 5th of 6 tasks (FPGA routing). Elapsed time: 03h 54m 13s 
+
+[00:59:41] Starting bitstream generation..
+[01:22:47] Creating bitmap...
+[01:27:48] Writing bitstream ./level0_i_ulp_my_rm_partial.bit...
+[01:27:48] Finished 6th of 6 tasks (FPGA bitstream generation). Elapsed time: 00h 28m 06s 
+Check VPL, containing 12 checks, has run: 0 errors, 1 warning violation, 1 advisory violation
+WARNING: [AUTO-FREQ-SCALING-04] One or more timing paths failed timing requirements. The kernel clock ulp_ucs/aclk_kernel_00 has an original frequency equal to 200 MHz. The frequency has been automatically changed to 193.7 MHz to enable proper functionality. The clock Id is 0.
+ADVISORY: [AUTO-FREQ-SCALING-08] For clock hbm_aclk, the auto scaled frequency 453.9 MHz exceeds the original specified frequency. The compiler will select the original specified frequency of 450.0 MHz.
+[01:30:14] Run vpl: Step impl: Completed
+[01:30:17] Run vpl: FINISHED. Run Status: impl Complete!
+INFO: [v++ 60-1441] [01:30:22] Run run_link: Step vpl: Completed
+Time (s): cpu = 00:06:00 ; elapsed = 08:02:37 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 18558 ; free virtual = 25087
+INFO: [v++ 60-1443] [01:30:22] Run run_link: Step rtdgen: Started
+INFO: [v++ 60-1453] Command Line: rtdgen
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+INFO: [v++ 60-991] clock name 'ulp_ucs/aclk_kernel_01' (clock ID '1') is being mapped to clock name 'KERNEL_CLK' in the xclbin
+INFO: [v++ 60-991] clock name 'ulp_ucs/aclk_kernel_00' (clock ID '0') is being mapped to clock name 'DATA_CLK' in the xclbin
+INFO: [v++ 60-991] clock name 'hbm_aclk' (clock ID '') is being mapped to clock name 'hbm_aclk' in the xclbin
+INFO: [v++ 60-1230] The compiler selected the following frequencies for the runtime controllable kernel clock(s) and scalable system clock(s): System (SYSTEM) clock: hbm_aclk = 450, Kernel (KERNEL) clock: ulp_ucs/aclk_kernel_01 = 500, Kernel (DATA) clock: ulp_ucs/aclk_kernel_00 = 193
+INFO: [v++ 60-1453] Command Line: cf2sw -a /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/address_map.xml -sdsl /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/sdsl.dat -xclbin /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/xclbin_orig.xml -rtd /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c.rtd -o /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c.xml
+INFO: [v++ 60-1652] Cf2sw returned exit code: 0
+INFO: [v++ 60-1441] [01:30:29] Run run_link: Step rtdgen: Completed
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 18497 ; free virtual = 25035
+INFO: [v++ 60-1443] [01:30:29] Run run_link: Step xclbinutil: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --add-section BITSTREAM:RAW:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/partial.bit --force --target hw --key-value SYS:dfx_enable:true --add-section :JSON:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c.rtd --append-section :JSON:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/appendSection.rtd --add-section CLOCK_FREQ_TOPOLOGY:JSON:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c_xml.rtd --add-section BUILD_METADATA:JSON:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c_build.rtd --add-section EMBEDDED_METADATA:RAW:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c.xml --add-section SYSTEM_METADATA:RAW:/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/systemDiagramModelSlrBaseAddress.json --key-value SYS:PlatformVBNV:xilinx_u55c_gen3x16_xdma_3_202210_1 --output /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.xclbin
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+XRT Build Version: 2.19.0 (Vitis)
+       Build Date: 2025-02-07 10:52:04
+          Hash ID: f02de266f785111094b02d32a9012bd0da3abd58
+Creating a default 'in-memory' xclbin image.
+
+Section: 'BITSTREAM'(0) was successfully added.
+Size   : 53243598 bytes
+Format : RAW
+File   : '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/partial.bit'
+
+Section: 'MEM_TOPOLOGY'(6) was successfully added.
+Format : JSON
+File   : 'mem_topology'
+
+Section: 'IP_LAYOUT'(8) was successfully added.
+Format : JSON
+File   : 'ip_layout'
+
+Section: 'CONNECTIVITY'(7) was successfully added.
+Format : JSON
+File   : 'connectivity'
+
+Section: 'CLOCK_FREQ_TOPOLOGY'(11) was successfully added.
+Size   : 410 bytes
+Format : JSON
+File   : '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c_xml.rtd'
+
+Section: 'BUILD_METADATA'(14) was successfully added.
+Size   : 8270 bytes
+Format : JSON
+File   : '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c_build.rtd'
+
+Section: 'EMBEDDED_METADATA'(2) was successfully added.
+Size   : 9523 bytes
+Format : RAW
+File   : '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/bitnet_u55c.xml'
+
+Section: 'SYSTEM_METADATA'(22) was successfully added.
+Size   : 124651 bytes
+Format : RAW
+File   : '/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/int/systemDiagramModelSlrBaseAddress.json'
+
+Section: 'PARTITION_METADATA'(20) was successfully appended to.
+Format : JSON
+File   : 'partition_metadata'
+
+Section: 'IP_LAYOUT'(8) was successfully appended to.
+Format : JSON
+File   : 'ip_layout'
+Successfully wrote (53451320 bytes) to the output file: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.xclbin
+Leaving xclbinutil.
+INFO: [v++ 60-1441] [01:30:30] Run run_link: Step xclbinutil: Completed
+Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.94 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 18356 ; free virtual = 24998
+INFO: [v++ 60-1443] [01:30:30] Run run_link: Step xclbinutilinfo: Started
+INFO: [v++ 60-1453] Command Line: xclbinutil --quiet --force --info /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.xclbin.info --input /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.xclbin
+INFO: [v++ 60-1454] Run Directory: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/link/run_link
+INFO: [v++ 60-1441] [01:30:31] Run run_link: Step xclbinutilinfo: Completed
+Time (s): cpu = 00:00:00.62 ; elapsed = 00:00:01 . Memory (MB): peak = 727.391 ; gain = 0.000 ; free physical = 18315 ; free virtual = 24958
+INFO: [v++ 60-2331] SLR0 was specfied for compute unit bitnet_u55c_1, and verified as such in implementation.
+Check POST-VPL, containing 1 checks, has run: 0 errors
+INFO: [v++ 60-244] Generating system estimate report...
+INFO: [v++ 60-1092] Generated system estimate report: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/reports/link/system_estimate_bitnet_u55c.xtxt
+INFO: [v++ 60-586] Created /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.ltx
+INFO: [v++ 60-586] Created bitnet_u55c.xclbin
+INFO: [v++ 60-1307] Run completed. Additional information can be found in:
+	Guidance: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/reports/link/v++_link_bitnet_u55c_guidance.html
+	Timing Report: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/reports/link/imp/impl_1_hw_bb_locked_timing_summary_routed.rpt
+	Vivado Log: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/logs/link/vivado.log
+	Steps Log File: /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/_x/logs/link/link.steps.log
+
+INFO: [v++ 60-2343] Use the Vitis Unified IDE to visualize and navigate the reports. Run the following command. 
+    vitis --analyze /home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/bitnet_u55c.xclbin.link_summary 
+INFO: [v++ 60-791] Total elapsed time: 8h 3m 26s
+INFO: [v++ 60-1653] Closing dispatch client.

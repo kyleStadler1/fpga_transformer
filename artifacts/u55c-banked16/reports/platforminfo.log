@@ -1,0 +1,286 @@
+==========================
+Basic Platform Information
+==========================
+Platform:           gen3x16_xdma_3
+File:               /home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/xilinx_u55c_gen3x16_xdma_3_202210_1.xpfm
+Description:        
+This platform targets the Alveo U55c Data Center Accelerator Card. This high-performance acceleration platform features HBM, the expanded partial reconfiguration flow for high fabric resource availability, and Xilinx DMA Subsystem for PCI Express with PCIe Gen3 x16 connectivity.
+    
+Hardware:                             1
+Has Software Platform(s):             1
+Has Hardware Emulation:               1
+
+=====================================================
+Reconfigurable Partition Platform (Shell) Information
+=====================================================
+  Reconfigurable Partition:
+    id: 0
+    Hardware Platform:            /home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/hw/hw.xsa
+    Hardware Emulation Platform:  /home/pratyay2/fpga_bitnet_u55c/build/u55c-platform.cyFNsG/opt/xilinx/platforms/xilinx_u55c_gen3x16_xdma_3_202210_1/hw_emu/hw_emu.xsa
+
+=====================================
+Hardware Platform (Shell) Information
+=====================================
+Vendor:                           xilinx
+Board:                            U55C (gen3x16_xdma_3)
+Name:                             gen3x16_xdma_3
+Version:                          202210.1
+Generated Version:                2022.1
+Is Extensible:                      1
+Supports Hardware Target:           1
+Is a Hardware Emulation Platform:   0
+FPGA Family:                      virtexuplusHBM
+FPGA Device:                      xcu55c
+Board Vendor:                     xilinx.com
+Board Name:                       xilinx.com:au55c:1.0
+Board Part:                       xcu55c-fsvh2892-2L-e
+
+=====================
+Interface Information
+=====================
+  Interface Name: PCIe
+  Interface Type: gen3x16
+  PCIe Vendor Id:    
+  PCIe Device Id:    
+  PCIe Subsystem Id: 
+
+=================
+Clock Information
+=================
+  Default Clock Index: 0
+  Clock Index:         0
+    Frequency:         300.000000
+    Status:            scalable
+  Clock Index:         1
+    Frequency:         500.000000
+    Status:            scalable
+  Clock Index:         2
+    Frequency:         100.000000
+    Status:            fixed
+
+==========
+Valid SLRs
+==========
+SLR0, SLR1, SLR2
+
+=====================
+Resource Availability
+=====================
+  =====
+  Total
+  =====
+    LUTs:  1146240
+    FFs:   2292480
+    BRAMs: 1776
+    DSPs:  8376
+    URAMs:  960
+
+  =======
+  Per SLR
+  =======
+    SLR0:
+      LUTs:  386880
+      FFs:   773760
+      BRAMs: 600
+      URAMs: 320
+      DSPs:  2664
+    SLR1:
+      LUTs:  364320
+      FFs:   728640
+      BRAMs: 576
+      URAMs: 320
+      DSPs:  2784
+    SLR2:
+      LUTs:  395040
+      FFs:   790080
+      BRAMs: 600
+      URAMs: 320
+      DSPs:  2928
+
+==================
+Memory Information
+==================
+  Bus SP Tag: HBM
+    Segment Index: 0
+      Consumption: default
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 1
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 2
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 3
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 4
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 5
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 6
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 7
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 8
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 9
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 10
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 11
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 12
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 13
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 14
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 15
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 16
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 17
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 18
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 19
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 20
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 21
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 22
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 23
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 24
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 25
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 26
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 27
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 28
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 29
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 30
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+    Segment Index: 31
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 32
+  Bus SP Tag: PLRAM
+    Segment Index: 0
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 15
+    Segment Index: 1
+      Consumption: automatic
+      SLR:         SLR0
+      Max Masters: 15
+    Segment Index: 2
+      Consumption: automatic
+      SLR:         SLR1
+      Max Masters: 15
+    Segment Index: 3
+      Consumption: automatic
+      SLR:         SLR1
+      Max Masters: 15
+    Segment Index: 4
+      Consumption: automatic
+      SLR:         SLR2
+      Max Masters: 15
+    Segment Index: 5
+      Consumption: automatic
+      SLR:         SLR2
+      Max Masters: 15
+  Bus SP Tag: HOST
+    Segment Index: 0
+      Consumption: explicit
+      SLR:         SLR2
+      Max Masters: 15
+
+
+The HBM instance 'hmss_0' has only a subset of its auto-assignable memory banks tagged as 'default'. To attain better HBM bandwidth, use v++ parameter '--advanced.param compiler.normalizeDefaultMemoryBanks=true' to change all HBM memory banks to 'default'.
+
+
+=============================
+Software Platform Information
+=============================
+Number of Runtimes:            2
+Default System Configuration:  config0_0
+System Configurations:
+  System Config Name:                      config0_0
+  System Config Description:               config0_0 Linux OS on x86_0
+  System Config Default Processor Group:   x86_0
+  System Config Default Boot Image:        
+  System Config Is QEMU Supported:         0
+  System Config Processor Groups:
+    Processor Group Name:      x86_0
+    Processor Group CPU Type:  x86
+    Processor Group m_os Name:   Linux OS
+  System Config Boot Images:
+Supported Runtimes:
+  Runtime: C/C++
+  Runtime: XRT
+
