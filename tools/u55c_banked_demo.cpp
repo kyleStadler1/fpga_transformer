@@ -41,7 +41,18 @@ void require(bool condition, const std::string& message)
         throw std::runtime_error(message);
 }
 
-void probe(xrt::ip& ip)
+unsigned image_clock_mhz(const xrt::xclbin& binary)
+{
+    const auto* topology = binary.get_axlf_section<const clock_freq_topology*>(CLOCK_FREQ_TOPOLOGY);
+    for (int i = 0; i < topology->m_count; ++i) {
+        const auto& clock = topology->m_clock_freq[i];
+        if (clock.m_type == CT_DATA && clock.m_freq_Mhz > 0)
+            return clock.m_freq_Mhz;
+    }
+    throw std::runtime_error("Missing DATA clock in the xclbin");
+}
+
+void probe(xrt::ip& ip, unsigned clock_mhz)
 {
     const auto id = ip.read_register(0x000);
     const auto version = ip.read_register(0x004);
@@ -53,7 +64,8 @@ void probe(xrt::ip& ip)
     const auto state = ip.read_register(status);
 
     std::cout << "ID=0x" << std::hex << id << " status=0x" << state << std::dec
-              << " version=" << version << " clock_hz=" << clock_hz << " ABI=" << abi
+              << " version=" << version << " nominal_clock_hz=" << clock_hz
+              << " image_clock_MHz=" << clock_mhz << " ABI=" << abi
               << " ticks=" << before << " -> " << after << std::endl;
     require(id == 0x424e5431 && version == 1 && clock_hz == 200000000 && abi == 2,
             "Unexpected BitNet register values");
@@ -216,7 +228,7 @@ void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer)
     report_hidden(buffer, "final norm", scratch_offset + 0x44000);
 }
 
-double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
+double generate(xrt::ip& ip, xrt::bo& buffer, unsigned clock_mhz, const char* label,
                 const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected)
 {
     const auto before = ip.read_register(append_position);
@@ -244,7 +256,7 @@ double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
     std::cout << "status=0x" << std::hex << result.state << std::dec << " stop=" << stop
               << " count=" << generated << " cycles=" << cycle_count
               << " append=" << appended << " process=" << processed << " KV=" << prefix
-              << " fpga_seconds=" << cycle_count / 200000000.0
+              << " fpga_seconds=" << cycle_count / (clock_mhz * 1.0e6)
               << " cycles_per_generated_token=" << static_cast<double>(cycle_count) / expected.size()
               << " host_seconds=" << seconds << std::endl;
     ip.write_register(ack, 1);
@@ -260,7 +272,7 @@ double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
     return seconds;
 }
 
-void benchmark(xrt::ip& ip, xrt::bo& buffer)
+void benchmark(xrt::ip& ip, xrt::bo& buffer, unsigned clock_mhz)
 {
     // Use the same prompts, expected outputs, and sample count as the Kria RC7 profile.
     const std::vector<uint32_t> continuation{0, 2650, 649, 358, 7945, 499, 3432, 30};
@@ -271,8 +283,8 @@ void benchmark(xrt::ip& ip, xrt::bo& buffer)
         double total_rate = 0;
         for (int repeat = 0; repeat < 2; ++repeat) {
             clear_context(ip);
-            generate(ip, buffer, "Benchmark prefill", prompt, {9906});
-            const auto elapsed = generate(ip, buffer, "Benchmark decode", {}, continuation);
+            generate(ip, buffer, clock_mhz, "Benchmark prefill", prompt, {9906});
+            const auto elapsed = generate(ip, buffer, clock_mhz, "Benchmark decode", {}, continuation);
             total_rate += continuation.size() / elapsed;
         }
         std::cout << "Context " << context << " | mean decode tokens/s: " << total_rate / 2
@@ -301,7 +313,8 @@ int main(int argc, char** argv)
         std::cout << "Loading BitNet user image on " << argv[1] << std::endl;
         const auto uuid = device.load_xclbin(binary);
         auto ip = xrt::ip(device, uuid, "bitnet_u55c:{bitnet_u55c_1}");
-        probe(ip);
+        const auto clock_mhz = image_clock_mhz(binary);
+        probe(ip, clock_mhz);
         if (probe_only)
             return 0;
 
@@ -311,11 +324,11 @@ int main(int argc, char** argv)
         std::cout << "Upload and readback seconds: "
                   << std::chrono::duration<double>(Clock::now() - start).count() << std::endl;
         clear_context(ip);
-        generate(ip, buffer, "BOS smoke", {128000}, {11});
+        generate(ip, buffer, clock_mhz, "BOS smoke", {128000}, {11});
         clear_context(ip);
-        generate(ip, buffer, "Hello demo", {128000, 9906}, {11, 358});
+        generate(ip, buffer, clock_mhz, "Hello demo", {128000, 9906}, {11, 358});
         if (mode == "bench")
-            benchmark(ip, buffer);
+            benchmark(ip, buffer, clock_mhz);
         clear_context(ip);
         return 0;
     } catch (const std::exception& error) {
