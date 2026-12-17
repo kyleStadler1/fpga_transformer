@@ -1,0 +1,69 @@
+{
+    "partition_metadata": {
+        "schema_version": {
+            "major": "0x1",
+            "minor": "0x0"
+        },
+        "interfaces": [
+            {
+                "interface_uuid": "b7ac1abe1e3e1cb686d5a81232452676"
+            }
+        ],
+        "addressable_endpoints": {
+            "ep_aclk_hbm_00": {
+                "offset": "0x000000000100f000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:clkwiz:1.0"
+            },
+            "ep_aclk_kernel_01": {
+                "offset": "0x0000000001004000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:clkwiz:1.0"
+            },
+            "ep_freq_cnt_aclk_kernel_01": {
+                "offset": "0x000000000100a000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:freq_cnt:1.0"
+            },
+            "ep_freq_cnt_aclk_hbm_00": {
+                "offset": "0x0000000001010000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:freq_cnt:1.0"
+            },
+            "ep_gapping_demand_00": {
+                "offset": "0x0000000001001000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:ucs_gapping_demand:1.0"
+            },
+            "ep_aclk_kernel_00": {
+                "offset": "0x0000000001003000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:clkwiz:1.0"
+            },
+            "ep_freq_cnt_aclk_kernel_00": {
+                "offset": "0x0000000001009000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:freq_cnt:1.0"
+            },
+            "ep_ucs_control_status_00": {
+                "offset": "0x0000000001002000",
+                "range": "0x0000000000001000",
+                "pcie_physical_function": "0x0",
+                "register_abstraction_name": "xilinx.com:reg_abs:ucs_control_status:1.0"
+            },
+            "ep_debug_bscan_user_00": {
+                "offset": "0x0000000001400000",
+                "range": "0x0000000000010000",
+                "pcie_physical_function": "0x1",
+                "register_abstraction_name": "xilinx.com:reg_abs:debug_bridge:1.0"
+            }
+        }
+    }
+}

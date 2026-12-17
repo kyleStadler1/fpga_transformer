@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import xml.etree.ElementTree as ET
 from tempfile import TemporaryDirectory
 
 from gen_u55c_kernel import BOARD, CHANNELS, FIRST_WEIGHT_BANK, KERNEL, MASTERS
@@ -21,8 +22,12 @@ def inspect_image(image):
         command = ['xclbinutil', '--quiet', '--input', str(image)]
         for name, path in paths.items():
             command.extend(['--dump-section', f'{name}:JSON:{path}'])
+        xml = Path(directory) / 'kernel.xml'
+        command.extend(['--dump-section', f'EMBEDDED_METADATA:RAW:{xml}'])
         subprocess.run(command, check=True)
-        return {name: json.loads(path.read_text()) for name, path in paths.items()}
+        result = {name: json.loads(path.read_text()) for name, path in paths.items()}
+        result['EMBEDDED_METADATA'] = ET.parse(xml).getroot()
+        return result
 
 
 def validate(image, metadata):
@@ -39,6 +44,14 @@ def validate(image, metadata):
     memories = metadata['MEM_TOPOLOGY']['mem_topology']['m_mem_data']
     groups = metadata['GROUP_TOPOLOGY']['group_topology']['m_mem_data']
     connections = metadata['CONNECTIVITY']['connectivity']['m_connection']
+    kernel, = metadata['EMBEDDED_METADATA'].findall(f".//kernel[@name='{KERNEL}']")
+    masters = {p.get('name'): p.get('dataWidth') for p in kernel.findall("port[@mode='master']")}
+    if masters != {f'm_axi_{port}': '128' for port in MASTERS}:
+        raise ValueError(f'Unexpected AXI masters or widths: {masters}')
+    arguments = {int(arg.get('id')): (arg.get('name'), arg.get('port')) for arg in kernel.findall('arg')}
+    if arguments != {i: (port, f'm_axi_{port}') for i, port in enumerate(MASTERS)}:
+        raise ValueError(f'Unexpected connectivity argument indices: {arguments}')
+
     shared = set(range(FIRST_WEIGHT_BANK))
     banks_by_lane = [FIRST_WEIGHT_BANK + lane for lane in range(CHANNELS)]
     for index, port in enumerate(MASTERS):
@@ -70,6 +83,7 @@ def validate(image, metadata):
             digest.update(chunk)
     return dict(image_sha256=digest.hexdigest(), image_bytes=image.stat().st_size,
                 interface_uuid=INTERFACE, compute_unit=name, compute_unit_base=unit['m_base_address'],
+                master_width_bits=128, axi_masters=list(MASTERS),
                 shared_banks=sorted(shared), weight_bank_by_lane=banks_by_lane)
 
 
