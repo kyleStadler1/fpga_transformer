@@ -43,4 +43,6 @@ The benchmark repeats the published 8-token and 32-token context workloads twice
 
 ## Rebuild
 
+The packaged source and reports are pinned to [source commit eadaf83](https://github.com/kyleStadler1/fpga_transformer/tree/eadaf8390ae2c7e3427657669791535eda98fe98). This demo branch includes that commit and the host and model-preparation scripts. The host starts from Kyle’s four-lane demo register protocol and adds individual HBM bank allocations for this image.
+
 From the source branch, load the EWS `xilinx/2025.1` module, source its Vivado and Vitis settings, and set `PLATFORM` to the absolute path of the U55C development `.xpfm`. Run `bash boards/u55c/vitis/link_banked.sh image`. The script prints the run directory and records the image, reports, and checksum. The image checker validates the physical bank ranges and shell interface. [Source branch](https://github.com/kyleStadler1/fpga_transformer/tree/u55c-banked16)
