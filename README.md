@@ -1,3 +1,7 @@
+# Alveo U55C Banked16
+
+This branch builds a 16-lane BitNet kernel for the U55C at a target of 200 MHz. See the [banked verification record](artifacts/u55c-banked16/VALIDATION.md) for the implementation profile and numerical results.
+
 # FPGA BitNet chatbot on Kria KV260
 
 A working chatbot running `microsoft/bitnet-b1.58-2B-4T`: the complete

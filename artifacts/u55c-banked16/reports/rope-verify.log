@@ -1,0 +1,65 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/rtl/bitnet_float_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/rtl/bitnet_fp32_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/rtl/bitnet_rope_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/rtl/rope_coefficients.sv" into library work
+INFO: [VRFC 10-311] analyzing module rope_coefficients
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/rope-check/tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/rope-check/rope_ooc.v" into library work
+INFO: [VRFC 10-311] analyzing module rope_synth_ooc
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing Verilog file "/software/xilinx-2025.1/2025.1/data/verilog/src/glbl.v" into library work
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /software/xilinx-2025.1/2025.1/Vivado/bin/unwrapped/lnx64.o/xelab -L unisims_ver -L unimacro_ver -L secureip work.tb work.glbl -s check 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.bitnet_fp32_pkg
+Compiling package work.bitnet_rope_pkg
+Compiling package work.bitnet_float_pkg
+Compiling module work.rope_coefficients
+Compiling module unisims_ver.LUT5
+Compiling module unisims_ver.LUT6
+Compiling module unisims_ver.x_lut2_mux4
+Compiling module unisims_ver.LUT2
+Compiling module unisims_ver.x_lut3_mux8
+Compiling module unisims_ver.LUT3
+Compiling module unisims_ver.LUT4
+Compiling module unisims_ver.x_lut1_mux2
+Compiling module unisims_ver.LUT1
+Compiling module unisims_ver.FDRE_default
+Compiling module unisims_ver.CARRY8
+Compiling module unisims_ver.RAMB18E2(CLOCK_DOMAINS="COMMON",...
+Compiling module unisims_ver.DSP48E2(ACASCREG=0,ALUMODEREG=0,...
+Compiling module unisims_ver.FDSE_default
+Compiling module unisims_ver.MUXF7
+Compiling module unisims_ver.MUXF8
+Compiling module work.rope_synth_ooc
+Compiling module work.tb
+Compiling module work.glbl
+Built simulation snapshot check
+
+****** xsim v2025.1 (64-bit)
+  **** SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec 16 18:04:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/check/xsim_script.tcl
+# xsim {check} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: synthesized RoPE outputs matched the RTL using original .mem files across 64 dimensions and positions 0, 1, 255, 4095 (256 BF16 pairs)
+$finish called at time : 107055 ns : File "/home/pratyay2/fpga_bitnet_u55c/build/kyle-banked16.yFldPQ/source/build/u55c-vitis/run.zVvpzx/rope-check/tb.sv" Line 28
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:11 . Memory (MB): peak = 1583.219 ; gain = 0.000 ; free physical = 16035 ; free virtual = 29119
+exit
+INFO: xsimkernel Simulation Memory Usage: 491460 KB (Peak: 556860 KB), Simulation CPU Usage: 13070 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 16 18:04:26 2026...

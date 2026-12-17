@@ -1,0 +1,125 @@
+prompt [128000, 9906], expecting [11, 358]; log /home/poiku/kylefpga/build/full_token_sim-mvm16-group2-shared-channels/sim.log
+POISON: guarding 210 contiguous projection ranges, 002724c000..0040273000
+LOADED: 1076318208 bytes of model image
+LOADED: 16 channel images of 68079616 bytes
+INTEGRITY: 4925 beats match their sources (model stride, 210 poisoned ranges, 332 intact tensors, 3 embedding rows, 16 channel images)
+MAP: ADDRESS_BITS=28 MASK=000000000fffffff beats, test memory bytes 0..00100000000
+MAP: DDR_BASE=00000000000 DDR_LIMIT=00400000000 (package)
+MAP: MODEL_LO=00000000000 MODEL_HI=00040275000 (embedding table 00000001000..00027241000)
+MAP: KV_LO=00040275000 KV_HI=00052e75000
+MAP: SCRATCH_LO=00052e75000 SCRATCH_HI=00053e75000 (PING 00052eb5000 PONG 00052eb7000 RESULT 00052eb9000)
+MAP: CHANNEL_BASE=0080000000 CHANNEL_STRIDE=0008000000 WINDOW_LO=00080000000 WINDOW_HI=00100000000 (image size in the LOADED line)
+PROGRESS: layer 1 done at cycle 204707 (204707 cycles)
+PROGRESS: layer 2 done at cycle 404984 (200277 cycles)
+PROGRESS: layer 3 done at cycle 605431 (200447 cycles)
+PROGRESS: layer 4 done at cycle 806099 (200668 cycles)
+PROGRESS: layer 5 done at cycle 1006449 (200350 cycles)
+PROGRESS: layer 6 done at cycle 1206624 (200175 cycles)
+PROGRESS: layer 7 done at cycle 1407547 (200923 cycles)
+PROGRESS: layer 8 done at cycle 1608058 (200511 cycles)
+PROGRESS: layer 9 done at cycle 1808938 (200880 cycles)
+PROGRESS: layer 10 done at cycle 2009525 (200587 cycles)
+PROGRESS: layer 11 done at cycle 2209913 (200388 cycles)
+PROGRESS: layer 12 done at cycle 2410729 (200816 cycles)
+PROGRESS: layer 13 done at cycle 2611362 (200633 cycles)
+PROGRESS: layer 14 done at cycle 2811667 (200305 cycles)
+PROGRESS: layer 15 done at cycle 3012480 (200813 cycles)
+PROGRESS: layer 16 done at cycle 3213123 (200643 cycles)
+PROGRESS: layer 17 done at cycle 3413902 (200779 cycles)
+PROGRESS: layer 18 done at cycle 3614476 (200574 cycles)
+PROGRESS: layer 19 done at cycle 3814736 (200260 cycles)
+PROGRESS: layer 20 done at cycle 4015188 (200452 cycles)
+PROGRESS: layer 21 done at cycle 4215531 (200343 cycles)
+PROGRESS: layer 22 done at cycle 4416084 (200553 cycles)
+PROGRESS: layer 23 done at cycle 4616787 (200703 cycles)
+PROGRESS: layer 24 done at cycle 4817678 (200891 cycles)
+PROGRESS: layer 25 done at cycle 5018546 (200868 cycles)
+PROGRESS: layer 26 done at cycle 5218916 (200370 cycles)
+PROGRESS: layer 27 done at cycle 5419508 (200592 cycles)
+PROGRESS: layer 28 done at cycle 5620180 (200672 cycles)
+PROGRESS: layer 29 done at cycle 5820755 (200575 cycles)
+PROGRESS: layer 30 done at cycle 6021495 (200740 cycles)
+PROGRESS: layer 31 done at cycle 6244636 (223141 cycles)
+PROGRESS: layer 32 done at cycle 6450396 (205760 cycles)
+PROGRESS: layer 33 done at cycle 6655389 (204993 cycles)
+PROGRESS: layer 34 done at cycle 6860744 (205355 cycles)
+PROGRESS: layer 35 done at cycle 7066146 (205402 cycles)
+PROGRESS: layer 36 done at cycle 7271658 (205512 cycles)
+PROGRESS: layer 37 done at cycle 7477039 (205381 cycles)
+PROGRESS: layer 38 done at cycle 7682568 (205529 cycles)
+PROGRESS: layer 39 done at cycle 7887690 (205122 cycles)
+PROGRESS: layer 40 done at cycle 8092878 (205188 cycles)
+PROGRESS: layer 41 done at cycle 8298023 (205145 cycles)
+PROGRESS: layer 42 done at cycle 8503184 (205161 cycles)
+PROGRESS: layer 43 done at cycle 8708518 (205334 cycles)
+PROGRESS: layer 44 done at cycle 8913561 (205043 cycles)
+PROGRESS: layer 45 done at cycle 9119261 (205700 cycles)
+PROGRESS: layer 46 done at cycle 9324166 (204905 cycles)
+PROGRESS: layer 47 done at cycle 9529586 (205420 cycles)
+PROGRESS: layer 48 done at cycle 9735130 (205544 cycles)
+PROGRESS: layer 49 done at cycle 9940727 (205597 cycles)
+PROGRESS: layer 50 done at cycle 10145949 (205222 cycles)
+PROGRESS: layer 51 done at cycle 10351109 (205160 cycles)
+PROGRESS: layer 52 done at cycle 10556129 (205020 cycles)
+PROGRESS: layer 53 done at cycle 10761315 (205186 cycles)
+PROGRESS: layer 54 done at cycle 10966490 (205175 cycles)
+PROGRESS: layer 55 done at cycle 11171843 (205353 cycles)
+PROGRESS: layer 56 done at cycle 11376837 (204994 cycles)
+PROGRESS: layer 57 done at cycle 11582079 (205242 cycles)
+PROGRESS: layer 58 done at cycle 11787302 (205223 cycles)
+PROGRESS: layer 59 done at cycle 11992682 (205380 cycles)
+PROGRESS: layer 60 done at cycle 12198336 (205654 cycles)
+PROGRESS: LM head pass 1 done at cycle 15939545 (3733424 cycles)
+TOKEN: 11 generated=0 expected=11 at cycle 15939696
+PROGRESS: layer 61 done at cycle 16159360 (219815 cycles)
+PROGRESS: layer 62 done at cycle 16368606 (209246 cycles)
+PROGRESS: layer 63 done at cycle 16578781 (210175 cycles)
+PROGRESS: layer 64 done at cycle 16788190 (209409 cycles)
+PROGRESS: layer 65 done at cycle 16997528 (209338 cycles)
+PROGRESS: layer 66 done at cycle 17207441 (209913 cycles)
+PROGRESS: layer 67 done at cycle 17417480 (210039 cycles)
+PROGRESS: layer 68 done at cycle 17627073 (209593 cycles)
+PROGRESS: layer 69 done at cycle 17836767 (209694 cycles)
+PROGRESS: layer 70 done at cycle 18046521 (209754 cycles)
+PROGRESS: layer 71 done at cycle 18256576 (210055 cycles)
+PROGRESS: layer 72 done at cycle 18466592 (210016 cycles)
+PROGRESS: layer 73 done at cycle 18676767 (210175 cycles)
+PROGRESS: layer 74 done at cycle 18886652 (209885 cycles)
+PROGRESS: layer 75 done at cycle 19096764 (210112 cycles)
+PROGRESS: layer 76 done at cycle 19306691 (209927 cycles)
+PROGRESS: layer 77 done at cycle 19516452 (209761 cycles)
+PROGRESS: layer 78 done at cycle 19726208 (209756 cycles)
+PROGRESS: layer 79 done at cycle 19936044 (209836 cycles)
+PROGRESS: layer 80 done at cycle 20145976 (209932 cycles)
+PROGRESS: layer 81 done at cycle 20355733 (209757 cycles)
+PROGRESS: layer 82 done at cycle 20565529 (209796 cycles)
+PROGRESS: layer 83 done at cycle 20775607 (210078 cycles)
+PROGRESS: layer 84 done at cycle 20985450 (209843 cycles)
+PROGRESS: layer 85 done at cycle 21195201 (209751 cycles)
+PROGRESS: layer 86 done at cycle 21404826 (209625 cycles)
+PROGRESS: layer 87 done at cycle 21614273 (209447 cycles)
+PROGRESS: layer 88 done at cycle 21823912 (209639 cycles)
+PROGRESS: layer 89 done at cycle 22033558 (209646 cycles)
+PROGRESS: layer 90 done at cycle 22242008 (208450 cycles)
+PROGRESS: LM head pass 2 done at cycle 25988041 (3738231 cycles)
+TOKEN: 358 generated=1 expected=358 at cycle 25989768
+COUNT: 2
+CYCLES: 25988039 operation cycles
+STOP: reason 2
+CHANNEL: 0 read_bursts=156660
+CHANNEL: 1 read_bursts=156660
+CHANNEL: 2 read_bursts=156660
+CHANNEL: 3 read_bursts=156660
+CHANNEL: 4 read_bursts=156660
+CHANNEL: 5 read_bursts=156660
+CHANNEL: 6 read_bursts=156660
+CHANNEL: 7 read_bursts=156660
+CHANNEL: 8 read_bursts=156660
+CHANNEL: 9 read_bursts=156660
+CHANNEL: 10 read_bursts=156660
+CHANNEL: 11 read_bursts=156660
+CHANNEL: 12 read_bursts=156660
+CHANNEL: 13 read_bursts=156660
+CHANNEL: 14 read_bursts=156660
+CHANNEL: 15 read_bursts=156660
+PASS: 2 generated tokens match the CPU reference, 90 layers, 2 LM head passes
