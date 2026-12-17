@@ -122,7 +122,7 @@ void probe(xrt::ip& ip, bool banked)
     const auto state = ip.read_register(status);
 
     std::cout << "ID=0x" << std::hex << id << " status=0x" << state << std::dec
-              << " version=" << version << " clock_hz=" << clock_hz << " ABI=" << abi
+              << " version=" << version << (banked ? " rtl_nominal_clock_hz=" : " clock_hz=") << clock_hz << " ABI=" << abi
               << " ticks=" << before << " -> " << after << std::endl;
     require(id == 0x424e5431 && version == 1 && clock_hz == 200000000 && abi == 2,
             "Unexpected BitNet register values");
@@ -306,7 +306,7 @@ void report_inference_mismatch(xrt::ip& ip, xrt::bo& buffer, bool banked)
     report_hidden(buffer, "final norm", scratch_offset + 0x44000);
 }
 
-void report_banked_reads(xrt::ip& ip)
+void report_banked_reads(xrt::ip& ip, double seconds)
 {
     const auto window = ip.read_register(0x904);
     const auto flags = ip.read_register(0x908);
@@ -323,7 +323,7 @@ void report_banked_reads(xrt::ip& ip)
         beats += reads;
         std::cout << ' ' << reads;
     }
-    const auto gb_per_second = beats * 16.0 * ip.read_register(0x00c) / window / 1e9;
+    const auto gb_per_second = beats * 16.0 / seconds / 1e9;
     std::cout << " | active " << active << '/' << lanes << " | " << gb_per_second
               << " GB/s on lane AXI ports" << std::endl;
 }
@@ -367,7 +367,7 @@ double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
         throw std::runtime_error("FPGA tokens differ from the reference");
     }
     if (banked)
-        report_banked_reads(ip);
+        report_banked_reads(ip, seconds);
     std::cout << label << " PASS" << std::endl;
     return seconds;
 }
