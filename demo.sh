@@ -7,12 +7,18 @@ if [[ ${1:-} == banked ]]; then
     shift
 fi
 mode=${1:-demo}
-if [[ $# -gt 1 || ( $mode != probe && $mode != demo && $mode != bench && $mode != chatbot ) ]]; then
-    echo 'Usage: bash demo.sh [banked] [probe|demo|bench] or bash demo.sh chatbot' >&2
+if [[ $# -gt 2 || ( $mode != chatbot && $# -gt 1 ) ||
+      ( $mode != probe && $mode != demo && $mode != bench && $mode != chatbot ) ]]; then
+    echo 'Usage: bash demo.sh [banked] [probe|demo|bench] or bash demo.sh chatbot [max-output-tokens]' >&2
     exit 2
 fi
 if [[ $mode == chatbot ]]; then
     banked=1
+    chat_limit=${2-32}
+    if [[ ! $chat_limit =~ ^[1-9][0-9]{0,3}$ ]] || (( chat_limit > 4096 )); then
+        echo 'The chatbot output limit must be a whole number from 1 to 4096.' >&2
+        exit 2
+    fi
 fi
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
@@ -574,7 +580,7 @@ if [[ $mode == chatbot ]]; then
     } > "$run_dir/transport"
     chmod +x "$run_dir/transport"
     PYTHONPATH="$libraries" "$python" -s -m tools.chat --assets "$chat_dir/tokenizer" \
-        --transport "$run_dir/transport" --max-new-tokens 32 --irq-timeout-ms 30000
+        --transport "$run_dir/transport" --max-new-tokens "$chat_limit" --irq-timeout-ms 30000
 else
     "$run_dir/demo" "$bdf" "$image" "$mode" "$model" "$banked" "$banked_dir"
 fi

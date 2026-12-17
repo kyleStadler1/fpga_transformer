@@ -83,3 +83,5 @@ bash demo.sh chatbot
 ```
 
 At `You:`, type a message such as `What is a transformer?` The host formats and tokenizes your prompt with the pinned BitNet assets. The U55C generates up to 32 tokens per turn, and the host streams the decoded reply. Each response reports first-token latency and decode throughput. The first run downloads and verifies the tokenizer and its Python dependencies in the local build cache. The model stays in HBM for the session. Use `/reset` to start a fresh conversation or `/quit` to exit.
+
+To set a different per-reply limit, run `bash demo.sh chatbot 64`. The limit can be 1 to 4096. An end-of-text token or a full context can stop a reply earlier.
