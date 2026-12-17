@@ -7,9 +7,12 @@ if [[ ${1:-} == banked ]]; then
     shift
 fi
 mode=${1:-demo}
-if [[ $# -gt 1 || ( $mode != probe && $mode != demo && $mode != bench ) ]]; then
-    echo 'Usage: bash demo.sh [banked] [probe|demo|bench]' >&2
+if [[ $# -gt 1 || ( $mode != probe && $mode != demo && $mode != bench && $mode != chatbot ) ]]; then
+    echo 'Usage: bash demo.sh [banked] [probe|demo|bench] or bash demo.sh chatbot' >&2
     exit 2
+fi
+if [[ $mode == chatbot ]]; then
+    banked=1
 fi
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
@@ -74,15 +77,19 @@ g++ -std=c++17 -O2 -Wall -Wextra -isystem "$xrt_dir/include" -L "$xrt_dir/lib" \
 #include <xrt/xrt_device.h>
 
 #include <algorithm>
+#include <charconv>
 #include <chrono>
+#include <csignal>
 #include <cstdint>
 #include <cstring>
 #include <exception>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -103,6 +110,13 @@ constexpr uint32_t output = 0x80c, limit = 0x810, append_position = 0x814;
 constexpr uint32_t process_position = 0x818, count = 0x820, cycles = 0x824;
 constexpr uint32_t reason = 0x828, ack = 0x82c, kv_prefix = 0x830;
 constexpr uint32_t busy = 1, done = 2, output_valid = 8, fault_mask = 0xf4;
+constexpr uint32_t vocabulary_size = 128256, context_size = 4096;
+volatile std::sig_atomic_t interrupted = 0;
+
+void interrupt_chatbot(int)
+{
+    interrupted = 1;
+}
 
 void require(bool condition, const char* message)
 {
@@ -217,10 +231,11 @@ struct Completion {
     std::vector<uint32_t> tokens;
 };
 
-Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count)
+Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count, bool watch_progress = false)
 {
     Completion result;
-    const auto deadline = Clock::now() + 30s;
+    auto deadline = Clock::now() + 30s;
+    auto last_position = watch_progress ? ip.read_register(process_position) : 0;
     bool exceeded_deadline = false;
     std::size_t seen = 0;
     for (;;) {
@@ -243,8 +258,16 @@ Completion wait_for_completion(xrt::ip& ip, std::size_t expected_count)
 
         if (!exceeded_deadline && Clock::now() >= deadline) {
             require(result.state & busy, "No generation completion after 30 s");
+            if (watch_progress) {
+                const auto position = ip.read_register(process_position);
+                if (position != last_position) {
+                    last_position = position;
+                    deadline = Clock::now() + 30s;
+                    continue;
+                }
+            }
             exceeded_deadline = true;
-            std::cerr << "FPGA still busy after 30 s. Keeping HBM allocated until idle. "
+            std::cerr << "FPGA still busy at the deadline. Keeping HBM allocated until idle. "
                          "Leave the process running and notify the lab operator.\n";
         }
     }
@@ -328,24 +351,23 @@ void report_banked_reads(xrt::ip& ip, double seconds)
               << " GB/s on lane AXI ports" << std::endl;
 }
 
-double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
-                const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected, bool banked)
-{
-    const auto before = ip.read_register(append_position);
-    std::cout << label << (prompt.empty() ? " | continuing retained context" : " | prompt IDs:");
-    for (const auto token : prompt)
-        std::cout << ' ' << token;
-    std::cout << std::endl;
+struct Generation {
+    std::vector<uint32_t> tokens;
+    double seconds;
+};
 
+Generation generate_tokens(xrt::ip& ip, const std::vector<uint32_t>& prompt, uint32_t max_tokens,
+                           bool interactive = false)
+{
+    const auto prompt_end = ip.read_register(append_position) + prompt.size();
     for (const auto token : prompt)
         ip.write_register(append, token);
-    const auto prompt_end = before + prompt.size();
     require(ip.read_register(append_position) == prompt_end, "Prompt append failed");
-    ip.write_register(limit, static_cast<uint32_t>(expected.size()));
+    ip.write_register(limit, max_tokens);
     const auto start = Clock::now();
     ip.write_register(command, 1);
 
-    const auto result = wait_for_completion(ip, expected.size());
+    auto result = wait_for_completion(ip, max_tokens, interactive);
     const auto stop = ip.read_register(reason);
     const auto generated = ip.read_register(count);
     const auto appended = ip.read_register(append_position);
@@ -358,18 +380,93 @@ double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
               << " append=" << appended << " process=" << processed << " KV=" << prefix
               << " host_seconds=" << seconds << std::endl;
     ip.write_register(ack, 1);
-    require(result.state == (0x100 | done) && stop == 2 && generated == expected.size() &&
-            appended == prompt_end + expected.size() && processed == appended - 1 && prefix == processed,
+    const bool reached_limit = stop == 2 && generated == max_tokens;
+    const bool eos = stop == 1 && !result.tokens.empty() &&
+                     (result.tokens.back() == 128001 || result.tokens.back() == 128009);
+    const bool full = stop == 3 && appended == context_size;
+    require(result.state == (0x100 | done) && (reached_limit || (interactive && (eos || full))) &&
+            generated == result.tokens.size() && generated > 0 &&
+            appended == prompt_end + generated && processed == appended - 1 && prefix == processed,
             "Unexpected generation completion");
+    return {std::move(result.tokens), seconds};
+}
+
+double generate(xrt::ip& ip, xrt::bo& buffer, const char* label,
+                const std::vector<uint32_t>& prompt, const std::vector<uint32_t>& expected, bool banked)
+{
+    std::cout << label << (prompt.empty() ? " | continuing retained context" : " | prompt IDs:");
+    for (const auto token : prompt)
+        std::cout << ' ' << token;
+    std::cout << std::endl;
+
+    const auto result = generate_tokens(ip, prompt, static_cast<uint32_t>(expected.size()));
     if (result.tokens != expected) {
         report_inference_mismatch(ip, buffer, banked);
         clear_context(ip);
         throw std::runtime_error("FPGA tokens differ from the reference");
     }
     if (banked)
-        report_banked_reads(ip, seconds);
+        report_banked_reads(ip, result.seconds);
     std::cout << label << " PASS" << std::endl;
-    return seconds;
+    return result.seconds;
+}
+
+void chatbot(xrt::ip& ip)
+{
+    // Let an active generation drain before releasing its HBM buffers on Ctrl-C.
+    struct sigaction action{};
+    action.sa_handler = interrupt_chatbot;
+    sigemptyset(&action.sa_mask);
+    require(sigaction(SIGINT, &action, nullptr) == 0, "Could not install chatbot interrupt handler");
+    clear_context(ip);
+    std::cout << "Enter space-separated token IDs. Up to 16 output tokens per turn.\n"
+                 "Use /reset to clear context or /quit to exit.\n";
+
+    std::string line, word;
+    while (!interrupted) {
+        std::cout << "Input tokens> " << std::flush;
+        if (!std::getline(std::cin, line) || interrupted)
+            break;
+        std::istringstream input(line);
+        if (!(input >> word))
+            continue;
+        if (word == "/quit" || word == "/reset") {
+            const bool quit = word == "/quit";
+            if (input >> word) {
+                std::cout << "Enter /reset or /quit by itself.\n";
+                continue;
+            }
+            if (quit)
+                break;
+            clear_context(ip);
+            std::cout << "Context cleared.\n";
+            continue;
+        }
+
+        std::vector<uint32_t> prompt;
+        bool valid = true;
+        do {
+            uint32_t token = 0;
+            const auto end = word.data() + word.size();
+            const auto parsed = std::from_chars(word.data(), end, token);
+            if (parsed.ec != std::errc{} || parsed.ptr != end || token >= vocabulary_size) {
+                valid = false;
+                break;
+            }
+            prompt.push_back(token);
+        } while (input >> word);
+        if (!valid) {
+            std::cout << "Enter decimal token IDs from 0 to " << vocabulary_size - 1 << ".\n";
+            continue;
+        }
+        if (ip.read_register(append_position) + prompt.size() >= context_size) {
+            std::cout << "This input does not leave space for an output token. Use /reset or enter fewer IDs.\n";
+            continue;
+        }
+        if (!interrupted)
+            generate_tokens(ip, prompt, 16, true);
+    }
+    clear_context(ip);
 }
 
 void benchmark(xrt::ip& ip, xrt::bo& buffer, bool banked)
@@ -439,6 +536,10 @@ int main(int argc, char** argv)
         }
         std::cout << "HBM upload and model readback PASS ("
                   << std::chrono::duration<double>(Clock::now() - upload_start).count() << " s)" << std::endl;
+        if (mode == "chatbot") {
+            chatbot(ip);
+            return 0;
+        }
         auto& scratch = buffers[banked ? 2 : 0];
         clear_context(ip);
         generate(ip, scratch, "BOS smoke", {128000}, {11}, banked);

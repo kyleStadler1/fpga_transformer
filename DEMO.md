@@ -75,3 +75,11 @@ The first run splits the existing ABI 2 `model.bin` into sixteen checksum-verifi
 The banked run checks the same BOS, Hello, and Kria benchmark token IDs. `Context 8` and `Context 32` report the mean continuation speed. `Weight-lane accepted read beats` prints the sixteen lane counters and their aggregate read rate over the host generation interval. These counters include shared operand reads through the lane interfaces. The RTL clock register reports the nominal 200 MHz target. Vitis packaged this image at 197 MHz after automatic scaling. For comparison, the four-lane build measured **8.962** and **7.861** decode tok/s. [Banked image build](artifacts/u55c-banked16/BUILD.md)
 
 `bash demo.sh banked` runs just the smoke tests. `bash demo.sh bench` runs the four-lane benchmark and loads its image. Use one runner at a time on the shared card.
+
+## Enter your own token IDs
+
+```bash
+bash demo.sh chatbot
+```
+
+At `Input tokens>`, try `128000 9906` (BOS + `Hello`). Type space-separated decimal token IDs from 0 through 128255. The FPGA streams up to 16 output IDs per turn and can stop earlier at an end-of-text token. Each new input appends to the existing context, including the FPGA's previous output. Use `/reset` for a fresh prompt and `/quit` to exit. The model stays in HBM for the session.
